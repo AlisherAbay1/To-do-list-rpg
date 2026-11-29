@@ -19,7 +19,7 @@ from todo_rpg.application.exceptions import (
 from todo_rpg.domain.exceptions import (
     TaskAlreadyDoneError,
     SkillIsAlreadyInRequirementsError,
-    UserDoesntFitSkillRequirementsError,
+    SkillRequirementsNotMetError,
     TaskExecutedTooEarlyError,
     EmailAlreadyTakenError,
     IncorrectPasswordError,
@@ -162,9 +162,9 @@ def register_exceptions(app: FastAPI):
     async def user_balance_not_enough(request: Request, exc: UserBalanceNotEnoughError):
         return JSONResponse(status_code=402, content={"detail": "Balance not enough"})
 
-    @app.exception_handler(UserDoesntFitSkillRequirementsError)
+    @app.exception_handler(SkillRequirementsNotMetError)
     async def user_doesnt_fit_requirements(
-        request: Request, exc: UserDoesntFitSkillRequirementsError
+        request: Request, exc: SkillRequirementsNotMetError
     ):
         return JSONResponse(
             status_code=403,

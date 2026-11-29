@@ -33,7 +33,7 @@ class UserBalanceNotEnoughError(ToDoRpgBaseException):
     pass
 
 
-class UserDoesntFitSkillRequirementsError(ToDoRpgBaseException):
+class SkillRequirementsNotMetError(ToDoRpgBaseException):
     def __init__(self, requirements: list[UnmetRequirement]) -> None:
         super().__init__(f"Invalid requirements: {requirements}")
         self.requirements = requirements

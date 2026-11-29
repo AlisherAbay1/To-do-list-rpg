@@ -14,7 +14,7 @@ from todo_rpg.application.exceptions import (
 )
 from uuid import UUID
 from todo_rpg.domain import ItemHistory
-from todo_rpg.domain.exceptions import UserDoesntFitSkillRequirementsError
+from todo_rpg.domain.exceptions import SkillRequirementsNotMetError
 
 
 class UseCurrentUserInventoryItemInteractor:
@@ -50,7 +50,7 @@ class UseCurrentUserInventoryItemInteractor:
         unmet_requirements = item.get_unmet_requirements()
 
         if unmet_requirements:
-            raise UserDoesntFitSkillRequirementsError(unmet_requirements)
+            raise SkillRequirementsNotMetError(unmet_requirements)
 
         inventory_item.quantity -= 1
         if inventory_item.quantity == 0:
