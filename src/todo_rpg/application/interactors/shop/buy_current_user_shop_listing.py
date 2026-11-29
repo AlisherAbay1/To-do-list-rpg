@@ -17,7 +17,6 @@ from todo_rpg.application.exceptions import (
 from todo_rpg.domain.exceptions import (
     ShopListingAmountIsZeroError,
     UserBalanceNotEnoughError,
-    UserDoesntFitSkillRequirementsError,
 )
 from todo_rpg.domain import Inventory, ShopTransaction
 from todo_rpg.application.mappers import ExtendedShopMapper
@@ -64,8 +63,7 @@ class BuyCurrentUserShopListingInteractor:
 
         if user.gold < shop_listing.price:
             raise UserBalanceNotEnoughError()
-        if not item.are_requirements_met():
-            raise UserDoesntFitSkillRequirementsError()
+
         if shop_listing.quantity == 0:
             raise ShopListingAmountIsZeroError()
 

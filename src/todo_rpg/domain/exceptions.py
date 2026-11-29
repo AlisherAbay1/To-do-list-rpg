@@ -1,3 +1,6 @@
+from todo_rpg.domain.value_objects import UnmetRequirement
+
+
 class ToDoRpgBaseException(Exception):
     pass
 
@@ -31,7 +34,9 @@ class UserBalanceNotEnoughError(ToDoRpgBaseException):
 
 
 class UserDoesntFitSkillRequirementsError(ToDoRpgBaseException):
-    pass
+    def __init__(self, requirements: list[UnmetRequirement]) -> None:
+        super().__init__(f"Invalid requirements: {requirements}")
+        self.requirements = requirements
 
 
 class SkillIsAlreadyInRequirementsError(ToDoRpgBaseException):

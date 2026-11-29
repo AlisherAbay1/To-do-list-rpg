@@ -167,7 +167,18 @@ def register_exceptions(app: FastAPI):
         request: Request, exc: UserDoesntFitSkillRequirementsError
     ):
         return JSONResponse(
-            status_code=403, content={"detail": "User doesnt fit skill requirements"}
+            status_code=403,
+            content={
+                "detail": "User doesnt fit skill requirements",
+                "requirements": [
+                    {
+                        "skill_title": requirement.skill_title,
+                        "required_lvl": requirement.required_lvl,
+                        "current_lvl": requirement.current_lvl,
+                    }
+                    for requirement in exc.requirements
+                ],
+            },
         )
 
     @app.exception_handler(ShopListingAlreadyExistsError)

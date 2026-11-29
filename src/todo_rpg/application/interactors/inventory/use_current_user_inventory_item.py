@@ -14,6 +14,7 @@ from todo_rpg.application.exceptions import (
 )
 from uuid import UUID
 from todo_rpg.domain import ItemHistory
+from todo_rpg.domain.exceptions import UserDoesntFitSkillRequirementsError
 
 
 class UseCurrentUserInventoryItemInteractor:
@@ -43,14 +44,17 @@ class UseCurrentUserInventoryItemInteractor:
         if inventory_item.user_id != user_id:
             raise AccessDeniedError()
 
-        if inventory_item.quantity > 1:
-            inventory_item.quantity -= 1
-        else:
-            await self.inventory_repo.delete(inventory_item)
-
         item = await self.item_repo.get_item_by_id(inventory_item.item_id)
         if item is None:
             raise ItemNotFoundError()
+        unmet_requirements = item.get_unmet_requirements()
+
+        if unmet_requirements:
+            raise UserDoesntFitSkillRequirementsError(unmet_requirements)
+
+        inventory_item.quantity -= 1
+        if inventory_item.quantity == 0:
+            await self.inventory_repo.delete(inventory_item)
 
         item_usage_history = ItemHistory(
             user_id=user_id, item_id=inventory_item.item_id, title=item.title

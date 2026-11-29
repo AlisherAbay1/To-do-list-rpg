@@ -8,6 +8,7 @@ from uuid6 import uuid7
 
 from todo_rpg.domain.item_requirements import ItemRequirement
 from todo_rpg.infrastructure.database.models.base import Base
+from todo_rpg.domain.value_objects import UnmetRequirement
 
 
 class Item(Base, kw_only=True):
@@ -34,3 +35,16 @@ class Item(Base, kw_only=True):
         return all(
             [requirement.is_requirement_met() for requirement in self.requirements]
         )
+
+    def get_unmet_requirements(self) -> list:
+        unmet_requirements = []
+        for requirement in self.requirements:
+            if not requirement.is_requirement_met():
+                unmet_requirements.append(
+                    UnmetRequirement(
+                        skill_title=requirement.skill.title,
+                        required_lvl=requirement.required_lvl,
+                        current_lvl=requirement.skill.lvl,
+                    )
+                )
+        return unmet_requirements
