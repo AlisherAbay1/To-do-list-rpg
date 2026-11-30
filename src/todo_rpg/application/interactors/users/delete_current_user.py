@@ -23,4 +23,4 @@ class DeleteCurrentUserInteractor:
             raise SessionNotFoundError()
         await self.repo.delete(user_id)
         await self.uow.commit()
-        await self.session_repo.delete_all_user_sessions(session_token)
+        await self.session_repo.delete_all_user_sessions(user_id)
