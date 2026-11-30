@@ -3,32 +3,73 @@ from secrets import token_urlsafe
 from redis.asyncio import Redis
 from todo_rpg.infrastructure.config import config
 from typing import Optional
+import time
+from todo_rpg.application.interfaces.session_interface import SessionRepositoryProtocol
 
 
-class RedisSessionRepository:
+class RedisSessionRepository(SessionRepositoryProtocol):
     __slots__ = ("_session",)
 
     def __init__(self, session: Redis):
         self._session = session
 
-    async def create_session(self, user_id: str) -> str:
+    async def create_session(self, user_id: UUID) -> str:
         session_token = token_urlsafe(32)
-        await self._session.setex(
-            f"session:{session_token}", config.redis.max_age, user_id
-        )
+        now = time.time()
+        user_sessions = self._user_sessions_key(user_id)
+        async with self._session.pipeline(transaction=True) as transaction:
+            transaction.setex(
+                self._session_key(session_token), config.redis.max_age, str(user_id)
+            )
+            transaction.zremrangebyscore(user_sessions, 0, now)
+            transaction.zadd(user_sessions, {session_token: now + config.redis.max_age})
+            transaction.expire(user_sessions, config.redis.max_age)
+            await transaction.execute()
         return session_token
 
-    async def extend_token_time(self, session_token: str) -> None:
-        await self._session.expire(f"session:{session_token}", config.redis.max_age)
+    async def extend_token_time(self, session_token: str) -> bool:
+        user_id = await self.get_user_id_by_session_token(session_token)
+        if user_id is None:
+            return False
+        now = time.time()
+        user_sessions = self._user_sessions_key(user_id)
+        async with self._session.pipeline(transaction=True) as transaction:
+            transaction.expire(self._session_key(session_token), config.redis.max_age)
+            transaction.zadd(
+                user_sessions, {session_token: now + config.redis.max_age}, xx=True
+            )
+            transaction.expire(user_sessions, config.redis.max_age)
+            session_extended, *_ = await transaction.execute()
+        return session_extended
 
-    async def delete_session(self, session_token: str) -> None:
-        await self._session.delete(f"session:{session_token}")
+    async def delete_session(self, session_token: str) -> bool:
+        user_id = await self.get_user_id_by_session_token(session_token)
+        if user_id is None:
+            return False
+        async with self._session.pipeline(transaction=True) as transaction:
+            transaction.delete(self._session_key(session_token))
+            transaction.zrem(self._user_sessions_key(user_id), session_token)
+            deleted_sessions_amount, *_ = await transaction.execute()
+        return bool(deleted_sessions_amount)
 
     async def get_user_id_by_session_token(self, session_token: str) -> Optional[UUID]:
-        id = await self._session.get(f"session:{session_token}")
-        if id is None:
+        user_id = await self._session.get(self._session_key(session_token))
+        if user_id is None:
             return None
-        return UUID(id)
+        return UUID(user_id)
 
-    async def get_session_time(self, session_token: str) -> int:
-        return await self._session.ttl(f"session:{session_token}")
+    async def get_session_time(self, session_token: str) -> Optional[int]:
+        session_ttl = await self._session.ttl(self._session_key(session_token))
+        if session_ttl == -1:
+            raise RuntimeError(f"Session {session_token} has no TTL")
+        if session_ttl == -2:
+            return None
+        return session_ttl
+
+    @staticmethod
+    def _session_key(session_token: str) -> str:
+        return f"session:{session_token}"
+
+    @staticmethod
+    def _user_sessions_key(user_id: UUID) -> str:
+        return f"user_sessions:{user_id}"

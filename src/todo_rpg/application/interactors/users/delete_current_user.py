@@ -1,4 +1,4 @@
-from todo_rpg.application.exceptions import UserNotFoundError
+from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import (
     UserRepositoryProtocol,
     UoWProtocol,
@@ -20,6 +20,7 @@ class DeleteCurrentUserInteractor:
     async def __call__(self, session_token) -> None:
         user_id = await self.session_repo.get_user_id_by_session_token(session_token)
         if user_id is None:
-            raise UserNotFoundError()
+            raise SessionNotFoundError()
         await self.repo.delete(user_id)
         await self.uow.commit()
+        await self.session_repo.delete_session(session_token)
