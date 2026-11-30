@@ -39,7 +39,7 @@ class CreateUserInteractor:
         )
         self.repo.save(user)
 
-        session_token = await self.session_repo.create_session(str(user.id))
+        session_token = await self.session_repo.create_session(user.id)
         user_result = UserMapper.to_auth_dto(domain=user, session_token=session_token)
 
         await self.uow.commit()

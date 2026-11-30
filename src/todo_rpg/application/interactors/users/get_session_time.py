@@ -11,6 +11,8 @@ class GetSessionTimeInteractor:
         if session_token is None:
             raise SessionNotFoundError()
         session_time = await self.session_repo.get_session_time(session_token)
+        if session_time is None:
+            raise SessionNotFoundError
         hours = session_time // 3600
         minutes = (session_time % 3600) // 60
         seconds = session_time % 60

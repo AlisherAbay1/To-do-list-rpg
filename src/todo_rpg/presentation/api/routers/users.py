@@ -129,17 +129,17 @@ async def get_session_time(
     return await interactor(session_token)
 
 
-@router.patch("/auth/refresh", response_model=MessageSchema)
+@router.patch("/auth/refresh", status_code=204)
 async def refresh(
     interactor: FromDishka[RefreshSessionTokenInteractor],
     session_token: str = Cookie(None),
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
-    return await interactor(session_token)
+    await interactor(session_token)
 
 
-@router.delete("/auth/logout")
+@router.delete("/auth/logout", status_code=204)
 async def logout(
     interactor: FromDishka[DeleteSessionInteractor],
     response: Response,
@@ -149,7 +149,6 @@ async def logout(
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
     await interactor(session_token)
-    return MessageSchema(message="Session is deleted")
 
 
 @router.patch("/me/email-change")

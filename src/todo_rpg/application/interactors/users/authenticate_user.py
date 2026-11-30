@@ -29,5 +29,5 @@ class AuthenticateUserInteractor:
             raise UserNotFoundError()
         if not self.password_manager.password_verify(dto.password, user.password):
             raise IncorrectPasswordError()
-        session_token = await self.session_repo.create_session(str(user.id))
+        session_token = await self.session_repo.create_session(user.id)
         return UserMapper.to_auth_dto(domain=user, session_token=session_token)
