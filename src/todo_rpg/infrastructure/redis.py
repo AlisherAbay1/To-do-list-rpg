@@ -64,7 +64,7 @@ class RedisSessionRepository(SessionRepositoryProtocol):
             async with self._session.pipeline(transaction=True) as transaction:
                 try:
                     await transaction.watch(user_sessions_key)
-                    session_tokens = transaction.zrange(user_sessions_key, 0, -1)
+                    session_tokens = await transaction.zrange(user_sessions_key, 0, -1)
                     transaction.multi()
                     if session_tokens:
                         transaction.delete(
@@ -89,7 +89,7 @@ class RedisSessionRepository(SessionRepositoryProtocol):
     async def get_session_time(self, session_token: str) -> Optional[int]:
         session_ttl = await self._session.ttl(self._session_key(session_token))
         if session_ttl == -1:
-            raise SessionWithoutTTLError(f"Session {session_token} has no TTL")
+            raise SessionWithoutTTLError(f"Session {session_token[:8]} has no TTL")
         if session_ttl == -2:
             return None
         return session_ttl
