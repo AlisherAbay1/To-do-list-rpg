@@ -52,6 +52,17 @@ class RedisSessionRepository(SessionRepositoryProtocol):
             deleted_sessions_amount, *_ = await transaction.execute()
         return bool(deleted_sessions_amount)
 
+    async def delete_all_user_sessions(self, user_id: UUID) -> None:
+        user_sessions_key = self._user_sessions_key(user_id)
+        session_tokens = await self._session.zrange(user_sessions_key, 0, -1)
+        async with self._session.pipeline(transaction=True) as transaction:
+            if session_tokens:
+                transaction.delete(
+                    *(f"session:{session_token}" for session_token in session_tokens)
+                )
+            transaction.delete(user_sessions_key)
+            await transaction.execute()
+
     async def get_user_id_by_session_token(self, session_token: str) -> Optional[UUID]:
         user_id = await self._session.get(self._session_key(session_token))
         if user_id is None:
