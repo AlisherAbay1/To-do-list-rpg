@@ -29,4 +29,5 @@ class DeleteCurrentUserInteractor:
         try:
             await self.session_repo.delete_all_user_sessions(user_id)
         except UnableToDeleteUserSessionsError:
+            # TODO: log
             pass

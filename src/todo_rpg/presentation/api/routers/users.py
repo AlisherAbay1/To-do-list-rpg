@@ -177,7 +177,7 @@ async def update_current_user_password(
     )
     await interactor(dto, session_token)
 
-    return MessageSchema(message="Password updated successfully")
+    return MessageSchema(message="Password updated successfully. Please, log in again")
 
 
 @router.delete("/me", status_code=204)

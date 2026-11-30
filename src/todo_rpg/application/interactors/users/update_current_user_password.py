@@ -30,12 +30,13 @@ class UpdateCurrentUserPasswordInteractor:
         if user_id is None:
             raise SessionNotFoundError()
 
-        await self.session_repo.delete_all_user_sessions(user_id)
-
         user = await self.repo.get_user(user_id)
         if not user:
             raise UserNotFoundError()
         if not self.password_manager.password_verify(dto.old_password, user.password):
             raise IncorrectPasswordError()
+
+        await self.session_repo.delete_all_user_sessions(user_id)
+
         user.password = self.password_manager.hash_password(dto.new_password)
         await self.uow.commit()
