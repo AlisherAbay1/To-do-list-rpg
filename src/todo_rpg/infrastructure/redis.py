@@ -58,7 +58,10 @@ class RedisSessionRepository(SessionRepositoryProtocol):
         async with self._session.pipeline(transaction=True) as transaction:
             if session_tokens:
                 transaction.delete(
-                    *(f"session:{session_token}" for session_token in session_tokens)
+                    *(
+                        self._session_key(session_token)
+                        for session_token in session_tokens
+                    )
                 )
             transaction.delete(user_sessions_key)
             await transaction.execute()

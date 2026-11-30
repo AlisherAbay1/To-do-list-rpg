@@ -14,7 +14,7 @@ class GetCurrentUserInteractor:
         self.repo = repo
         self.session_repo = session_repo
 
-    async def __call__(self, session_token) -> UserDTO:
+    async def __call__(self, session_token: str) -> UserDTO:
         user_id = await self.session_repo.get_user_id_by_session_token(session_token)
         if user_id is None:
             raise SessionNotFoundError()

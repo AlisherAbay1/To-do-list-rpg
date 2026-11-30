@@ -7,12 +7,10 @@ class GetSessionTimeInteractor:
     def __init__(self, session_repo: SessionRepositoryProtocol) -> None:
         self.session_repo = session_repo
 
-    async def __call__(self, session_token: str | None) -> MessageDTO:
-        if session_token is None:
-            raise SessionNotFoundError()
+    async def __call__(self, session_token: str) -> MessageDTO:
         session_time = await self.session_repo.get_session_time(session_token)
         if session_time is None:
-            raise SessionNotFoundError
+            raise SessionNotFoundError()
         hours = session_time // 3600
         minutes = (session_time % 3600) // 60
         seconds = session_time % 60

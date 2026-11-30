@@ -17,7 +17,7 @@ class DeleteCurrentUserInteractor:
         self.session_repo = session_repo
         self.uow = uow
 
-    async def __call__(self, session_token) -> None:
+    async def __call__(self, session_token: str) -> None:
         user_id = await self.session_repo.get_user_id_by_session_token(session_token)
         if user_id is None:
             raise SessionNotFoundError()
