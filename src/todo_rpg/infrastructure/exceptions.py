@@ -8,7 +8,3 @@ class SessionStorageError(InfrastructureError):
 
 class SessionWithoutTTLError(SessionStorageError):
     pass
-
-
-class SessionConcurrencyError(SessionStorageError):
-    pass

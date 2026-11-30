@@ -33,6 +33,10 @@ class SessionNotFoundError(ToDoRpgBaseException):
     pass
 
 
+class UnableToDeleteUserSessionsError(ToDoRpgBaseException):
+    pass
+
+
 class AccessDeniedError(ToDoRpgBaseException):
     pass
 

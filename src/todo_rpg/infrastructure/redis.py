@@ -1,14 +1,12 @@
 from uuid import UUID
 from secrets import token_urlsafe
 from redis.asyncio import Redis, WatchError
+from todo_rpg.application.exceptions import UnableToDeleteUserSessionsError
 from todo_rpg.infrastructure.config import config
 from typing import Optional
 import time
 from todo_rpg.application.interfaces.session_interface import SessionRepositoryProtocol
-from todo_rpg.infrastructure.exceptions import (
-    SessionWithoutTTLError,
-    SessionConcurrencyError,
-)
+from todo_rpg.infrastructure.exceptions import SessionWithoutTTLError
 
 MAX_USER_SESSION_DELETE_ATTEMPTS = 3
 
@@ -60,7 +58,7 @@ class RedisSessionRepository(SessionRepositoryProtocol):
 
     async def delete_all_user_sessions(self, user_id: UUID) -> None:
         user_sessions_key = self._user_sessions_key(user_id)
-        for attempt in range(MAX_USER_SESSION_DELETE_ATTEMPTS):
+        for _ in range(MAX_USER_SESSION_DELETE_ATTEMPTS):
             async with self._session.pipeline(transaction=True) as transaction:
                 try:
                     await transaction.watch(user_sessions_key)
@@ -78,7 +76,7 @@ class RedisSessionRepository(SessionRepositoryProtocol):
                     return
                 except WatchError:
                     continue
-        raise SessionConcurrencyError()
+        raise UnableToDeleteUserSessionsError()
 
     async def get_user_id_by_session_token(self, session_token: str) -> Optional[UUID]:
         user_id = await self._session.get(self._session_key(session_token))

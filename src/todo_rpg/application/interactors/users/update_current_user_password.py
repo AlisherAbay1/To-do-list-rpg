@@ -29,6 +29,9 @@ class UpdateCurrentUserPasswordInteractor:
         user_id = await self.session_repo.get_user_id_by_session_token(session_token)
         if user_id is None:
             raise SessionNotFoundError()
+
+        await self.session_repo.delete_all_user_sessions(user_id)
+
         user = await self.repo.get_user(user_id)
         if not user:
             raise UserNotFoundError()

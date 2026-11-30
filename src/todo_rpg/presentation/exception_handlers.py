@@ -1,4 +1,5 @@
 from todo_rpg.application.exceptions import (
+    UnableToDeleteUserSessionsError,
     UserNotFoundError,
     TargetUserNotFoundError,
     TaskNotFoundError,
@@ -107,6 +108,15 @@ def register_exceptions(app: FastAPI):
     @app.exception_handler(SessionNotFoundError)
     async def session_not_found(request: Request, exc: SessionNotFoundError):
         return JSONResponse(status_code=401, content={"detail": "Session not found"})
+
+    @app.exception_handler(UnableToDeleteUserSessionsError)
+    async def unable_to_delete_user_sessions(
+        request: Request, exc: UnableToDeleteUserSessionsError
+    ):
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "The operation failed, please try again"},
+        )
 
     @app.exception_handler(AccessDeniedError)
     async def task_access_denied(request: Request, exc: AccessDeniedError):
