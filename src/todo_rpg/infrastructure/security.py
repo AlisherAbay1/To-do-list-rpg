@@ -1,6 +1,7 @@
 from passlib.hash import argon2
-from todo_rpg.infrastructure.config import Config
+
 from todo_rpg.application.interfaces import PasswordManagerProtocol
+from todo_rpg.infrastructure.config import Config
 
 
 class PasswordManager(PasswordManagerProtocol):

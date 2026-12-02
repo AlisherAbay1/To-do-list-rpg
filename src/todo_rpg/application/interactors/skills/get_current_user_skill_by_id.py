@@ -1,16 +1,17 @@
+from uuid import UUID
+
+from todo_rpg.application.dto import SkillWithTasksAndNextLvlXpDTO
+from todo_rpg.application.exceptions import (
+    AccessDeniedError,
+    SessionNotFoundError,
+    SkillNotFoundError,
+)
 from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
     SkillRepositoryProtocol,
     TaskRepositoryProtocol,
-    SessionRepositoryProtocol,
 )
 from todo_rpg.application.mappers import ExtendedSkillMapper
-from uuid import UUID
-from todo_rpg.application.exceptions import (
-    SkillNotFoundError,
-    SessionNotFoundError,
-    AccessDeniedError,
-)
-from todo_rpg.application.dto import SkillWithTasksAndNextLvlXpDTO
 
 
 class GetCurrentUserSkillInteractor:

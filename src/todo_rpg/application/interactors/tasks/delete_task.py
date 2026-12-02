@@ -1,10 +1,10 @@
 from uuid import UUID
 
-from todo_rpg.application.exceptions import TaskNotFoundError, SessionNotFoundError
+from todo_rpg.application.exceptions import SessionNotFoundError, TaskNotFoundError
 from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
     TaskRepositoryProtocol,
     UoWProtocol,
-    SessionRepositoryProtocol,
 )
 
 

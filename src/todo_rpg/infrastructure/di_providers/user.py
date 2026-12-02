@@ -1,22 +1,23 @@
-from dishka import Provider, provide, Scope
+from dishka import Provider, Scope, provide
+
+from todo_rpg.application.interactors import (
+    AuthenticateUserInteractor,
+    ChangeCurrentUserRankInteractor,
+    CreateUserInteractor,
+    DeleteCurrentUserInteractor,
+    DeleteSessionInteractor,
+    GetAllUsersInteractor,
+    GetCurrentUserInteractor,
+    GetSessionTimeInteractor,
+    GetUserInteractor,
+    RefreshSessionTokenInteractor,
+    UpdateCurrentUserEmailInteractor,
+    UpdateCurrentUserPasswordInteractor,
+)
 from todo_rpg.application.interfaces import (
     UserRepositoryProtocol,
 )
 from todo_rpg.infrastructure.database.repositories import UserRepository
-from todo_rpg.application.interactors import (
-    GetAllUsersInteractor,
-    UpdateCurrentUserEmailInteractor,
-    DeleteCurrentUserInteractor,
-    GetUserInteractor,
-    GetSessionTimeInteractor,
-    UpdateCurrentUserPasswordInteractor,
-    CreateUserInteractor,
-    GetCurrentUserInteractor,
-    AuthenticateUserInteractor,
-    DeleteSessionInteractor,
-    RefreshSessionTokenInteractor,
-    ChangeCurrentUserRankInteractor,
-)
 
 
 class UserProvider(Provider):

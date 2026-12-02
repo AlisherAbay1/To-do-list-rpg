@@ -1,19 +1,20 @@
+from uuid import UUID
+
+from todo_rpg.application.dto import ItemWithRequirementsDTO
+from todo_rpg.application.exceptions import (
+    AccessDeniedError,
+    ItemNotFoundError,
+    SessionNotFoundError,
+)
 from todo_rpg.application.interfaces import (
     ItemRepositoryProtocol,
-    SkillRepositoryProtocol,
     SessionRepositoryProtocol,
+    SkillRepositoryProtocol,
     UoWProtocol,
 )
-from todo_rpg.domain import ItemRequirement
-from todo_rpg.application.exceptions import (
-    SessionNotFoundError,
-    ItemNotFoundError,
-    AccessDeniedError,
-)
-from todo_rpg.domain.exceptions import SkillIsAlreadyInRequirementsError
 from todo_rpg.application.mappers import ItemExtendedMapper
-from uuid import UUID
-from todo_rpg.application.dto import ItemWithRequirementsDTO
+from todo_rpg.domain import ItemRequirement
+from todo_rpg.domain.exceptions import SkillIsAlreadyInRequirementsError
 
 
 class AddCurrentUserItemRequirementInteractor:

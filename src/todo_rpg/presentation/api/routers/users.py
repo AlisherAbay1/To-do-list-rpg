@@ -1,16 +1,12 @@
-from todo_rpg.application.dto.common.users import UserDTO
-
-
-from todo_rpg.presentation.schemas.common.users import UserSuccessAuthSchema
-
-
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
 from fastapi import APIRouter, Cookie, HTTPException, Response
 from pydantic import UUID7
 
 from todo_rpg.application.dto import UserPasswordDTO
+from todo_rpg.application.dto.common.users import UserDTO
 from todo_rpg.application.interactors import (
     AuthenticateUserInteractor,
+    ChangeCurrentUserRankInteractor,
     CreateUserInteractor,
     DeleteCurrentUserInteractor,
     DeleteSessionInteractor,
@@ -21,7 +17,6 @@ from todo_rpg.application.interactors import (
     RefreshSessionTokenInteractor,
     UpdateCurrentUserEmailInteractor,
     UpdateCurrentUserPasswordInteractor,
-    ChangeCurrentUserRankInteractor,
 )
 from todo_rpg.infrastructure.config import config
 from todo_rpg.presentation.mappers import UserSchemaMapper
@@ -34,6 +29,7 @@ from todo_rpg.presentation.schemas import (
     UserSchemaRead,
     UserSignInSchema,
 )
+from todo_rpg.presentation.schemas.common.users import UserSuccessAuthSchema
 
 router = APIRouter(prefix="/users", route_class=DishkaRoute)
 

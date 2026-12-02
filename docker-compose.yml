@@ -4,6 +4,10 @@ services:
     ports: 
       - "8000:8000"
     environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
       - PEPPER=${PEPPER}
       - DB_PASSWORD=${DB_PASSWORD}
     depends_on:
@@ -11,7 +15,7 @@ services:
       - redis
     volumes:
       - ./src:/todo_rpg/src
-      - ./alembic:/todo_rpg/alembic
+      - ./alembic:/todo_rpg/alembicz
   db:
     image: postgres:18
     ports:

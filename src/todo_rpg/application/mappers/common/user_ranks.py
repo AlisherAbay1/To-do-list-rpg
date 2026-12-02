@@ -1,6 +1,7 @@
-from todo_rpg.domain import UserRank
+from collections.abc import Sequence
+
 from todo_rpg.application.dto import UserRankDTO
-from typing import Sequence
+from todo_rpg.domain import UserRank
 
 
 class UserRankMapper:

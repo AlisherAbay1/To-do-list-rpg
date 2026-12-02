@@ -1,17 +1,18 @@
-from todo_rpg.application.interfaces import (
-    ShopRepositoryProtocol,
-    ItemRepositoryProtocol,
-    SessionRepositoryProtocol,
-)
-from todo_rpg.application.mappers import ExtendedShopMapper
+from uuid import UUID
+
 from todo_rpg.application.dto import ShopListingShortWithFitRequirementsDTO
 from todo_rpg.application.exceptions import (
-    SessionNotFoundError,
-    ShopListingNotFoundError,
     AccessDeniedError,
     ItemNotFoundError,
+    SessionNotFoundError,
+    ShopListingNotFoundError,
 )
-from uuid import UUID
+from todo_rpg.application.interfaces import (
+    ItemRepositoryProtocol,
+    SessionRepositoryProtocol,
+    ShopRepositoryProtocol,
+)
+from todo_rpg.application.mappers import ExtendedShopMapper
 
 
 class GetCurrentUserShopListingByIdInteractor:

@@ -1,8 +1,10 @@
-from sqlalchemy.ext.asyncio import AsyncSession
-from todo_rpg.domain import TaskCategory
-from typing import Optional, Sequence
+from collections.abc import Sequence
 from uuid import UUID
+
 from sqlalchemy import delete, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from todo_rpg.domain import TaskCategory
 
 
 class TaskCategoriesRepository:
@@ -27,7 +29,7 @@ class TaskCategoriesRepository:
 
     async def get_task_category_by_id(
         self, task_category_id: UUID
-    ) -> Optional[TaskCategory]:
+    ) -> TaskCategory | None:
         task_category = (
             select(TaskCategory)
             .where(TaskCategory.id == task_category_id)

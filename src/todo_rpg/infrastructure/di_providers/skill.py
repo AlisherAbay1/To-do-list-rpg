@@ -1,19 +1,20 @@
-from dishka import Provider, provide, Scope
+from dishka import Provider, Scope, provide
+
+from todo_rpg.application.interactors import (
+    ClearExpiredSkillsInteractor,
+    CreateCurrentUserSkillInteractor,
+    DeleteCurrentUserSkillInteractor,
+    DeleteSkillInteractor,
+    GetAllSkillsInteractor,
+    GetCurrentUserSkillInteractor,
+    GetCurrentUserSkillsInteractor,
+    GetSkillInteractor,
+    UpdateCurrentUserSkillInteractor,
+)
 from todo_rpg.application.interfaces import (
     SkillRepositoryProtocol,
 )
 from todo_rpg.infrastructure.database.repositories import SkillRepository
-from todo_rpg.application.interactors import (
-    GetAllSkillsInteractor,
-    GetCurrentUserSkillsInteractor,
-    CreateCurrentUserSkillInteractor,
-    GetSkillInteractor,
-    DeleteSkillInteractor,
-    ClearExpiredSkillsInteractor,
-    DeleteCurrentUserSkillInteractor,
-    GetCurrentUserSkillInteractor,
-    UpdateCurrentUserSkillInteractor,
-)
 
 
 class SkillProvider(Provider):

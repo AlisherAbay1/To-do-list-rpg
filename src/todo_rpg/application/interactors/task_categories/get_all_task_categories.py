@@ -1,15 +1,15 @@
-from todo_rpg.application.interfaces import (
-    TaskCategoriesRepositoryProtocol,
-    SessionRepositoryProtocol,
-    UserRepositoryProtocol,
-)
+from todo_rpg.application.dto import TaskCategoryDTO
 from todo_rpg.application.exceptions import (
+    AccessDeniedError,
     SessionNotFoundError,
     UserNotFoundError,
-    AccessDeniedError,
+)
+from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
+    TaskCategoriesRepositoryProtocol,
+    UserRepositoryProtocol,
 )
 from todo_rpg.application.mappers.common import TaskCategoriesMapper
-from todo_rpg.application.dto import TaskCategoryDTO
 
 
 class GetAllTaskCategoriesInteractor:

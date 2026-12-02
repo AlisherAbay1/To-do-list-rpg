@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional
 from uuid import UUID
 
 from todo_rpg.application.dto.common.items import ItemDTO
@@ -18,13 +17,13 @@ from todo_rpg.domain.enums.task_types import (
 class TaskWithUserAndSkillsDTO:
     id: UUID
     title: str
-    description: Optional[str]
-    category_id: Optional[UUID]
+    description: str | None
+    category_id: UUID | None
     xp: int
     gold: int
-    repeat_limit: Optional[int]
-    repeat_frequency: Optional[TaskRepeatFrequency]
-    deadline: Optional[datetime]
+    repeat_limit: int | None
+    repeat_frequency: TaskRepeatFrequency | None
+    deadline: datetime | None
 
     user: UserDTO
     skills: list[SkillDTO]
@@ -35,20 +34,20 @@ class TaskWithSkillsAndItemsDTO:
     id: UUID
     user_id: UUID
     title: str
-    description: Optional[str]
-    category_id: Optional[UUID]
-    repeat_limit: Optional[int]
-    repeat_frequency: Optional[TaskRepeatFrequency]
-    deadline: Optional[datetime]
+    description: str | None
+    category_id: UUID | None
+    repeat_limit: int | None
+    repeat_frequency: TaskRepeatFrequency | None
+    deadline: datetime | None
     created_at: datetime
-    last_completed_at: Optional[datetime]
-    type: Optional[TaskType]
-    difficulty: Optional[TaskDifficulty]
-    priority: Optional[TaskPriority]
-    custom_xp_reward: Optional[int]
-    custom_gold_reward: Optional[int]
+    last_completed_at: datetime | None
+    type: TaskType | None
+    difficulty: TaskDifficulty | None
+    priority: TaskPriority | None
+    custom_xp_reward: int | None
+    custom_gold_reward: int | None
     deleted: bool
-    deleted_at: Optional[datetime]
+    deleted_at: datetime | None
 
     skills: list[SkillDTO]
     items: list[ItemDTO]

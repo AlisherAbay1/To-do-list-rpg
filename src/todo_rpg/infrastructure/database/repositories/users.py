@@ -1,4 +1,4 @@
-from typing import Optional, Sequence
+from collections.abc import Sequence
 from uuid import UUID
 
 from sqlalchemy import exists, select
@@ -19,17 +19,17 @@ class UserRepository:
         users = await self._session.scalars(stmt)
         return users.all()
 
-    async def get_user(self, user_id: UUID) -> Optional[User]:
+    async def get_user(self, user_id: UUID) -> User | None:
         stmt = select(User).where(User.id == user_id).with_for_update()
         user = await self._session.scalar(stmt)
         return user
 
-    async def get_user_by_username(self, username: str) -> Optional[User]:
+    async def get_user_by_username(self, username: str) -> User | None:
         stmt = select(User).where(User.username == username).with_for_update()
         user = await self._session.scalar(stmt)
         return user
 
-    async def get_user_by_email(self, email: str) -> Optional[User]:
+    async def get_user_by_email(self, email: str) -> User | None:
         stmt = select(User).where(User.email == email).with_for_update()
         user = await self._session.scalar(stmt)
         return user
@@ -43,13 +43,13 @@ class UserRepository:
             raise UserNotFoundError()
         await self._session.delete(user)
 
-    async def is_username_taken(self, username: str) -> Optional[bool]:
+    async def is_username_taken(self, username: str) -> bool | None:
         does_exist = await self._session.scalar(
             select(exists().where(User.username == username))
         )
         return does_exist
 
-    async def is_email_taken(self, email: str) -> Optional[bool]:
+    async def is_email_taken(self, email: str) -> bool | None:
         does_exist = await self._session.scalar(
             select(exists().where(User.email == email))
         )

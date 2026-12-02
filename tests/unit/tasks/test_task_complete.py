@@ -1,11 +1,13 @@
+from datetime import UTC, datetime
+
 import pytest
+
 from tests.factories import make_task
+from todo_rpg.domain.enums import TaskRepeatFrequency
 from todo_rpg.domain.exceptions import (
     TaskAlreadyDoneError,
     TaskExecutedTooEarlyError,
 )
-from datetime import datetime, timezone
-from todo_rpg.domain.enums import TaskRepeatFrequency
 
 
 def test_repeat_limit():
@@ -30,7 +32,7 @@ def test_task_already_done_error():
 )
 def test_task_executed_too_early_error(repeat_frequency: TaskRepeatFrequency):
     task = make_task(
-        last_completed_at=datetime.now(tz=timezone.utc),
+        last_completed_at=datetime.now(tz=UTC),
         repeat_frequency=repeat_frequency,
     )
     with pytest.raises(TaskExecutedTooEarlyError):

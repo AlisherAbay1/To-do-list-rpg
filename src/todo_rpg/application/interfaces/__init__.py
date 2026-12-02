@@ -1,31 +1,31 @@
 from .repositories_interfaces import (
+    InventoryRepositoryProtocol,
     ItemRepositoryProtocol,
     ShopRepositoryProtocol,
-    TaskRepositoryProtocol,
-    UserRepositoryProtocol,
-    SkillRepositoryProtocol,
-    InventoryRepositoryProtocol,
-    TaskHistoryRepositoryProtocol,
-    TaskCategoriesRepositoryProtocol,
-    UserRankRepositoryProtocol,
     ShopTransactionRepositoryProtocol,
+    SkillRepositoryProtocol,
+    TaskCategoriesRepositoryProtocol,
+    TaskHistoryRepositoryProtocol,
+    TaskRepositoryProtocol,
+    UserRankRepositoryProtocol,
+    UserRepositoryProtocol,
 )
+from .security_interfaces import PasswordManagerProtocol
 from .session_interface import SessionRepositoryProtocol
 from .transaction_interfaces import UoWProtocol
-from .security_interfaces import PasswordManagerProtocol
 
 __all__ = (
-    "ItemRepositoryProtocol",
-    "ShopRepositoryProtocol",
-    "TaskRepositoryProtocol",
-    "UserRepositoryProtocol",
-    "SkillRepositoryProtocol",
     "InventoryRepositoryProtocol",
-    "TaskHistoryRepositoryProtocol",
-    "TaskCategoriesRepositoryProtocol",
+    "ItemRepositoryProtocol",
+    "PasswordManagerProtocol",
     "SessionRepositoryProtocol",
+    "ShopRepositoryProtocol",
+    "ShopTransactionRepositoryProtocol",
+    "SkillRepositoryProtocol",
+    "TaskCategoriesRepositoryProtocol",
+    "TaskHistoryRepositoryProtocol",
+    "TaskRepositoryProtocol",
     "UoWProtocol",
     "UserRankRepositoryProtocol",
-    "ShopTransactionRepositoryProtocol",
-    "PasswordManagerProtocol",
+    "UserRepositoryProtocol",
 )

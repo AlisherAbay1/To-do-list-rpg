@@ -1,10 +1,10 @@
-from todo_rpg.application.interfaces import (
-    TaskCategoriesRepositoryProtocol,
-    SessionRepositoryProtocol,
-)
-from todo_rpg.application.mappers.common import TaskCategoriesMapper
 from todo_rpg.application.dto import TaskCategoryDTO
 from todo_rpg.application.exceptions import SessionNotFoundError
+from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
+    TaskCategoriesRepositoryProtocol,
+)
+from todo_rpg.application.mappers.common import TaskCategoriesMapper
 
 
 class GetCurrentUserTaskCategoriesInteractor:

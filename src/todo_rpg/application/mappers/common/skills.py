@@ -1,6 +1,7 @@
-from todo_rpg.domain import Skill
+from collections.abc import Sequence
+
 from todo_rpg.application.dto.common.skills import SkillDTO, SkillShortDTO
-from typing import Sequence
+from todo_rpg.domain import Skill
 
 
 class SkillMapper:

@@ -1,35 +1,36 @@
-from todo_rpg.application.exceptions import (
-    UnableToDeleteUserSessionsError,
-    UserNotFoundError,
-    TargetUserNotFoundError,
-    TaskNotFoundError,
-    SkillNotFoundError,
-    ItemNotFoundError,
-    SessionNotFoundError,
-    AccessDeniedError,
-    TaskNotFoundInHistoryError,
-    TaskCategoryNotFoundError,
-    ShopListingNotFoundError,
-    InventoryItemNotFoundError,
-    ShopTransactionCannotBeCancelledError,
-    ShopListingAlreadyExistsError,
-    UserRankNotFoundError,
-    ShopTransactionNotFoundError,
-    TaskHistoryNotFoundError,
-)
-from todo_rpg.domain.exceptions import (
-    TaskAlreadyDoneError,
-    SkillIsAlreadyInRequirementsError,
-    SkillRequirementsNotMetError,
-    TaskExecutedTooEarlyError,
-    EmailAlreadyTakenError,
-    IncorrectPasswordError,
-    UsernameAlreadyTakenError,
-    ShopListingAmountIsZeroError,
-    UserBalanceNotEnoughError,
-)
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+
+from todo_rpg.application.exceptions import (
+    AccessDeniedError,
+    InventoryItemNotFoundError,
+    ItemNotFoundError,
+    SessionNotFoundError,
+    ShopListingAlreadyExistsError,
+    ShopListingNotFoundError,
+    ShopTransactionCannotBeCancelledError,
+    ShopTransactionNotFoundError,
+    SkillNotFoundError,
+    TargetUserNotFoundError,
+    TaskCategoryNotFoundError,
+    TaskHistoryNotFoundError,
+    TaskNotFoundError,
+    TaskNotFoundInHistoryError,
+    UnableToDeleteUserSessionsError,
+    UserNotFoundError,
+    UserRankNotFoundError,
+)
+from todo_rpg.domain.exceptions import (
+    EmailAlreadyTakenError,
+    IncorrectPasswordError,
+    ShopListingAmountIsZeroError,
+    SkillIsAlreadyInRequirementsError,
+    SkillRequirementsNotMetError,
+    TaskAlreadyDoneError,
+    TaskExecutedTooEarlyError,
+    UserBalanceNotEnoughError,
+    UsernameAlreadyTakenError,
+)
 
 
 def register_exceptions(app: FastAPI):

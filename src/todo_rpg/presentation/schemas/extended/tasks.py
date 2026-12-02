@@ -1,36 +1,37 @@
+from datetime import datetime
+from uuid import UUID
+
 from pydantic import BaseModel
+
 from todo_rpg.domain.enums import (
-    TaskRepeatFrequency,
     TaskDifficulty,
     TaskPriority,
+    TaskRepeatFrequency,
     TaskType,
 )
 from todo_rpg.presentation.schemas.common.items import ItemSchemaRead
 from todo_rpg.presentation.schemas.common.skills import SkillSchemaRead
 from todo_rpg.presentation.schemas.common.users import UserSchemaRead
-from typing import Optional
-from datetime import datetime
-from uuid import UUID
 
 
 class TaskWithSkillsAndItemsSchemaRead(BaseModel):
     id: UUID
     user_id: UUID
     title: str
-    description: Optional[str]
-    category_id: Optional[UUID]
-    repeat_limit: Optional[int]
-    repeat_frequency: Optional[TaskRepeatFrequency]
-    deadline: Optional[datetime]
-    last_completed_at: Optional[datetime]
+    description: str | None
+    category_id: UUID | None
+    repeat_limit: int | None
+    repeat_frequency: TaskRepeatFrequency | None
+    deadline: datetime | None
+    last_completed_at: datetime | None
     created_at: datetime
-    type: Optional[TaskType]
-    difficulty: Optional[TaskDifficulty]
-    priority: Optional[TaskPriority]
-    custom_xp_reward: Optional[int]
-    custom_gold_reward: Optional[int]
+    type: TaskType | None
+    difficulty: TaskDifficulty | None
+    priority: TaskPriority | None
+    custom_xp_reward: int | None
+    custom_gold_reward: int | None
     deleted: bool
-    deleted_at: Optional[datetime]
+    deleted_at: datetime | None
 
     skills: list[SkillSchemaRead] = []
     items: list[ItemSchemaRead] = []
@@ -39,13 +40,13 @@ class TaskWithSkillsAndItemsSchemaRead(BaseModel):
 class TaskWithUserAndSkillsSchema(BaseModel):
     id: UUID
     title: str
-    description: Optional[str]
-    category_id: Optional[UUID]
+    description: str | None
+    category_id: UUID | None
     xp: int
     gold: int
-    repeat_limit: Optional[int]
-    repeat_frequency: Optional[TaskRepeatFrequency]
-    deadline: Optional[datetime]
+    repeat_limit: int | None
+    repeat_frequency: TaskRepeatFrequency | None
+    deadline: datetime | None
 
     user: UserSchemaRead
     skills: list[SkillSchemaRead]

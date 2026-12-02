@@ -1,7 +1,7 @@
-from typing import Sequence
+from collections.abc import Sequence
 
+from todo_rpg.application.dto import TaskDetailDTO, TaskDTO
 from todo_rpg.domain import Task
-from todo_rpg.application.dto import TaskDTO, TaskDetailDTO
 
 
 class TaskMapper:

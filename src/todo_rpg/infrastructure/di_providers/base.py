@@ -1,23 +1,25 @@
-from dishka import Provider, provide, Scope
-from sqlalchemy.ext.asyncio import (
-    async_sessionmaker,
-    AsyncSession,
-    create_async_engine,
-    AsyncEngine,
-)
+from collections.abc import AsyncGenerator
+
+from dishka import Provider, Scope, provide
+from redis.asyncio import ConnectionPool, Redis
 from sqlalchemy.engine import URL
-from redis.asyncio import Redis, ConnectionPool
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+
 from todo_rpg.application.interfaces import (
+    PasswordManagerProtocol,
     SessionRepositoryProtocol,
     UoWProtocol,
-    PasswordManagerProtocol,
 )
+from todo_rpg.infrastructure.config import Config, config
 from todo_rpg.infrastructure.database.repositories import (
     RedisSessionRepository,
     UoW,
 )
-from collections.abc import AsyncGenerator
-from todo_rpg.infrastructure.config import config, Config
 from todo_rpg.infrastructure.security import PasswordManager
 
 

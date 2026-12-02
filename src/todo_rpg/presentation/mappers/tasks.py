@@ -1,16 +1,16 @@
-from todo_rpg.presentation.schemas import (
-    TaskFilterParams,
-    TaskSortParams,
-    TaskSchemaCreate,
-    TaskSchemaUpdate,
-)
 from todo_rpg.application.dto import (
+    TaskCreateDTO,
     TaskFilterParamsDTO,
     TaskSortParamsDTO,
-    TaskCreateDTO,
     TaskUpdateDTO,
 )
 from todo_rpg.domain.sentinel_types import UNSET
+from todo_rpg.presentation.schemas import (
+    TaskFilterParams,
+    TaskSchemaCreate,
+    TaskSchemaUpdate,
+    TaskSortParams,
+)
 
 
 class TaskSchemaMapper:

@@ -1,12 +1,12 @@
-from typing import Optional, Sequence
+from collections.abc import Sequence
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
-from datetime import datetime, timezone, timedelta
 
-from sqlalchemy import and_, delete, desc, select, func
+from sqlalchemy import and_, delete, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from todo_rpg.application.dto import TaskFilterParamsDTO, TaskSortParamsDTO
-from todo_rpg.domain import Task, Skill
+from todo_rpg.domain import Skill, Task
 from todo_rpg.domain.enums import TaskRepeatFrequency
 
 
@@ -65,7 +65,7 @@ class TaskRepository:
     async def get_overdue_tasks_by_user_id(self, user_id: UUID) -> Sequence[Task]:
         tasks = select(Task).where(
             Task.user_id == user_id,
-            Task.deadline < datetime.now(tz=timezone.utc),
+            Task.deadline < datetime.now(tz=UTC),
             Task.deleted == False,
         )
         result = await self._session.scalars(tasks)
@@ -79,7 +79,7 @@ class TaskRepository:
         result = await self._session.scalars(tasks)
         return result.all()
 
-    async def get_task_by_id(self, task_id: UUID, user_id: UUID) -> Optional[Task]:
+    async def get_task_by_id(self, task_id: UUID, user_id: UUID) -> Task | None:
         task = (
             select(Task)
             .where(Task.id == task_id, Task.user_id == user_id)
@@ -102,9 +102,7 @@ class TaskRepository:
     async def get_todays_deadline_tasks_by_user_id(
         self, user_id: UUID
     ) -> Sequence[Task]:
-        today = datetime.now(tz=timezone.utc).replace(
-            hour=0, minute=0, second=0, microsecond=0
-        )
+        today = datetime.now(tz=UTC).replace(hour=0, minute=0, second=0, microsecond=0)
         next_day = today + timedelta(days=1)
         tasks = select(Task).where(
             and_(
@@ -138,18 +136,18 @@ class TaskRepository:
         return result.all()
 
     async def delete_all_tasks_deleted_more_than_year(self) -> None:
-        year_ago = datetime.now(tz=timezone.utc) - timedelta(days=365)
+        year_ago = datetime.now(tz=UTC) - timedelta(days=365)
         stmt = delete(Task).where(Task.deleted_at < year_ago)
         await self._session.execute(stmt)
 
-    async def get_amount_of_overdue_tasks(self, user_id: UUID) -> Optional[int]:
+    async def get_amount_of_overdue_tasks(self, user_id: UUID) -> int | None:
         tasks = (
             select(func.count())
             .select_from(Task)
             .where(
                 and_(
                     Task.user_id == user_id,
-                    Task.deadline < datetime.now(tz=timezone.utc),
+                    Task.deadline < datetime.now(tz=UTC),
                     Task.deleted == False,
                 )
             )

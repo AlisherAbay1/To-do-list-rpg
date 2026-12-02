@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from pathlib import Path
-from dature import load, Toml10Source, EnvFileSource, F, EnvSource
+
+from dature import EnvFileSource, EnvSource, F, Toml10Source, load
 from dature.fields.secret_str import SecretStr
 from sqlalchemy.engine import URL
 
@@ -59,16 +60,20 @@ class Config:
 
 def load_config():
     database = load(
+        Toml10Source(file=_TOML_FILE, prefix="database"),
         EnvFileSource(
             file=_ENV_FILE,
             field_mapping={F[DatabaseConfig].password: "DB_PASSWORD"},
             skip_if_missing=True,
         ),
-        EnvSource(field_mapping={F[DatabaseConfig].password: "DB_PASSWORD"}),
-        Toml10Source(file=_TOML_FILE, prefix="database"),
+        EnvSource(prefix="DB_"),
         schema=DatabaseConfig,
     )
-    redis = load(Toml10Source(file=_TOML_FILE, prefix="redis"), schema=RedisConfig)
+    redis = load(
+        Toml10Source(file=_TOML_FILE, prefix="redis"),
+        EnvSource(prefix="REDIS_"),
+        schema=RedisConfig,
+    )
     fastapi = load(
         Toml10Source(file=_TOML_FILE, prefix="fastapi"), schema=FastapiConfig
     )

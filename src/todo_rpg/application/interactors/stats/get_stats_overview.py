@@ -1,13 +1,13 @@
+from todo_rpg.application.dto import StatsOverviewDTO
+from todo_rpg.application.exceptions import SessionNotFoundError, UserNotFoundError
 from todo_rpg.application.interfaces import (
-    UserRepositoryProtocol,
-    TaskRepositoryProtocol,
+    SessionRepositoryProtocol,
     SkillRepositoryProtocol,
     TaskHistoryRepositoryProtocol,
-    SessionRepositoryProtocol,
+    TaskRepositoryProtocol,
+    UserRepositoryProtocol,
 )
-from todo_rpg.application.exceptions import SessionNotFoundError, UserNotFoundError
 from todo_rpg.application.mappers import StatsMapper
-from todo_rpg.application.dto import StatsOverviewDTO
 
 """
 - User: level, xp, xp_to_next_level, money

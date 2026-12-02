@@ -3,13 +3,13 @@ from todo_rpg.application.exceptions import (
     SessionNotFoundError,
     UserNotFoundError,
 )
-from todo_rpg.domain.exceptions import IncorrectPasswordError
 from todo_rpg.application.interfaces import (
-    UserRepositoryProtocol,
-    SessionRepositoryProtocol,
     PasswordManagerProtocol,
+    SessionRepositoryProtocol,
     UoWProtocol,
+    UserRepositoryProtocol,
 )
+from todo_rpg.domain.exceptions import IncorrectPasswordError
 
 
 class UpdateCurrentUserPasswordInteractor:

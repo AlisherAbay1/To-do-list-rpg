@@ -1,6 +1,6 @@
-from todo_rpg.domain import Item
 from todo_rpg.application.dto import ItemWithRequirementsDTO, SkillRequirementsDTO
-from todo_rpg.application.mappers.common import SkillMapper, ItemMapper
+from todo_rpg.application.mappers.common import ItemMapper, SkillMapper
+from todo_rpg.domain import Item
 
 
 class ItemExtendedMapper:

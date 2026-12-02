@@ -1,10 +1,11 @@
+from uuid import UUID
+
+from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
     TaskCategoriesRepositoryProtocol,
     UoWProtocol,
-    SessionRepositoryProtocol,
 )
-from uuid import UUID
-from todo_rpg.application.exceptions import SessionNotFoundError
 
 
 class DeleteCurrentUserTaskCategoryByIdInteractor:

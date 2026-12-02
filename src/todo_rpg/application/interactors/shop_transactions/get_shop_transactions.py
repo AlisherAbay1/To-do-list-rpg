@@ -1,10 +1,10 @@
+from todo_rpg.application.dto import ShopTransactionDTO, ShopTransactionFiltersDTO
+from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import (
     SessionRepositoryProtocol,
     ShopTransactionRepositoryProtocol,
 )
-from todo_rpg.application.dto import ShopTransactionDTO, ShopTransactionFiltersDTO
 from todo_rpg.application.mappers import ShopTransactionMapper
-from todo_rpg.application.exceptions import SessionNotFoundError
 
 
 class GetShopTransactionsInteractor:

@@ -1,8 +1,8 @@
-from typing import Optional
-from pydantic import BaseModel, EmailStr, field_validator
-from fastapi import HTTPException
 from re import match
 from uuid import UUID
+
+from fastapi import HTTPException
+from pydantic import BaseModel, EmailStr, field_validator
 
 
 class UserSchemaRead(BaseModel):
@@ -12,8 +12,8 @@ class UserSchemaRead(BaseModel):
     lvl: int
     xp: int
     is_admin: bool
-    current_rank_id: Optional[UUID]
-    profile_picture: Optional[str]
+    current_rank_id: UUID | None
+    profile_picture: str | None
     gold: int
     language: str
     timezone: str
@@ -26,8 +26,8 @@ class UserSchemaCreate(BaseModel):
     lvl: int = 1
     xp: int = 0
     is_admin: bool = False
-    current_rank_id: Optional[UUID] = None
-    profile_picture: Optional[str] = None
+    current_rank_id: UUID | None = None
+    profile_picture: str | None = None
     gold: int = 0
     language: str = "eng"
     timezone: str = "UTC"

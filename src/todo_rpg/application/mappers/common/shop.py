@@ -1,6 +1,7 @@
-from todo_rpg.domain import Shop
+from collections.abc import Sequence
+
 from todo_rpg.application.dto import ShopListingDTO, ShopListingShortDTO
-from typing import Sequence
+from todo_rpg.domain import Shop
 
 
 class ShopMapper:

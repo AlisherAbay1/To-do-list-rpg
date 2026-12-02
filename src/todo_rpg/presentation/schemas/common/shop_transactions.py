@@ -1,6 +1,7 @@
-from pydantic import BaseModel, Field, model_validator, field_validator, AwareDatetime
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import UUID
+
+from pydantic import AwareDatetime, BaseModel, Field, field_validator, model_validator
 
 
 class ShopTransactionSchemaRead(BaseModel):
@@ -23,7 +24,7 @@ class ShopTransactionFilters(BaseModel):
     @classmethod
     def transform_data_to_utc(cls, v: AwareDatetime | None):
         if v is not None:
-            return v.astimezone(tz=timezone.utc)
+            return v.astimezone(tz=UTC)
         return v
 
     @model_validator(mode="after")

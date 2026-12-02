@@ -1,10 +1,10 @@
-from typing import Sequence
+from collections.abc import Sequence
 
-from todo_rpg.domain import Task, Skill, Item, User
 from todo_rpg.application.dto import TaskWithSkillsAndItemsDTO, TaskWithUserAndSkillsDTO
-from todo_rpg.application.mappers.common.skills import SkillMapper
 from todo_rpg.application.mappers.common.items import ItemMapper
+from todo_rpg.application.mappers.common.skills import SkillMapper
 from todo_rpg.application.mappers.common.users import UserMapper
+from todo_rpg.domain import Item, Skill, Task, User
 
 
 class ExtendedTaskMapper:

@@ -1,9 +1,9 @@
+from todo_rpg.application.dto import CreateUserDTO, SignInDTO, UserEmailDTO
 from todo_rpg.presentation.schemas import (
     UserSchemaCreateAuth,
-    UserSignInSchema,
     UserSchemaPatchEmail,
+    UserSignInSchema,
 )
-from todo_rpg.application.dto import CreateUserDTO, SignInDTO, UserEmailDTO
 
 
 class UserSchemaMapper:

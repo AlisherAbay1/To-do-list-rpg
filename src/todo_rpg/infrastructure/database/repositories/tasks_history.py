@@ -1,8 +1,8 @@
-from typing import Sequence, Optional
+from collections.abc import Sequence
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
-from datetime import datetime, timezone, timedelta
 
-from sqlalchemy import desc, select, func
+from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from todo_rpg.domain import TaskHistory
@@ -28,7 +28,7 @@ class TaskHistoryRepository:
         results = await self._session.scalars(task_history)
         return results.all()
 
-    async def get_amount_of_total_completed_tasks(self, user_id: UUID) -> Optional[int]:
+    async def get_amount_of_total_completed_tasks(self, user_id: UUID) -> int | None:
         tasks_history = (
             select(func.count())
             .select_from(TaskHistory)
@@ -37,8 +37,8 @@ class TaskHistoryRepository:
         result = await self._session.scalar(tasks_history)
         return result
 
-    async def get_amount_of_today_completed_tasks(self, user_id: UUID) -> Optional[int]:
-        day_start = datetime.now(tz=timezone.utc).replace(
+    async def get_amount_of_today_completed_tasks(self, user_id: UUID) -> int | None:
+        day_start = datetime.now(tz=UTC).replace(
             hour=0, minute=0, second=0, microsecond=0
         )
         day_end = day_start + timedelta(days=1)
@@ -56,10 +56,8 @@ class TaskHistoryRepository:
 
     async def get_amount_of_this_week_completed_tasks(
         self, user_id: UUID
-    ) -> Optional[int]:
-        date = datetime.now(tz=timezone.utc).replace(
-            hour=0, minute=0, second=0, microsecond=0
-        )
+    ) -> int | None:
+        date = datetime.now(tz=UTC).replace(hour=0, minute=0, second=0, microsecond=0)
         date_data = date.isocalendar()
         week_start = date - timedelta(days=date_data.weekday - 1)
         week_end = week_start + timedelta(days=7)

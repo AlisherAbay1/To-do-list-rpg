@@ -1,6 +1,7 @@
+from collections.abc import Sequence
+
+from todo_rpg.application.dto.common.users import UserAuthDTO, UserDTO
 from todo_rpg.domain import User
-from todo_rpg.application.dto.common.users import UserDTO, UserAuthDTO
-from typing import Sequence
 
 
 class UserMapper:

@@ -1,4 +1,3 @@
-from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import BigInteger, ForeignKey, String
@@ -18,10 +17,10 @@ class User(Base, kw_only=True):
     lvl: Mapped[int] = mapped_column(BigInteger, default=1)
     xp: Mapped[int] = mapped_column(BigInteger, default=0)
     is_admin: Mapped[bool] = mapped_column(default=False)
-    current_rank_id: Mapped[Optional[UUID]] = mapped_column(
+    current_rank_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("rank.id", use_alter=True, ondelete="SET NULL"), default=None
     )
-    profile_picture: Mapped[Optional[str]] = mapped_column(default=None)
+    profile_picture: Mapped[str | None] = mapped_column(default=None)
     gold: Mapped[int] = mapped_column(BigInteger, default=0)
     language: Mapped[str] = mapped_column(String(255), default="eng")
     timezone: Mapped[str] = mapped_column(String(255), default="UTC")

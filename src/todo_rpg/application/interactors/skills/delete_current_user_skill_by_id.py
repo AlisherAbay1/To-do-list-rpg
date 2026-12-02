@@ -1,16 +1,16 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from uuid import UUID
 
 from todo_rpg.application.exceptions import (
-    SkillNotFoundError,
-    SessionNotFoundError,
     AccessDeniedError,
+    SessionNotFoundError,
+    SkillNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
     SkillRepositoryProtocol,
     UoWProtocol,
-    SessionRepositoryProtocol,
 )
-from uuid import UUID
 
 
 class DeleteCurrentUserSkillInteractor:
@@ -34,5 +34,5 @@ class DeleteCurrentUserSkillInteractor:
         if skill.user_id != user_id:
             raise AccessDeniedError()
         skill.deleted = True
-        skill.deleted_at = datetime.now(tz=timezone.utc)
+        skill.deleted_at = datetime.now(tz=UTC)
         await self.uow.commit()

@@ -1,6 +1,6 @@
+from todo_rpg.application.dto.shared import MessageDTO
 from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import SessionRepositoryProtocol
-from todo_rpg.application.dto.shared import MessageDTO
 
 
 class GetSessionTimeInteractor:

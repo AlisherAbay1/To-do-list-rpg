@@ -1,16 +1,16 @@
 from todo_rpg.application.dto.common.users import CreateUserDTO, UserAuthDTO
+from todo_rpg.application.interfaces import (
+    PasswordManagerProtocol,
+    SessionRepositoryProtocol,
+    UoWProtocol,
+    UserRepositoryProtocol,
+)
+from todo_rpg.application.mappers.common import UserMapper
+from todo_rpg.domain import User
 from todo_rpg.domain.exceptions import (
     EmailAlreadyTakenError,
     UsernameAlreadyTakenError,
 )
-from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
-    UserRepositoryProtocol,
-    PasswordManagerProtocol,
-    UoWProtocol,
-)
-from todo_rpg.domain import User
-from todo_rpg.application.mappers.common import UserMapper
 
 
 class CreateUserInteractor:

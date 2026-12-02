@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from todo_rpg.application.dto.common import UserStatsDTO, TaskStatsDTO, SkillShortDTO
+
+from todo_rpg.application.dto.common import SkillShortDTO, TaskStatsDTO, UserStatsDTO
 
 
 @dataclass

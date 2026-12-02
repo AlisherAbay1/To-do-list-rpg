@@ -1,10 +1,11 @@
-from todo_rpg.application.dto.common import (
-    SkillRequirementsWithFitRequirementDTO,
-    ShopListingShortDTO,
-    InventoryShortDTO,
-)
 from dataclasses import dataclass
 from uuid import UUID
+
+from todo_rpg.application.dto.common import (
+    InventoryShortDTO,
+    ShopListingShortDTO,
+    SkillRequirementsWithFitRequirementDTO,
+)
 
 
 @dataclass(slots=True)

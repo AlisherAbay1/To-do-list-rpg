@@ -1,16 +1,18 @@
-from fastapi import APIRouter, HTTPException, Cookie
+from uuid import UUID
+
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
+from fastapi import APIRouter, Cookie, HTTPException
+
 from todo_rpg.application.interactors import (
+    DeleteCurrentUserInventoryItemInteractor,
     GetCurrentUserInventoryItemByIdInteractor,
     GetCurrentUserInventoryItemsInteractor,
-    DeleteCurrentUserInventoryItemInteractor,
     UseCurrentUserInventoryItemInteractor,
 )
 from todo_rpg.presentation.schemas import (
     InventoryShortSchemaRead,
     InventoryShortWithItemSchemaRead,
 )
-from uuid import UUID
 
 router = APIRouter(prefix="/inventory", route_class=DishkaRoute)
 

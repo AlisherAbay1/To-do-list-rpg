@@ -1,14 +1,15 @@
-from todo_rpg.application.interfaces import (
-    ShopRepositoryProtocol,
-    SessionRepositoryProtocol,
-    UoWProtocol,
-)
+from uuid import UUID
+
 from todo_rpg.application.exceptions import (
+    AccessDeniedError,
     SessionNotFoundError,
     ShopListingNotFoundError,
-    AccessDeniedError,
 )
-from uuid import UUID
+from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
+    ShopRepositoryProtocol,
+    UoWProtocol,
+)
 
 
 class DeleteCurrentUserShopListingInteractor:

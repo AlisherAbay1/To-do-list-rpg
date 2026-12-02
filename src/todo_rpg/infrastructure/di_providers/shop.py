@@ -1,4 +1,15 @@
-from dishka import Provider, provide, Scope
+from dishka import Provider, Scope, provide
+
+from todo_rpg.application.interactors import (
+    BuyCurrentUserShopListingInteractor,
+    CancelTransactionInteractor,
+    CreateCurrentUserShopListingInteractor,
+    DeleteCurrentUserShopListingInteractor,
+    GetCurrentUserShopListingByIdInteractor,
+    GetCurrentUserShopListingsInteractor,
+    GetShopTransactionsInteractor,
+    UpdateCurrentUserShopListingInteractor,
+)
 from todo_rpg.application.interfaces import (
     ShopRepositoryProtocol,
     ShopTransactionRepositoryProtocol,
@@ -6,16 +17,6 @@ from todo_rpg.application.interfaces import (
 from todo_rpg.infrastructure.database.repositories import (
     ShopRepository,
     ShopTransactionRepository,
-)
-from todo_rpg.application.interactors import (
-    GetCurrentUserShopListingsInteractor,
-    CreateCurrentUserShopListingInteractor,
-    UpdateCurrentUserShopListingInteractor,
-    DeleteCurrentUserShopListingInteractor,
-    GetCurrentUserShopListingByIdInteractor,
-    BuyCurrentUserShopListingInteractor,
-    GetShopTransactionsInteractor,
-    CancelTransactionInteractor,
 )
 
 

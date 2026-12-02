@@ -1,10 +1,10 @@
+from todo_rpg.application.dto import InventoryShortDTO
+from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import (
     InventoryRepositoryProtocol,
     SessionRepositoryProtocol,
 )
 from todo_rpg.application.mappers import InventoryMapper
-from todo_rpg.application.dto import InventoryShortDTO
-from todo_rpg.application.exceptions import SessionNotFoundError
 
 
 class GetCurrentUserInventoryItemsInteractor:

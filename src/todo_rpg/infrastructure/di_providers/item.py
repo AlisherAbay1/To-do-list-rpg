@@ -1,20 +1,21 @@
-from dishka import Provider, provide, Scope
+from dishka import Provider, Scope, provide
+
+from todo_rpg.application.interactors import (
+    AddCurrentUserItemRequirementInteractor,
+    CreateCurrentUserItemInteractor,
+    DeleteCurrentUserItemInteractor,
+    DeleteCurrentUserSkillRequirementInteractor,
+    DeleteItemInteractor,
+    GetAllItemsInteractor,
+    GetCurrentUserItemInteractor,
+    GetCurrentUserItemsInteractor,
+    GetItemInteractor,
+    UpdateCurrentUserItemInteractor,
+)
 from todo_rpg.application.interfaces import (
     ItemRepositoryProtocol,
 )
 from todo_rpg.infrastructure.database.repositories import ItemRepository
-from todo_rpg.application.interactors import (
-    GetAllItemsInteractor,
-    GetCurrentUserItemsInteractor,
-    CreateCurrentUserItemInteractor,
-    GetItemInteractor,
-    DeleteItemInteractor,
-    GetCurrentUserItemInteractor,
-    UpdateCurrentUserItemInteractor,
-    DeleteCurrentUserItemInteractor,
-    AddCurrentUserItemRequirementInteractor,
-    DeleteCurrentUserSkillRequirementInteractor,
-)
 
 
 class ItemProvider(Provider):

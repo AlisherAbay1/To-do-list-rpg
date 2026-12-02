@@ -1,7 +1,8 @@
-from todo_rpg.domain import Skill, Task
+from collections.abc import Sequence
+
 from todo_rpg.application.dto import SkillWithTasksAndNextLvlXpDTO
-from typing import Sequence
 from todo_rpg.application.mappers import TaskMapper
+from todo_rpg.domain import Skill, Task
 
 
 class ExtendedSkillMapper:

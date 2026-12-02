@@ -1,8 +1,8 @@
 from dataclasses import dataclass
-from typing import Optional
-from uuid import UUID
 from datetime import datetime
-from todo_rpg.domain.sentinel_types import Unset, UNSET
+from uuid import UUID
+
+from todo_rpg.domain.sentinel_types import UNSET, Unset
 
 
 @dataclass(slots=True)
@@ -10,18 +10,18 @@ class ItemDTO:
     id: UUID
     user_id: UUID
     title: str
-    description: Optional[str]
+    description: str | None
     deleted: bool
-    deleted_at: Optional[datetime]
+    deleted_at: datetime | None
 
 
 @dataclass(slots=True)
 class ItemCreateDTO:
     title: str
-    description: Optional[str]
+    description: str | None
 
 
 @dataclass(slots=True)
 class ItemUpdateDTO:
     title: str | Unset = UNSET
-    description: Optional[str] | Unset = UNSET
+    description: str | None | Unset = UNSET

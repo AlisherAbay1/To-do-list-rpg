@@ -1,4 +1,5 @@
-from dishka import Provider, provide, Scope
+from dishka import Provider, Scope, provide
+
 from todo_rpg.application.interactors import GetStatsOverviewInteractor
 
 

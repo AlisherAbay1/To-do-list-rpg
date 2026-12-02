@@ -3,9 +3,9 @@ from todo_rpg.application.exceptions import (
     UnableToDeleteUserSessionsError,
 )
 from todo_rpg.application.interfaces import (
-    UserRepositoryProtocol,
-    UoWProtocol,
     SessionRepositoryProtocol,
+    UoWProtocol,
+    UserRepositoryProtocol,
 )
 
 

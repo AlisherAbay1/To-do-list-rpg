@@ -1,21 +1,23 @@
-from fastapi import APIRouter, Cookie, HTTPException
+from uuid import UUID
+
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
+from fastapi import APIRouter, Cookie, HTTPException
+
 from todo_rpg.application.interactors.task_categories import (
+    CreateCurrentUserTaskCategoryInteractor,
+    DeleteCurrentUserTaskCategoryByIdInteractor,
     GetAllTaskCategoriesInteractor,
     GetCurrentUserTaskCategoriesInteractor,
-    CreateCurrentUserTaskCategoryInteractor,
-    UpdateCurrentUserTaskCategoryInteractor,
     GetCurrentUserTaskCategoryByIdInteractor,
-    DeleteCurrentUserTaskCategoryByIdInteractor,
-)
-from todo_rpg.presentation.schemas import (
-    TaskCategoriesSchema,
-    CreateTaskCategorySchema,
-    UpdateTaskCategorySchema,
-    TaskCategoryWithTasksSchema,
+    UpdateCurrentUserTaskCategoryInteractor,
 )
 from todo_rpg.presentation.mappers import TaskCategoriesSchemaMapper
-from uuid import UUID
+from todo_rpg.presentation.schemas import (
+    CreateTaskCategorySchema,
+    TaskCategoriesSchema,
+    TaskCategoryWithTasksSchema,
+    UpdateTaskCategorySchema,
+)
 
 router = APIRouter(prefix="/task_categories", route_class=DishkaRoute)
 

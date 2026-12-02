@@ -1,20 +1,22 @@
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
 from dishka.integrations.fastapi import setup_dishka
+from fastapi import FastAPI
+
+from todo_rpg.infrastructure.di import get_dishka_container
 from todo_rpg.presentation.api.routers import (
-    users_router,
-    shop_router,
-    items_router,
-    stats_router,
-    tasks_router,
-    skills_router,
     inventory_router,
-    user_ranks_router,
-    task_categories_router,
+    items_router,
+    shop_router,
     shop_transactions_router,
+    skills_router,
+    stats_router,
+    task_categories_router,
+    tasks_router,
+    user_ranks_router,
+    users_router,
 )
 from todo_rpg.presentation.exception_handlers import register_exceptions
-from contextlib import asynccontextmanager
-from todo_rpg.infrastructure.di import get_dishka_container
 
 
 @asynccontextmanager

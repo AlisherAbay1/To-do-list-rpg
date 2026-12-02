@@ -1,19 +1,18 @@
-from todo_rpg.application.dto import TaskCreateDTO
+from todo_rpg.application.dto import TaskCreateDTO, TaskDTO
 from todo_rpg.application.exceptions import (
     SessionNotFoundError,
     TaskCategoryNotFoundError,
 )
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
-    TaskRepositoryProtocol,
-    SkillRepositoryProtocol,
     ItemRepositoryProtocol,
+    SessionRepositoryProtocol,
+    SkillRepositoryProtocol,
     TaskCategoriesRepositoryProtocol,
+    TaskRepositoryProtocol,
     UoWProtocol,
 )
-from todo_rpg.domain import Task
 from todo_rpg.application.mappers.common import TaskMapper
-from todo_rpg.application.dto import TaskDTO
+from todo_rpg.domain import Task
 
 
 class CreateCurrentUserTaskInteractor:

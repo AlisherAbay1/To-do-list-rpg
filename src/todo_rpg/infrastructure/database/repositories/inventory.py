@@ -1,4 +1,4 @@
-from typing import Sequence, Optional
+from collections.abc import Sequence
 from uuid import UUID
 
 from sqlalchemy import select
@@ -27,7 +27,7 @@ class InventoryRepository:
 
     async def get_inventory_item_by_id(
         self, inventory_item_id: UUID
-    ) -> Optional[Inventory]:
+    ) -> Inventory | None:
         inventory_item = (
             select(Inventory).where(Inventory.id == inventory_item_id).with_for_update()
         )
@@ -36,7 +36,7 @@ class InventoryRepository:
 
     async def get_inventory_item_by_item_id(
         self, item_id: UUID, user_id: UUID
-    ) -> Optional[Inventory]:
+    ) -> Inventory | None:
         inventory_item = (
             select(Inventory)
             .where(Inventory.item_id == item_id, Inventory.user_id == user_id)

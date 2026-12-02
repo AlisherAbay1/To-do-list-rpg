@@ -1,26 +1,27 @@
-from dishka import Provider, provide, Scope
-from todo_rpg.infrastructure.database.repositories import (
-    TaskRepository,
-    TaskHistoryRepository,
-)
-from todo_rpg.application.interfaces import (
-    TaskRepositoryProtocol,
-    TaskHistoryRepositoryProtocol,
-)
+from dishka import Provider, Scope, provide
+
 from todo_rpg.application.interactors import (
-    GetAllTasksInteractor,
-    CreateCurrentUserTaskInteractor,
-    GetCurrentUserTasksInteractor,
-    GetCurrentUserTaskInteractor,
-    DeleteCurrentUserTaskInteractor,
+    ClearExpiredTasksInteractor,
     CompleteTaskInteractor,
-    UpdateCurrentUserTaskInteractor,
-    UncompleteTaskInteractor,
-    GetCurrentUserDeletedTasksInteractor,
+    CreateCurrentUserTaskInteractor,
+    DeleteCurrentUserTaskInteractor,
+    GetAllTasksInteractor,
     GetCurrentUserDailyTasksInteractor,
+    GetCurrentUserDeletedTasksInteractor,
+    GetCurrentUserTaskInteractor,
+    GetCurrentUserTasksInteractor,
     GetOverdueTasksInteractor,
     GetTodaysDeadlineInteractor,
-    ClearExpiredTasksInteractor,
+    UncompleteTaskInteractor,
+    UpdateCurrentUserTaskInteractor,
+)
+from todo_rpg.application.interfaces import (
+    TaskHistoryRepositoryProtocol,
+    TaskRepositoryProtocol,
+)
+from todo_rpg.infrastructure.database.repositories import (
+    TaskHistoryRepository,
+    TaskRepository,
 )
 
 

@@ -1,7 +1,8 @@
-from todo_rpg.domain import TaskCategory, Task
+from collections.abc import Sequence
+
 from todo_rpg.application.dto import TaskCategoryWithTasksDTO
-from typing import Sequence
 from todo_rpg.application.mappers.common import TaskMapper
+from todo_rpg.domain import Task, TaskCategory
 
 
 class ExtendedTaskCategoriesMapper:

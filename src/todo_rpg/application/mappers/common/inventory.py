@@ -1,6 +1,7 @@
-from todo_rpg.domain import Inventory
+from collections.abc import Sequence
+
 from todo_rpg.application.dto import InventoryDTO, InventoryShortDTO
-from typing import Sequence
+from todo_rpg.domain import Inventory
 
 
 class InventoryMapper:

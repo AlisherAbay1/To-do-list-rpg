@@ -1,5 +1,5 @@
-from datetime import datetime, timedelta, timezone
-from typing import Optional, Sequence
+from collections.abc import Sequence
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from sqlalchemy import delete, select
@@ -28,13 +28,13 @@ class SkillRepository:
         result = await self._session.scalars(skills)
         return result.all()
 
-    async def get_skill_by_id(self, skill_id: UUID) -> Optional[Skill]:
+    async def get_skill_by_id(self, skill_id: UUID) -> Skill | None:
         skill = select(Skill).where(Skill.id == skill_id).with_for_update()
         result = await self._session.scalar(skill)
         return result
 
     async def delete_all_skills_deleted_more_than_year(self) -> None:
-        year_ago = datetime.now(tz=timezone.utc) - timedelta(days=365)
+        year_ago = datetime.now(tz=UTC) - timedelta(days=365)
         stmt = delete(Skill).where(Skill.deleted_at < year_ago)
         await self._session.execute(stmt)
 

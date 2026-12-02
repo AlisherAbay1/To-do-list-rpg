@@ -1,10 +1,10 @@
-from todo_rpg.domain import Shop, Item, Inventory
 from todo_rpg.application.dto import (
     ShopListingShortWithFitRequirementsDTO,
-    SkillRequirementsWithFitRequirementDTO,
     ShopListingShortWithShortInventoryItemDTO,
+    SkillRequirementsWithFitRequirementDTO,
 )
-from todo_rpg.application.mappers import SkillMapper, ShopMapper, InventoryMapper
+from todo_rpg.application.mappers import InventoryMapper, ShopMapper, SkillMapper
+from todo_rpg.domain import Inventory, Item, Shop
 
 
 class ExtendedShopMapper:

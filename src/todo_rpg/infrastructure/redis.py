@@ -1,11 +1,12 @@
-from uuid import UUID
-from secrets import token_urlsafe
-from redis.asyncio import Redis, WatchError
-from todo_rpg.application.exceptions import UnableToDeleteUserSessionsError
-from todo_rpg.infrastructure.config import config
-from typing import Optional
 import time
+from secrets import token_urlsafe
+from uuid import UUID
+
+from redis.asyncio import Redis, WatchError
+
+from todo_rpg.application.exceptions import UnableToDeleteUserSessionsError
 from todo_rpg.application.interfaces.session_interface import SessionRepositoryProtocol
+from todo_rpg.infrastructure.config import config
 from todo_rpg.infrastructure.exceptions import SessionWithoutTTLError
 
 MAX_USER_SESSION_DELETE_ATTEMPTS = 3
@@ -78,13 +79,13 @@ class RedisSessionRepository(SessionRepositoryProtocol):
                     continue
         raise UnableToDeleteUserSessionsError()
 
-    async def get_user_id_by_session_token(self, session_token: str) -> Optional[UUID]:
+    async def get_user_id_by_session_token(self, session_token: str) -> UUID | None:
         user_id = await self._session.get(self._session_key(session_token))
         if user_id is None:
             return None
         return UUID(user_id)
 
-    async def get_session_time(self, session_token: str) -> Optional[int]:
+    async def get_session_time(self, session_token: str) -> int | None:
         session_ttl = await self._session.ttl(self._session_key(session_token))
         if session_ttl == -1:
             raise SessionWithoutTTLError(f"Session {session_token[:8]} has no TTL")

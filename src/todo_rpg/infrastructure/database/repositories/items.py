@@ -1,10 +1,10 @@
-from typing import Optional, Sequence
+from collections.abc import Sequence
 from uuid import UUID
 
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from todo_rpg.domain import Item, Task, ItemRequirement
+from todo_rpg.domain import Item, ItemRequirement, Task
 
 
 class ItemRepository:
@@ -27,7 +27,7 @@ class ItemRepository:
         result = await self._session.scalars(items)
         return result.all()
 
-    async def get_item_by_id(self, item_id: UUID) -> Optional[Item]:
+    async def get_item_by_id(self, item_id: UUID) -> Item | None:
         item = select(Item).where(Item.id == item_id).with_for_update()
         result = await self._session.scalar(item)
         return result

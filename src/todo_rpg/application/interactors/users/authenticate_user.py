@@ -1,12 +1,12 @@
-from todo_rpg.application.dto.common.users import UserAuthDTO, SignInDTO
+from todo_rpg.application.dto.common.users import SignInDTO, UserAuthDTO
 from todo_rpg.application.exceptions import UserNotFoundError
-from todo_rpg.domain.exceptions import IncorrectPasswordError
 from todo_rpg.application.interfaces import (
-    UserRepositoryProtocol,
-    SessionRepositoryProtocol,
     PasswordManagerProtocol,
+    SessionRepositoryProtocol,
+    UserRepositoryProtocol,
 )
 from todo_rpg.application.mappers.common import UserMapper
+from todo_rpg.domain.exceptions import IncorrectPasswordError
 
 
 class AuthenticateUserInteractor:

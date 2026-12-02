@@ -1,5 +1,5 @@
-from todo_rpg.presentation.schemas import ShopTransactionFilters
 from todo_rpg.application.dto import ShopTransactionFiltersDTO
+from todo_rpg.presentation.schemas import ShopTransactionFilters
 
 
 class ShopTransactionSchemaMapper:

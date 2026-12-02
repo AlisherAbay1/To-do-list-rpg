@@ -1,8 +1,10 @@
-from typing import Optional, Sequence
+from collections.abc import Sequence
 from uuid import UUID
-from todo_rpg.domain import Shop
-from sqlalchemy.ext.asyncio import AsyncSession
+
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from todo_rpg.domain import Shop
 
 
 class ShopRepository:
@@ -20,12 +22,12 @@ class ShopRepository:
         result = await self._session.scalars(shop_listings)
         return result.all()
 
-    async def get_shop_listing_by_id(self, shop_listing_id: UUID) -> Optional[Shop]:
+    async def get_shop_listing_by_id(self, shop_listing_id: UUID) -> Shop | None:
         shop_listing = select(Shop).where(Shop.id == shop_listing_id).with_for_update()
         result = await self._session.scalar(shop_listing)
         return result
 
-    async def get_shop_listing_by_item_id(self, item_id: UUID) -> Optional[Shop]:
+    async def get_shop_listing_by_item_id(self, item_id: UUID) -> Shop | None:
         shop_listing = select(Shop).where(Shop.item_id == item_id).with_for_update()
         result = await self._session.scalar(shop_listing)
         return result

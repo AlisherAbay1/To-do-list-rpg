@@ -1,5 +1,4 @@
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy import DateTime, ForeignKey, String
@@ -15,12 +14,12 @@ class Skill(Base, kw_only=True):
     id: Mapped[UUID] = mapped_column(primary_key=True, default_factory=uuid7)
     user_id: Mapped[UUID] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"))
     title: Mapped[str] = mapped_column(String(255))
-    description: Mapped[Optional[str]] = mapped_column(default=None)
-    icon: Mapped[Optional[str]] = mapped_column(default=None)
+    description: Mapped[str | None] = mapped_column(default=None)
+    icon: Mapped[str | None] = mapped_column(default=None)
     lvl: Mapped[int] = mapped_column(default=1)
     xp: Mapped[int] = mapped_column(default=0)
     deleted: Mapped[bool] = mapped_column(default=False)
-    deleted_at: Mapped[Optional[datetime]] = mapped_column(
+    deleted_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), default=None
     )
 
@@ -40,4 +39,4 @@ class Skill(Base, kw_only=True):
 
     def delete(self):
         self.deleted = True
-        self.deleted_at = datetime.now(tz=timezone.utc)
+        self.deleted_at = datetime.now(tz=UTC)

@@ -1,8 +1,8 @@
-from todo_rpg.domain.enums import TaskDifficulty, TaskPriority, TaskType
-from tests.factories import make_task
 import pytest
 import pytest_check
-from typing import Optional
+
+from tests.factories import make_task
+from todo_rpg.domain.enums import TaskDifficulty, TaskPriority, TaskType
 
 
 @pytest.mark.parametrize(
@@ -43,7 +43,7 @@ def test_task_custom_calculation():
     ((None, 10, 0, 10), (10, None, 10, 0), (None, None, 0, 0), (10, 10, 10, 10)),
 )
 def test_task_custom_none_calculation(
-    xp: Optional[int], gold: Optional[int], expected_xp: int, expected_gold: int
+    xp: int | None, gold: int | None, expected_xp: int, expected_gold: int
 ):
     task = make_task(type=TaskType.CUSTOM, custom_xp_reward=xp, custom_gold_reward=gold)
     reward = task.calculate_task_rewards()

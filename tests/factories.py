@@ -1,33 +1,34 @@
+from datetime import UTC, datetime
 from uuid import UUID
-from typing import Optional
+
+from uuid6 import uuid7
+
+from todo_rpg.domain import Task
 from todo_rpg.domain.enums import (
     TaskDifficulty,
     TaskPriority,
     TaskRepeatFrequency,
     TaskType,
 )
-from datetime import datetime, timezone
-from todo_rpg.domain import Task
-from uuid6 import uuid7
 
 
 def make_task(
-    user_id: Optional[UUID] = None,
+    user_id: UUID | None = None,
     title: str = "Test task",
-    description: Optional[str] = None,
-    category_id: Optional[UUID] = None,
-    repeat_limit: Optional[int] = None,
-    repeat_frequency: Optional[TaskRepeatFrequency] = None,
-    deadline: Optional[datetime] = None,
-    last_completed_at: Optional[datetime] = None,
-    created_at: Optional[datetime] = None,
+    description: str | None = None,
+    category_id: UUID | None = None,
+    repeat_limit: int | None = None,
+    repeat_frequency: TaskRepeatFrequency | None = None,
+    deadline: datetime | None = None,
+    last_completed_at: datetime | None = None,
+    created_at: datetime | None = None,
     type: TaskType = TaskType.AUTO,
-    difficulty: Optional[TaskDifficulty] = None,
-    priority: Optional[TaskPriority] = None,
-    custom_xp_reward: Optional[int] = None,
-    custom_gold_reward: Optional[int] = None,
+    difficulty: TaskDifficulty | None = None,
+    priority: TaskPriority | None = None,
+    custom_xp_reward: int | None = None,
+    custom_gold_reward: int | None = None,
     deleted: bool = False,
-    deleted_at: Optional[datetime] = None,
+    deleted_at: datetime | None = None,
 ) -> Task:
     return Task(
         user_id=user_id or uuid7(),
@@ -38,7 +39,7 @@ def make_task(
         repeat_frequency=repeat_frequency,
         deadline=deadline,
         last_completed_at=last_completed_at,
-        created_at=created_at or datetime.now(tz=timezone.utc),
+        created_at=created_at or datetime.now(tz=UTC),
         type=type,
         difficulty=difficulty,
         priority=priority,

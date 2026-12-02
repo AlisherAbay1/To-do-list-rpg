@@ -4,20 +4,20 @@ from pydantic import UUID7
 
 from todo_rpg.application.interactors import (
     CreateCurrentUserSkillInteractor,
+    DeleteCurrentUserSkillInteractor,
     DeleteSkillInteractor,
     GetAllSkillsInteractor,
+    GetCurrentUserSkillInteractor,
     GetCurrentUserSkillsInteractor,
     GetSkillInteractor,
-    DeleteCurrentUserSkillInteractor,
-    GetCurrentUserSkillInteractor,
     UpdateCurrentUserSkillInteractor,
 )
 from todo_rpg.presentation.mappers import SkillSchemaMapper
 from todo_rpg.presentation.schemas import (
     SkillSchemaCreate,
     SkillSchemaRead,
-    SkillWithTasksAndNextLvlXpSchemaRead,
     SkillSchemaUpdate,
+    SkillWithTasksAndNextLvlXpSchemaRead,
 )
 
 router = APIRouter(prefix="/skills", route_class=DishkaRoute)

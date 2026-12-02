@@ -1,33 +1,33 @@
-from pydantic import BaseModel
-from typing import Optional
 from datetime import datetime
 from uuid import UUID
+
+from pydantic import BaseModel
 
 
 class SkillSchemaRead(BaseModel):
     id: UUID
     user_id: UUID
     title: str
-    description: Optional[str]
-    icon: Optional[str]
+    description: str | None
+    icon: str | None
     lvl: int
     xp: int
     deleted: bool
-    deleted_at: Optional[datetime]
+    deleted_at: datetime | None
 
 
 class SkillSchemaCreate(BaseModel):
     title: str
-    description: Optional[str]
-    icon: Optional[str] = None
+    description: str | None
+    icon: str | None = None
     lvl: int = 1
     xp: int = 0
 
 
 class SkillSchemaUpdate(BaseModel):
     title: str | None = None
-    description: Optional[str] = None
-    icon: Optional[str] = None
+    description: str | None = None
+    icon: str | None = None
     lvl: int | None = None
     xp: int | None = None
 
@@ -35,8 +35,8 @@ class SkillSchemaUpdate(BaseModel):
 class SkillShortSchema(BaseModel):
     id: UUID
     title: str
-    description: Optional[str]
-    icon: Optional[str]
+    description: str | None
+    icon: str | None
     lvl: int
     xp: int
 

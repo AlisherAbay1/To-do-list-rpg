@@ -1,14 +1,14 @@
 from uuid import UUID
 
-from todo_rpg.application.interfaces import (
-    UserRankRepositoryProtocol,
-    SessionRepositoryProtocol,
-    UoWProtocol,
-)
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
     SessionNotFoundError,
     UserRankNotFoundError,
+)
+from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
+    UoWProtocol,
+    UserRankRepositoryProtocol,
 )
 
 

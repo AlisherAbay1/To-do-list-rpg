@@ -1,5 +1,7 @@
 from uuid import UUID
+
 from pydantic import BaseModel
+
 from todo_rpg.presentation.schemas.common import ItemSchemaRead
 
 

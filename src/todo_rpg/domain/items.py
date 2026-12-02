@@ -1,5 +1,4 @@
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy import DateTime, ForeignKey, String
@@ -7,8 +6,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from uuid6 import uuid7
 
 from todo_rpg.domain.item_requirements import ItemRequirement
-from todo_rpg.infrastructure.database.models.base import Base
 from todo_rpg.domain.value_objects import UnmetRequirement
+from todo_rpg.infrastructure.database.models.base import Base
 
 
 class Item(Base, kw_only=True):
@@ -17,9 +16,9 @@ class Item(Base, kw_only=True):
     id: Mapped[UUID] = mapped_column(primary_key=True, default_factory=uuid7)
     user_id: Mapped[UUID] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"))
     title: Mapped[str] = mapped_column(String(255))
-    description: Mapped[Optional[str]] = mapped_column(default=None)
+    description: Mapped[str | None] = mapped_column(default=None)
     deleted: Mapped[bool] = mapped_column(default=False)
-    deleted_at: Mapped[Optional[datetime]] = mapped_column(
+    deleted_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), default=None
     )
 
@@ -29,7 +28,7 @@ class Item(Base, kw_only=True):
 
     def delete(self) -> None:
         self.deleted = True
-        self.deleted_at = datetime.now(tz=timezone.utc)
+        self.deleted_at = datetime.now(tz=UTC)
 
     def are_requirements_met(self) -> bool:
         return all(

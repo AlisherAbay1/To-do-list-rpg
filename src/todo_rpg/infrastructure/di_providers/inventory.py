@@ -1,14 +1,15 @@
-from dishka import Provider, provide, Scope
+from dishka import Provider, Scope, provide
+
+from todo_rpg.application.interactors import (
+    DeleteCurrentUserInventoryItemInteractor,
+    GetCurrentUserInventoryItemByIdInteractor,
+    GetCurrentUserInventoryItemsInteractor,
+    UseCurrentUserInventoryItemInteractor,
+)
 from todo_rpg.application.interfaces import (
     InventoryRepositoryProtocol,
 )
 from todo_rpg.infrastructure.database.repositories import InventoryRepository
-from todo_rpg.application.interactors import (
-    GetCurrentUserInventoryItemByIdInteractor,
-    GetCurrentUserInventoryItemsInteractor,
-    DeleteCurrentUserInventoryItemInteractor,
-    UseCurrentUserInventoryItemInteractor,
-)
 
 
 class InventoryProvider(Provider):

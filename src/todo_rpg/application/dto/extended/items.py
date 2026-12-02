@@ -1,5 +1,6 @@
-from todo_rpg.application.dto.common import ItemDTO, SkillRequirementsDTO
 from dataclasses import dataclass
+
+from todo_rpg.application.dto.common import ItemDTO, SkillRequirementsDTO
 
 
 @dataclass

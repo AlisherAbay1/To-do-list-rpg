@@ -1,19 +1,19 @@
 from uuid import UUID
 
+from todo_rpg.application.dto import TaskWithUserAndSkillsDTO
 from todo_rpg.application.exceptions import (
     SessionNotFoundError,
+    TaskHistoryNotFoundError,
     TaskNotFoundError,
     UserNotFoundError,
-    TaskHistoryNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
     TaskHistoryRepositoryProtocol,
     TaskRepositoryProtocol,
-    UserRepositoryProtocol,
-    SessionRepositoryProtocol,
     UoWProtocol,
+    UserRepositoryProtocol,
 )
-from todo_rpg.application.dto import TaskWithUserAndSkillsDTO
 from todo_rpg.application.mappers import ExtendedTaskMapper
 
 

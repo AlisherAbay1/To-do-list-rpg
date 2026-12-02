@@ -1,7 +1,9 @@
-from todo_rpg.infrastructure.database.models.base import Base
 from uuid import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+
 from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column
+
+from todo_rpg.infrastructure.database.models.base import Base
 
 
 class TasksToSkills(Base):

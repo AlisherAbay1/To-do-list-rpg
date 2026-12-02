@@ -1,16 +1,17 @@
+from uuid import UUID
+
+from todo_rpg.application.dto import TaskCategoryWithTasksDTO
+from todo_rpg.application.exceptions import (
+    AccessDeniedError,
+    SessionNotFoundError,
+    TaskCategoryNotFoundError,
+)
 from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
     TaskCategoriesRepositoryProtocol,
     TaskRepositoryProtocol,
-    SessionRepositoryProtocol,
-)
-from uuid import UUID
-from todo_rpg.application.exceptions import (
-    TaskCategoryNotFoundError,
-    SessionNotFoundError,
-    AccessDeniedError,
 )
 from todo_rpg.application.mappers import ExtendedTaskCategoriesMapper
-from todo_rpg.application.dto import TaskCategoryWithTasksDTO
 
 
 class GetCurrentUserTaskCategoryByIdInteractor:

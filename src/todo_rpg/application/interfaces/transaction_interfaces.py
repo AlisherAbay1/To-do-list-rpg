@@ -1,4 +1,5 @@
 from typing import Protocol
+
 from todo_rpg.infrastructure.database.models import Base
 
 

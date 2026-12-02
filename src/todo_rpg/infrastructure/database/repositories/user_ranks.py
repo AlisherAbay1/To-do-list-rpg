@@ -1,8 +1,10 @@
-from typing import Optional, Sequence
+from collections.abc import Sequence
 from uuid import UUID
-from todo_rpg.domain import UserRank
-from sqlalchemy.ext.asyncio import AsyncSession
+
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from todo_rpg.domain import UserRank
 
 
 class UserRankRepository:
@@ -23,7 +25,7 @@ class UserRankRepository:
         result = await self._session.scalars(user_ranks)
         return result.all()
 
-    async def get_rank_by_id(self, rank_id: UUID) -> Optional[UserRank]:
+    async def get_rank_by_id(self, rank_id: UUID) -> UserRank | None:
         user_rank = select(UserRank).where(UserRank.id == rank_id)
         result = await self._session.scalar(user_rank)
         return result

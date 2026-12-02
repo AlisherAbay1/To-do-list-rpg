@@ -7,7 +7,6 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
-from dotenv import dotenv_values
 from todo_rpg.infrastructure.database.models import Base
 import todo_rpg.domain 
 from todo_rpg.infrastructure.config import config as my_config

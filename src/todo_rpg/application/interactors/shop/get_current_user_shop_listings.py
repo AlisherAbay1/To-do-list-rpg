@@ -1,10 +1,10 @@
-from todo_rpg.application.interfaces import (
-    ShopRepositoryProtocol,
-    SessionRepositoryProtocol,
-)
-from todo_rpg.application.mappers import ShopMapper
 from todo_rpg.application.dto import ShopListingShortDTO
 from todo_rpg.application.exceptions import SessionNotFoundError
+from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
+    ShopRepositoryProtocol,
+)
+from todo_rpg.application.mappers import ShopMapper
 
 
 class GetCurrentUserShopListingsInteractor:

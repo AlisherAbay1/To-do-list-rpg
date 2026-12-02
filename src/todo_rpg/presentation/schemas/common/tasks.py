@@ -1,54 +1,56 @@
+from datetime import datetime
+from typing import Literal
+from uuid import UUID
+
 from pydantic import BaseModel
+
 from todo_rpg.domain.enums import (
-    TaskRepeatFrequency,
     TaskDifficulty,
     TaskPriority,
+    TaskRepeatFrequency,
     TaskType,
 )
-from typing import Optional, Literal
-from datetime import datetime
-from uuid import UUID
 
 
 class TaskSchemaRead(BaseModel):
     id: UUID
     user_id: UUID
     title: str
-    description: Optional[str]
-    category_id: Optional[UUID]
-    repeat_limit: Optional[int]
-    repeat_frequency: Optional[TaskRepeatFrequency]
-    deadline: Optional[datetime]
-    last_completed_at: Optional[datetime]
+    description: str | None
+    category_id: UUID | None
+    repeat_limit: int | None
+    repeat_frequency: TaskRepeatFrequency | None
+    deadline: datetime | None
+    last_completed_at: datetime | None
     created_at: datetime
-    type: Optional[TaskType]
-    difficulty: Optional[TaskDifficulty]
-    priority: Optional[TaskPriority]
-    custom_xp_reward: Optional[int]
-    custom_gold_reward: Optional[int]
+    type: TaskType | None
+    difficulty: TaskDifficulty | None
+    priority: TaskPriority | None
+    custom_xp_reward: int | None
+    custom_gold_reward: int | None
     deleted: bool
-    deleted_at: Optional[datetime]
+    deleted_at: datetime | None
 
 
 class TaskShortSchema(BaseModel):
     id: UUID
     user_id: UUID
     title: str
-    description: Optional[str]
-    category_id: Optional[UUID]
+    description: str | None
+    category_id: UUID | None
     xp: int
     gold: int
-    repeat_limit: Optional[int]
-    repeat_frequency: Optional[TaskRepeatFrequency]
-    deadline: Optional[datetime]
+    repeat_limit: int | None
+    repeat_frequency: TaskRepeatFrequency | None
+    deadline: datetime | None
 
 
 class TaskFilterParams(BaseModel):
-    difficulty: Optional[TaskDifficulty] = None
-    priority: Optional[TaskPriority] = None
-    type: Optional[TaskType] = None
-    repeat_frequency: Optional[TaskRepeatFrequency] = None
-    deleted: Optional[bool] = None
+    difficulty: TaskDifficulty | None = None
+    priority: TaskPriority | None = None
+    type: TaskType | None = None
+    repeat_frequency: TaskRepeatFrequency | None = None
+    deleted: bool | None = None
 
 
 class TaskSortParams(BaseModel):
@@ -58,16 +60,16 @@ class TaskSortParams(BaseModel):
 
 class TaskSchemaCreate(BaseModel):
     title: str
-    description: Optional[str] = None
-    category_id: Optional[UUID] = None
-    repeat_limit: Optional[int] = None
-    repeat_frequency: Optional[TaskRepeatFrequency] = None
-    deadline: Optional[datetime] = None
+    description: str | None = None
+    category_id: UUID | None = None
+    repeat_limit: int | None = None
+    repeat_frequency: TaskRepeatFrequency | None = None
+    deadline: datetime | None = None
     type: TaskType = TaskType.AUTO
-    difficulty: Optional[TaskDifficulty] = None
-    priority: Optional[TaskPriority] = None
-    custom_xp_reward: Optional[int] = None
-    custom_gold_reward: Optional[int] = None
+    difficulty: TaskDifficulty | None = None
+    priority: TaskPriority | None = None
+    custom_xp_reward: int | None = None
+    custom_gold_reward: int | None = None
 
     related_skills: list[UUID] = []
     related_items: list[UUID] = []

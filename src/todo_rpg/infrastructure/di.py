@@ -1,14 +1,15 @@
 from dishka import AsyncContainer, make_async_container
+
 from todo_rpg.infrastructure.di_providers import (
     AppProvider,
-    UserProvider,
-    TaskProvider,
-    SkillProvider,
-    ItemProvider,
-    TaskCategoriesProvider,
-    StatsProvider,
-    ShopProvider,
     InventoryProvider,
+    ItemProvider,
+    ShopProvider,
+    SkillProvider,
+    StatsProvider,
+    TaskCategoriesProvider,
+    TaskProvider,
+    UserProvider,
     UserRankProvider,
 )
 

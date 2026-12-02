@@ -1,14 +1,14 @@
 from uuid import UUID
 
-from todo_rpg.application.mappers import ExtendedTaskMapper
-from todo_rpg.application.exceptions import TaskNotFoundError, SessionNotFoundError
+from todo_rpg.application.dto import TaskWithSkillsAndItemsDTO
+from todo_rpg.application.exceptions import SessionNotFoundError, TaskNotFoundError
 from todo_rpg.application.interfaces import (
     ItemRepositoryProtocol,
+    SessionRepositoryProtocol,
     SkillRepositoryProtocol,
     TaskRepositoryProtocol,
-    SessionRepositoryProtocol,
 )
-from todo_rpg.application.dto import TaskWithSkillsAndItemsDTO
+from todo_rpg.application.mappers import ExtendedTaskMapper
 
 
 class GetCurrentUserTaskInteractor:

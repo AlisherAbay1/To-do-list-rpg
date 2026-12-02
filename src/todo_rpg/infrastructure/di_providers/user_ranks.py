@@ -1,15 +1,16 @@
-from dishka import Provider, provide, Scope
+from dishka import Provider, Scope, provide
+
+from todo_rpg.application.interactors import (
+    CreateCurrentUserRankInteractor,
+    DeleteCurrentUserRankInteractor,
+    GetCurrentUserRankInteractor,
+    GetCurrentUserRanksInteractor,
+    UpdateCurrentUserRankInteractor,
+)
 from todo_rpg.application.interfaces import (
     UserRankRepositoryProtocol,
 )
 from todo_rpg.infrastructure.database.repositories import UserRankRepository
-from todo_rpg.application.interactors import (
-    GetCurrentUserRanksInteractor,
-    GetCurrentUserRankInteractor,
-    CreateCurrentUserRankInteractor,
-    UpdateCurrentUserRankInteractor,
-    DeleteCurrentUserRankInteractor,
-)
 
 
 class UserRankProvider(Provider):

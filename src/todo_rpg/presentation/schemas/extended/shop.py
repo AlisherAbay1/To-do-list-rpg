@@ -1,10 +1,12 @@
-from todo_rpg.presentation.schemas.common import (
-    SkillRequirementsWithFitRequirementSchema,
-    ShopListingShortSchemaRead,
-    InventoryShortSchemaRead,
-)
-from pydantic import BaseModel
 from uuid import UUID
+
+from pydantic import BaseModel
+
+from todo_rpg.presentation.schemas.common import (
+    InventoryShortSchemaRead,
+    ShopListingShortSchemaRead,
+    SkillRequirementsWithFitRequirementSchema,
+)
 
 
 class ShopListingShortWithFitRequirementsSchema(BaseModel):

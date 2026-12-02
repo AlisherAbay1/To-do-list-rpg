@@ -1,16 +1,17 @@
+from uuid import UUID
+
 from todo_rpg.application.exceptions import (
+    AccessDeniedError,
     SessionNotFoundError,
     UserNotFoundError,
     UserRankNotFoundError,
-    AccessDeniedError,
 )
 from todo_rpg.application.interfaces import (
     SessionRepositoryProtocol,
-    UserRepositoryProtocol,
-    UserRankRepositoryProtocol,
     UoWProtocol,
+    UserRankRepositoryProtocol,
+    UserRepositoryProtocol,
 )
-from uuid import UUID
 
 
 class ChangeCurrentUserRankInteractor:

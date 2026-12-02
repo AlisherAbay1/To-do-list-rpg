@@ -1,13 +1,12 @@
-from todo_rpg.application.dto import UserRankCreateDTO
+from todo_rpg.application.dto import UserRankCreateDTO, UserRankDTO
+from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import (
-    UserRankRepositoryProtocol,
     SessionRepositoryProtocol,
     UoWProtocol,
+    UserRankRepositoryProtocol,
 )
-from todo_rpg.domain import UserRank
-from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.mappers.common import UserRankMapper
-from todo_rpg.application.dto import UserRankDTO
+from todo_rpg.domain import UserRank
 
 
 class CreateCurrentUserRankInteractor:

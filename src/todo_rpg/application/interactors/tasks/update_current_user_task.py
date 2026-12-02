@@ -1,14 +1,14 @@
 from uuid import UUID
 
 from todo_rpg.application.dto import TaskDTO, TaskUpdateDTO
-from todo_rpg.application.exceptions import TaskNotFoundError, SessionNotFoundError
+from todo_rpg.application.exceptions import SessionNotFoundError, TaskNotFoundError
 from todo_rpg.application.interfaces import (
-    TaskRepositoryProtocol,
     SessionRepositoryProtocol,
+    TaskRepositoryProtocol,
     UoWProtocol,
 )
-from todo_rpg.domain.sentinel_types import Unset
 from todo_rpg.application.mappers.common import TaskMapper
+from todo_rpg.domain.sentinel_types import Unset
 
 
 class UpdateCurrentUserTaskInteractor:

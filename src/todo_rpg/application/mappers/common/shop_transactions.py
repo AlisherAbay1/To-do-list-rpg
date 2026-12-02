@@ -1,4 +1,4 @@
-from typing import Sequence
+from collections.abc import Sequence
 
 from todo_rpg.application.dto import ShopTransactionDTO
 from todo_rpg.domain import ShopTransaction

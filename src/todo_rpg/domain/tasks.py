@@ -1,5 +1,4 @@
-from datetime import datetime, timedelta, timezone
-from typing import Optional
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from sqlalchemy import BigInteger, DateTime, ForeignKey, String
@@ -7,19 +6,19 @@ from sqlalchemy.dialects.postgresql import ENUM
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from uuid6 import uuid7
 
-from todo_rpg.domain.value_objects import TaskReward
-from todo_rpg.domain.exceptions import (
-    TaskAlreadyDoneError,
-    TaskExecutedTooEarlyError,
-)
 from todo_rpg.domain.enums import (
     TaskDifficulty,
     TaskPriority,
     TaskRepeatFrequency,
     TaskType,
 )
+from todo_rpg.domain.exceptions import (
+    TaskAlreadyDoneError,
+    TaskExecutedTooEarlyError,
+)
 from todo_rpg.domain.items import Item
 from todo_rpg.domain.skills import Skill
+from todo_rpg.domain.value_objects import TaskReward
 from todo_rpg.infrastructure.database.models.base import Base
 
 
@@ -29,36 +28,36 @@ class Task(Base, kw_only=True):
     id: Mapped[UUID] = mapped_column(primary_key=True, default_factory=uuid7)
     user_id: Mapped[UUID] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"))
     title: Mapped[str] = mapped_column(String(255))
-    description: Mapped[Optional[str]] = mapped_column(default=None)
-    category_id: Mapped[Optional[UUID]] = mapped_column(
+    description: Mapped[str | None] = mapped_column(default=None)
+    category_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("task_category.id", ondelete="SET NULL"), default=None
     )
-    repeat_limit: Mapped[Optional[int]] = mapped_column(default=None)
-    repeat_frequency: Mapped[Optional[TaskRepeatFrequency]] = mapped_column(
+    repeat_limit: Mapped[int | None] = mapped_column(default=None)
+    repeat_frequency: Mapped[TaskRepeatFrequency | None] = mapped_column(
         ENUM(TaskRepeatFrequency, name="repeat_frequency"), default=None
     )
-    deadline: Mapped[Optional[datetime]] = mapped_column(
+    deadline: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), default=None
     )
-    last_completed_at: Mapped[Optional[datetime]] = mapped_column(
+    last_completed_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), default=None
     )
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default_factory=lambda: datetime.now(tz=timezone.utc)
+        DateTime(timezone=True), default_factory=lambda: datetime.now(tz=UTC)
     )
     type: Mapped[TaskType] = mapped_column(
         ENUM(TaskType, name="task_type"), default=TaskType.AUTO
     )
-    difficulty: Mapped[Optional[TaskDifficulty]] = mapped_column(
+    difficulty: Mapped[TaskDifficulty | None] = mapped_column(
         ENUM(TaskDifficulty, name="task_difficulty")
     )
-    priority: Mapped[Optional[TaskPriority]] = mapped_column(
+    priority: Mapped[TaskPriority | None] = mapped_column(
         ENUM(TaskPriority, name="task_priority")
     )
-    custom_xp_reward: Mapped[Optional[int]] = mapped_column(BigInteger)
-    custom_gold_reward: Mapped[Optional[int]] = mapped_column(BigInteger)
+    custom_xp_reward: Mapped[int | None] = mapped_column(BigInteger)
+    custom_gold_reward: Mapped[int | None] = mapped_column(BigInteger)
     deleted: Mapped[bool] = mapped_column(default=False)
-    deleted_at: Mapped[Optional[datetime]] = mapped_column(
+    deleted_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), default=None
     )
 
@@ -70,7 +69,7 @@ class Task(Base, kw_only=True):
     )
 
     def complete(self):
-        current_time = datetime.now(timezone.utc)
+        current_time = datetime.now(UTC)
         if self.last_completed_at is not None:
             match self.repeat_frequency:
                 case TaskRepeatFrequency.DAILY:
@@ -130,4 +129,4 @@ class Task(Base, kw_only=True):
 
     def delete(self) -> None:
         self.deleted = True
-        self.deleted_at = datetime.now(tz=timezone.utc)
+        self.deleted_at = datetime.now(tz=UTC)

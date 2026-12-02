@@ -1,7 +1,7 @@
 from dataclasses import dataclass
-from typing import Optional
-from uuid import UUID
 from datetime import datetime
+from uuid import UUID
+
 from todo_rpg.domain.sentinel_types import UNSET, Unset
 
 
@@ -10,19 +10,19 @@ class SkillDTO:
     id: UUID
     user_id: UUID
     title: str
-    description: Optional[str]
-    icon: Optional[str]
+    description: str | None
+    icon: str | None
     lvl: int
     xp: int
     deleted: bool
-    deleted_at: Optional[datetime]
+    deleted_at: datetime | None
 
 
 @dataclass(slots=True)
 class SkillCreateDTO:
     title: str
-    description: Optional[str]
-    icon: Optional[str]
+    description: str | None
+    icon: str | None
     lvl: int
     xp: int
 
@@ -30,8 +30,8 @@ class SkillCreateDTO:
 @dataclass(slots=True)
 class SkillUpdateDTO:
     title: str | Unset = UNSET
-    description: Optional[str] | Unset = UNSET
-    icon: Optional[str] | Unset = UNSET
+    description: str | None | Unset = UNSET
+    icon: str | None | Unset = UNSET
     lvl: int | Unset = UNSET
     xp: int | Unset = UNSET
 
@@ -40,8 +40,8 @@ class SkillUpdateDTO:
 class SkillShortDTO:
     id: UUID
     title: str
-    description: Optional[str]
-    icon: Optional[str]
+    description: str | None
+    icon: str | None
     lvl: int
     xp: int
 

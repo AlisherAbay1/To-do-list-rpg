@@ -1,4 +1,5 @@
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from todo_rpg.infrastructure.database.models.base import Base
 
 

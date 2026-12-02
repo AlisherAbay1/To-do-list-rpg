@@ -1,7 +1,8 @@
-from todo_rpg.domain.enums import TaskDifficulty, TaskPriority
-from tests.factories import make_task
 import pytest
 import pytest_check
+
+from tests.factories import make_task
+from todo_rpg.domain.enums import TaskDifficulty, TaskPriority
 
 
 @pytest.mark.parametrize(

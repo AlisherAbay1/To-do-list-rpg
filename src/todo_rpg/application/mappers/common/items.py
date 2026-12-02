@@ -1,6 +1,7 @@
-from todo_rpg.domain import Item
+from collections.abc import Sequence
+
 from todo_rpg.application.dto import ItemDTO
-from typing import Sequence
+from todo_rpg.domain import Item
 
 
 class ItemMapper:

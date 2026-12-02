@@ -1,12 +1,12 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy import BigInteger, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from uuid6 import uuid7
 
-from todo_rpg.domain.skills import Skill
 from todo_rpg.domain.items import Item
+from todo_rpg.domain.skills import Skill
 from todo_rpg.infrastructure.database.models.base import Base
 
 
@@ -18,7 +18,7 @@ class TaskHistory(Base, kw_only=True):
     task_id: Mapped[UUID] = mapped_column(ForeignKey("task.id", ondelete="CASCADE"))
     title: Mapped[str] = mapped_column(String(255))
     completed_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default_factory=lambda: datetime.now(tz=timezone.utc)
+        DateTime(timezone=True), default_factory=lambda: datetime.now(tz=UTC)
     )
     xp_earned: Mapped[int] = mapped_column(BigInteger)
     gold_earned: Mapped[int] = mapped_column(BigInteger)

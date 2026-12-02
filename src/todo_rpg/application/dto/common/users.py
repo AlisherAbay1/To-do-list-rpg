@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import Optional
 from uuid import UUID
 
 
@@ -15,8 +14,8 @@ class UserDTO:
     timezone: str
     language: str
     is_admin: bool = False
-    current_rank_id: Optional[UUID] = None
-    profile_picture: Optional[str] = None
+    current_rank_id: UUID | None = None
+    profile_picture: str | None = None
 
 
 @dataclass(slots=True)

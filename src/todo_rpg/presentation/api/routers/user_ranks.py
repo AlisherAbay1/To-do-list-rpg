@@ -3,11 +3,11 @@ from fastapi import APIRouter, Cookie, HTTPException
 from pydantic import UUID7
 
 from todo_rpg.application.interactors import (
-    GetCurrentUserRanksInteractor,
-    GetCurrentUserRankInteractor,
     CreateCurrentUserRankInteractor,
-    UpdateCurrentUserRankInteractor,
     DeleteCurrentUserRankInteractor,
+    GetCurrentUserRankInteractor,
+    GetCurrentUserRanksInteractor,
+    UpdateCurrentUserRankInteractor,
 )
 from todo_rpg.presentation.mappers import UserRankSchemaMapper
 from todo_rpg.presentation.schemas import (

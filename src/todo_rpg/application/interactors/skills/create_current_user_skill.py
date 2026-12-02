@@ -1,13 +1,13 @@
+from todo_rpg.application.dto import SkillDTO
 from todo_rpg.application.dto.common.skills import SkillCreateDTO
+from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import (
-    SkillRepositoryProtocol,
     SessionRepositoryProtocol,
+    SkillRepositoryProtocol,
     UoWProtocol,
 )
-from todo_rpg.domain import Skill
-from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.mappers.common import SkillMapper
-from todo_rpg.application.dto import SkillDTO
+from todo_rpg.domain import Skill
 
 
 class CreateCurrentUserSkillInteractor:

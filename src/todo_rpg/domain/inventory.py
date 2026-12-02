@@ -1,8 +1,8 @@
 from uuid import UUID
-from uuid6 import uuid7
 
 from sqlalchemy import BigInteger, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
+from uuid6 import uuid7
 
 from todo_rpg.infrastructure.database.models.base import Base
 

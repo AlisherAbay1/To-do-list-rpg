@@ -1,6 +1,6 @@
-from todo_rpg.domain import Inventory, Item
 from todo_rpg.application.dto import InventoryShortWithItemDTO
 from todo_rpg.application.mappers import ItemMapper
+from todo_rpg.domain import Inventory, Item
 
 
 class ExtendedInventoryMapper:

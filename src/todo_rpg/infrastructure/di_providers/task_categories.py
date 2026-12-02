@@ -1,17 +1,18 @@
-from dishka import Provider, provide, Scope
-from todo_rpg.infrastructure.database.repositories.task_categories import (
-    TaskCategoriesRepository,
+from dishka import Provider, Scope, provide
+
+from todo_rpg.application.interactors.task_categories import (
+    CreateCurrentUserTaskCategoryInteractor,
+    DeleteCurrentUserTaskCategoryByIdInteractor,
+    GetAllTaskCategoriesInteractor,
+    GetCurrentUserTaskCategoriesInteractor,
+    GetCurrentUserTaskCategoryByIdInteractor,
+    UpdateCurrentUserTaskCategoryInteractor,
 )
 from todo_rpg.application.interfaces import (
     TaskCategoriesRepositoryProtocol,
 )
-from todo_rpg.application.interactors.task_categories import (
-    GetAllTaskCategoriesInteractor,
-    GetCurrentUserTaskCategoriesInteractor,
-    CreateCurrentUserTaskCategoryInteractor,
-    UpdateCurrentUserTaskCategoryInteractor,
-    GetCurrentUserTaskCategoryByIdInteractor,
-    DeleteCurrentUserTaskCategoryByIdInteractor,
+from todo_rpg.infrastructure.database.repositories.task_categories import (
+    TaskCategoriesRepository,
 )
 
 

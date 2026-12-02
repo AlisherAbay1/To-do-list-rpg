@@ -1,21 +1,22 @@
+from collections.abc import Sequence
+
 from todo_rpg.application.dto import (
-    StatsOverviewDTO,
-    UserStatsDTO,
-    TaskStatsDTO,
     SkillShortDTO,
+    StatsOverviewDTO,
+    TaskStatsDTO,
+    UserStatsDTO,
 )
-from todo_rpg.domain import User, Skill
-from typing import Optional, Sequence
+from todo_rpg.domain import Skill, User
 
 
 class StatsMapper:
     @staticmethod
     def to_dto(
         user: User,
-        total_completed: Optional[int],
-        completed_today: Optional[int],
-        completed_this_week: Optional[int],
-        overdue_count: Optional[int],
+        total_completed: int | None,
+        completed_today: int | None,
+        completed_this_week: int | None,
+        overdue_count: int | None,
         skills: Sequence[Skill],
     ) -> StatsOverviewDTO:
 

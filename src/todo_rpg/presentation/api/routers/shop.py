@@ -1,22 +1,24 @@
-from fastapi import APIRouter, HTTPException, Cookie
+from uuid import UUID
+
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
+from fastapi import APIRouter, Cookie, HTTPException
+
 from todo_rpg.application.interactors import (
-    GetCurrentUserShopListingsInteractor,
+    BuyCurrentUserShopListingInteractor,
     CreateCurrentUserShopListingInteractor,
-    UpdateCurrentUserShopListingInteractor,
     DeleteCurrentUserShopListingInteractor,
     GetCurrentUserShopListingByIdInteractor,
-    BuyCurrentUserShopListingInteractor,
+    GetCurrentUserShopListingsInteractor,
+    UpdateCurrentUserShopListingInteractor,
 )
+from todo_rpg.presentation.mappers import ShopSchemaMapper
 from todo_rpg.presentation.schemas import (
-    ShopListingShortSchemaRead,
     ShopListingSchemaCreate,
     ShopListingSchemaUpdate,
+    ShopListingShortSchemaRead,
     ShopListingShortWithFitRequirementsSchema,
     ShopListingShortWithShortInventoryItemSchema,
 )
-from todo_rpg.presentation.mappers import ShopSchemaMapper
-from uuid import UUID
 
 router = APIRouter(prefix="/shop", route_class=DishkaRoute)
 

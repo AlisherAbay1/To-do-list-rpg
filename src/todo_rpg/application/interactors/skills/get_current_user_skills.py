@@ -1,10 +1,10 @@
+from todo_rpg.application.dto import SkillDTO
 from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import (
-    SkillRepositoryProtocol,
     SessionRepositoryProtocol,
+    SkillRepositoryProtocol,
 )
 from todo_rpg.application.mappers.common import SkillMapper
-from todo_rpg.application.dto import SkillDTO
 
 
 class GetCurrentUserSkillsInteractor:

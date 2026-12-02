@@ -1,15 +1,15 @@
-from todo_rpg.application.mappers.common import UserMapper
-from todo_rpg.application.interfaces import (
-    UserRepositoryProtocol,
-    SessionRepositoryProtocol,
-)
 from todo_rpg.application.dto import UserDTO
 from todo_rpg.application.exceptions import (
-    SessionNotFoundError,
-    UserNotFoundError,
     AccessDeniedError,
+    SessionNotFoundError,
     TargetUserNotFoundError,
+    UserNotFoundError,
 )
+from todo_rpg.application.interfaces import (
+    SessionRepositoryProtocol,
+    UserRepositoryProtocol,
+)
+from todo_rpg.application.mappers.common import UserMapper
 
 
 class GetUserInteractor:
