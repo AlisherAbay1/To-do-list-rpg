@@ -33,13 +33,13 @@ class DatabaseConfig:
 class RedisConfig:
     host: str
     port: int
-    max_age: int
     encoding: str
 
 
 @dataclass
-class FastapiConfig:
-    is_production: bool
+class SessionConfig:
+    cookie_secure: bool
+    max_age: int
 
 
 @dataclass
@@ -54,11 +54,11 @@ class SecurityConfig:
 class Config:
     database: DatabaseConfig
     redis: RedisConfig
-    fastapi: FastapiConfig
+    session: SessionConfig
     security: SecurityConfig
 
 
-def load_config():
+def load_database_config():
     database = load(
         Toml10Source(file=_TOML_FILE, prefix="database"),
         EnvFileSource(
@@ -69,14 +69,26 @@ def load_config():
         EnvSource(prefix="DB_"),
         schema=DatabaseConfig,
     )
+    return database
+
+
+def load_redis_config():
     redis = load(
         Toml10Source(file=_TOML_FILE, prefix="redis"),
         EnvSource(prefix="REDIS_"),
         schema=RedisConfig,
     )
-    fastapi = load(
-        Toml10Source(file=_TOML_FILE, prefix="fastapi"), schema=FastapiConfig
+    return redis
+
+
+def load_session_config():
+    session = load(
+        Toml10Source(file=_TOML_FILE, prefix="session"), schema=SessionConfig
     )
+    return session
+
+
+def load_security_config():
     security = load(
         EnvFileSource(
             file=_ENV_FILE,
@@ -86,8 +98,13 @@ def load_config():
         EnvSource(field_mapping={F[SecurityConfig].pepper: "PEPPER"}),
         schema=SecurityConfig,
     )
-    config = Config(database=database, redis=redis, fastapi=fastapi, security=security)
+    return security
+
+
+def load_config():
+    database = load_database_config()
+    redis = load_redis_config()
+    session = load_session_config()
+    security = load_security_config()
+    config = Config(database=database, redis=redis, session=session, security=security)
     return config
-
-
-config = load_config()

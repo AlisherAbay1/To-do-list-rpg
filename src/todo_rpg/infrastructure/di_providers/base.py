@@ -15,7 +15,16 @@ from todo_rpg.application.interfaces import (
     SessionRepositoryProtocol,
     UoWProtocol,
 )
-from todo_rpg.infrastructure.config import Config, config
+from todo_rpg.infrastructure.config import (
+    DatabaseConfig,
+    RedisConfig,
+    SecurityConfig,
+    SessionConfig,
+    load_database_config,
+    load_redis_config,
+    load_security_config,
+    load_session_config,
+)
 from todo_rpg.infrastructure.database.repositories import (
     RedisSessionRepository,
     UoW,
@@ -25,8 +34,8 @@ from todo_rpg.infrastructure.security import PasswordManager
 
 class AppProvider(Provider):
     @provide(scope=Scope.APP)
-    def get_db_url(self) -> URL:
-        return config.database.db_url
+    def get_db_url(self, config: DatabaseConfig) -> URL:
+        return config.db_url
 
     @provide(scope=Scope.APP)
     async def get_async_engine(self, url: URL) -> AsyncGenerator[AsyncEngine, None]:
@@ -48,11 +57,11 @@ class AppProvider(Provider):
             yield session
 
     @provide(scope=Scope.APP)
-    def get_redis_connection_pool(self) -> ConnectionPool:
+    def get_redis_connection_pool(self, config: RedisConfig) -> ConnectionPool:
         pool = ConnectionPool(
-            host=config.redis.host,
-            port=config.redis.port,
-            encoding=config.redis.encoding,
+            host=config.host,
+            port=config.port,
+            encoding=config.encoding,
             decode_responses=True,
         )
         return pool
@@ -64,8 +73,20 @@ class AppProvider(Provider):
         await redis.aclose()
 
     @provide(scope=Scope.APP)
-    async def get_config(self) -> Config:
-        return config
+    async def get_database_config(self) -> DatabaseConfig:
+        return load_database_config()
+
+    @provide(scope=Scope.APP)
+    async def get_redis_config(self) -> RedisConfig:
+        return load_redis_config()
+
+    @provide(scope=Scope.APP)
+    async def get_session_config(self) -> SessionConfig:
+        return load_session_config()
+
+    @provide(scope=Scope.APP)
+    async def get_security_config(self) -> SecurityConfig:
+        return load_security_config()
 
     redis_session = provide(
         RedisSessionRepository, scope=Scope.REQUEST, provides=SessionRepositoryProtocol

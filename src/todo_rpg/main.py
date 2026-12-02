@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from dishka.integrations.fastapi import setup_dishka
 from fastapi import FastAPI
 
+from todo_rpg.infrastructure.config import load_config
 from todo_rpg.infrastructure.di import get_dishka_container
 from todo_rpg.presentation.api.routers import (
     inventory_router,
@@ -21,6 +22,7 @@ from todo_rpg.presentation.exception_handlers import register_exceptions
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    load_config()
     yield
     await app.state.dishka_container.close()
 

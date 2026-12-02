@@ -6,7 +6,7 @@ from redis.asyncio import Redis, WatchError
 
 from todo_rpg.application.exceptions import UnableToDeleteUserSessionsError
 from todo_rpg.application.interfaces.session_interface import SessionRepositoryProtocol
-from todo_rpg.infrastructure.config import config
+from todo_rpg.infrastructure.config import SessionConfig
 from todo_rpg.infrastructure.exceptions import SessionWithoutTTLError
 
 MAX_USER_SESSION_DELETE_ATTEMPTS = 3
@@ -15,8 +15,9 @@ MAX_USER_SESSION_DELETE_ATTEMPTS = 3
 class RedisSessionRepository(SessionRepositoryProtocol):
     __slots__ = ("_session",)
 
-    def __init__(self, session: Redis):
+    def __init__(self, session: Redis, config: SessionConfig):
         self._session = session
+        self._config = config
 
     async def create_session(self, user_id: UUID) -> str:
         session_token = token_urlsafe(32)
@@ -24,11 +25,11 @@ class RedisSessionRepository(SessionRepositoryProtocol):
         user_sessions = self._user_sessions_key(user_id)
         async with self._session.pipeline(transaction=True) as transaction:
             transaction.setex(
-                self._session_key(session_token), config.redis.max_age, str(user_id)
+                self._session_key(session_token), self._config.max_age, str(user_id)
             )
             transaction.zremrangebyscore(user_sessions, 0, now)
-            transaction.zadd(user_sessions, {session_token: now + config.redis.max_age})
-            transaction.expire(user_sessions, config.redis.max_age)
+            transaction.zadd(user_sessions, {session_token: now + self._config.max_age})
+            transaction.expire(user_sessions, self._config.max_age)
             await transaction.execute()
         return session_token
 
@@ -39,11 +40,11 @@ class RedisSessionRepository(SessionRepositoryProtocol):
         now = time.time()
         user_sessions = self._user_sessions_key(user_id)
         async with self._session.pipeline(transaction=True) as transaction:
-            transaction.expire(self._session_key(session_token), config.redis.max_age)
+            transaction.expire(self._session_key(session_token), self._config.max_age)
             transaction.zadd(
-                user_sessions, {session_token: now + config.redis.max_age}, xx=True
+                user_sessions, {session_token: now + self._config.max_age}, xx=True
             )
-            transaction.expire(user_sessions, config.redis.max_age)
+            transaction.expire(user_sessions, self._config.max_age)
             session_extended, *_ = await transaction.execute()
         return session_extended
 

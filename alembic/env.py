@@ -7,14 +7,14 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 import todo_rpg.domain  # noqa: F401
-from todo_rpg.infrastructure.config import config as my_config
+from todo_rpg.infrastructure.config import load_database_config
 from todo_rpg.infrastructure.database.models import Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
 
-db = my_config.database
+db = load_database_config()
 db_url = f"postgresql+asyncpg://{db.username}:{db.password.get_secret_value()}@{db.host}:{db.port}/{db.name}"
 config.set_main_option("sqlalchemy.url", db_url)
 

@@ -1,5 +1,6 @@
-[fastapi]
-is_production=false
+[session]
+cookie_secure=false
+max_age=3600
 
 [database]
 name="to-do-list-rpg"
@@ -10,5 +11,4 @@ port=5433
 [redis]
 host="localhost"
 port=6379
-max_age=3600
 encoding="utf-8"

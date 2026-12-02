@@ -15,7 +15,7 @@ services:
       - redis
     volumes:
       - ./src:/todo_rpg/src
-      - ./alembic:/todo_rpg/alembicz
+      - ./alembic:/todo_rpg/alembic
   db:
     image: postgres:18
     ports:

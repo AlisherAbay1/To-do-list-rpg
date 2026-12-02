@@ -20,7 +20,7 @@ from todo_rpg.application.interactors import (
     UpdateCurrentUserEmailInteractor,
     UpdateCurrentUserPasswordInteractor,
 )
-from todo_rpg.infrastructure.config import config
+from todo_rpg.infrastructure.config import SessionConfig
 from todo_rpg.presentation.mappers import UserSchemaMapper
 from todo_rpg.presentation.schemas import (
     MessageSchema,
@@ -74,6 +74,7 @@ async def create_user(
     response: Response,
     credentials: UserSchemaCreateAuth,
     interactor: FromDishka[CreateUserInteractor],
+    session_config: FromDishka[SessionConfig],
 ) -> UserSuccessAuthSchema:
     dto = UserSchemaMapper.to_create_dto(credentials)
     user_result = await interactor(dto)
@@ -82,9 +83,9 @@ async def create_user(
         key="session_token",
         value=user_result.session_token,
         httponly=True,
-        max_age=config.redis.max_age,
+        max_age=session_config.max_age,
         samesite="lax",
-        secure=config.fastapi.is_production,
+        secure=session_config.cookie_secure,
     )
 
     return UserSuccessAuthSchema(
@@ -99,6 +100,7 @@ async def sign_in_account(
     response: Response,
     credentials: UserSignInSchema,
     interactor: FromDishka[AuthenticateUserInteractor],
+    session_config: FromDishka[SessionConfig],
 ):
     dto = UserSchemaMapper.to_sign_in_dto(credentials)
     user_result = await interactor(dto)
@@ -107,9 +109,9 @@ async def sign_in_account(
         key="session_token",
         value=user_result.session_token,
         httponly=True,
-        max_age=config.redis.max_age,
+        max_age=session_config.max_age,
         samesite="lax",
-        secure=config.fastapi.is_production,
+        secure=session_config.cookie_secure,
     )
 
     return UserSuccessAuthSchema(
