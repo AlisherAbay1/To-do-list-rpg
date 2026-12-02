@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
 from fastapi import APIRouter, Cookie, HTTPException, Response
 from pydantic import UUID7
@@ -39,7 +41,7 @@ async def get_all_users(
     interactor: FromDishka[GetAllUsersInteractor],
     limit: int = 20,
     offset: int = 0,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ) -> list[UserDTO]:
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -48,7 +50,8 @@ async def get_all_users(
 
 @router.get("/me", response_model=UserSchemaRead)
 async def get_current_user(
-    interactor: FromDishka[GetCurrentUserInteractor], session_token=Cookie(None)
+    interactor: FromDishka[GetCurrentUserInteractor],
+    session_token: Annotated[str | None, Cookie()] = None,
 ) -> UserDTO:
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -59,7 +62,7 @@ async def get_current_user(
 async def get_user(
     interactor: FromDishka[GetUserInteractor],
     user_id: UUID7,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ) -> UserDTO:
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -118,7 +121,8 @@ async def sign_in_account(
 
 @router.get("/auth/get_session_time", response_model=MessageSchema)
 async def get_session_time(
-    interactor: FromDishka[GetSessionTimeInteractor], session_token: str = Cookie(None)
+    interactor: FromDishka[GetSessionTimeInteractor],
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -128,7 +132,7 @@ async def get_session_time(
 @router.patch("/auth/refresh", status_code=204)
 async def refresh(
     interactor: FromDishka[RefreshSessionTokenInteractor],
-    session_token: str = Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -139,7 +143,7 @@ async def refresh(
 async def logout(
     interactor: FromDishka[DeleteSessionInteractor],
     response: Response,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     response.delete_cookie("session_token")
     if session_token is None:
@@ -151,7 +155,7 @@ async def logout(
 async def update_current_user_email(
     interactor: FromDishka[UpdateCurrentUserEmailInteractor],
     data: UserSchemaPatchEmail,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -164,7 +168,7 @@ async def update_current_user_email(
 async def update_current_user_password(
     interactor: FromDishka[UpdateCurrentUserPasswordInteractor],
     data: UserSchemaPatchPassword,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -178,7 +182,8 @@ async def update_current_user_password(
 
 @router.delete("/me", status_code=204)
 async def delete_current_user(
-    interactor: FromDishka[DeleteCurrentUserInteractor], session_token=Cookie(None)
+    interactor: FromDishka[DeleteCurrentUserInteractor],
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -190,7 +195,7 @@ async def delete_current_user(
 async def change_rank(
     interactor: FromDishka[ChangeCurrentUserRankInteractor],
     rank_id: UUID7,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")

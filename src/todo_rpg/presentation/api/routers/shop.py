@@ -1,3 +1,4 @@
+from typing import Annotated
 from uuid import UUID
 
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
@@ -26,7 +27,7 @@ router = APIRouter(prefix="/shop", route_class=DishkaRoute)
 @router.get("/me", response_model=list[ShopListingShortSchemaRead])
 async def get_current_user_shop_listings(
     interactor: FromDishka[GetCurrentUserShopListingsInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
     limit: int = 20,
     offset: int = 0,
 ):
@@ -41,7 +42,7 @@ async def get_current_user_shop_listings(
 async def get_current_user_shop_listing_by_id(
     interactor: FromDishka[GetCurrentUserShopListingByIdInteractor],
     shop_listing_id: UUID,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -52,7 +53,7 @@ async def get_current_user_shop_listing_by_id(
 async def create_current_user_shop_listing(
     interactor: FromDishka[CreateCurrentUserShopListingInteractor],
     schema: ShopListingSchemaCreate,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -67,7 +68,7 @@ async def create_current_user_shop_listing(
 async def buy_current_user_shop_listing(
     interactor: FromDishka[BuyCurrentUserShopListingInteractor],
     shop_listing_id: UUID,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -79,7 +80,7 @@ async def update_current_user_shop_listing(
     shop_listing_id: UUID,
     interactor: FromDishka[UpdateCurrentUserShopListingInteractor],
     schema: ShopListingSchemaUpdate,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -91,7 +92,7 @@ async def update_current_user_shop_listing(
 async def delete_current_user_shop_listing(
     shop_listing_id: UUID,
     interactor: FromDishka[DeleteCurrentUserShopListingInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")

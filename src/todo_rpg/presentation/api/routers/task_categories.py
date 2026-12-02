@@ -1,3 +1,4 @@
+from typing import Annotated
 from uuid import UUID
 
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
@@ -27,7 +28,7 @@ async def get_all_task_categories(
     intercator: FromDishka[GetAllTaskCategoriesInteractor],
     limit: int,
     offset: int,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     return await intercator(session_token, limit, offset)
 
@@ -35,7 +36,7 @@ async def get_all_task_categories(
 @router.get("/me", response_model=list[TaskCategoriesSchema])
 async def get_current_user_task_categories(
     interactor: FromDishka[GetCurrentUserTaskCategoriesInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -47,7 +48,7 @@ async def get_current_user_task_category_by_id(
     interactor: FromDishka[GetCurrentUserTaskCategoryByIdInteractor],
     task_category_id: UUID,
     get_tasks: bool,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -58,7 +59,7 @@ async def get_current_user_task_category_by_id(
 async def create_current_user_task_category(
     schema: CreateTaskCategorySchema,
     interactor: FromDishka[CreateCurrentUserTaskCategoryInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -71,7 +72,7 @@ async def update_current_user_task_category(
     task_category_id: UUID,
     schema: UpdateTaskCategorySchema,
     interactor: FromDishka[UpdateCurrentUserTaskCategoryInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -83,7 +84,7 @@ async def update_current_user_task_category(
 async def delete_current_user_task_catigory_by_id(
     interactor: FromDishka[DeleteCurrentUserTaskCategoryByIdInteractor],
     task_category_id: UUID,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")

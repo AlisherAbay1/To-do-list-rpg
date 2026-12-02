@@ -1,3 +1,4 @@
+from typing import Annotated
 from uuid import UUID
 
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
@@ -19,10 +20,10 @@ router = APIRouter(prefix="/shop_transactions", route_class=DishkaRoute)
 @router.get("/me", response_model=list[ShopTransactionSchemaRead])
 async def get_shop_transactions(
     interactor: FromDishka[GetShopTransactionsInteractor],
-    session_token=Cookie(None),
+    filters: Annotated[ShopTransactionFilters, Depends()],
+    session_token: Annotated[str | None, Cookie()] = None,
     limit: int = 20,
     offset: int = 0,
-    filters: ShopTransactionFilters = Depends(),
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -34,7 +35,7 @@ async def get_shop_transactions(
 async def cancel_transacton(
     interactor: FromDishka[CancelTransactionInteractor],
     shop_transaction_id: UUID,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")

@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
 from fastapi import APIRouter, Cookie, HTTPException
 from pydantic import UUID7
@@ -26,7 +28,7 @@ router = APIRouter(prefix="/skills", route_class=DishkaRoute)
 @router.get("", response_model=list[SkillSchemaRead])
 async def get_all_skills(
     interactor: FromDishka[GetAllSkillsInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
     limit: int = 20,
     offset: int = 0,
 ):
@@ -38,7 +40,7 @@ async def get_all_skills(
 @router.get("/me", response_model=list[SkillSchemaRead])
 async def get_current_user_skills(
     interactor: FromDishka[GetCurrentUserSkillsInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
     limit: int = 20,
     offset: int = 0,
 ):
@@ -51,7 +53,7 @@ async def get_current_user_skills(
 async def create_current_user_skill(
     interactor: FromDishka[CreateCurrentUserSkillInteractor],
     data: SkillSchemaCreate,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -63,7 +65,7 @@ async def create_current_user_skill(
 async def delete_current_user_skill(
     skill_id: UUID7,
     interactor: FromDishka[DeleteCurrentUserSkillInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -75,7 +77,7 @@ async def get_current_user_skill_by_id(
     skill_id: UUID7,
     interactor: FromDishka[GetCurrentUserSkillInteractor],
     get_related_tasks: bool,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -87,7 +89,7 @@ async def update_current_user_skill_by_id(
     skill_id: UUID7,
     data: SkillSchemaUpdate,
     interactor: FromDishka[UpdateCurrentUserSkillInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -99,7 +101,7 @@ async def update_current_user_skill_by_id(
 async def get_skill(
     skill_id: UUID7,
     interactor: FromDishka[GetSkillInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -110,7 +112,7 @@ async def get_skill(
 async def delete_skill(
     skill_id: UUID7,
     interactor: FromDishka[DeleteSkillInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")

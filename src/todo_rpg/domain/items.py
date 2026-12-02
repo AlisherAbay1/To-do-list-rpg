@@ -32,7 +32,7 @@ class Item(Base, kw_only=True):
 
     def are_requirements_met(self) -> bool:
         return all(
-            [requirement.is_requirement_met() for requirement in self.requirements]
+            requirement.is_requirement_met() for requirement in self.requirements
         )
 
     def get_unmet_requirements(self) -> list:

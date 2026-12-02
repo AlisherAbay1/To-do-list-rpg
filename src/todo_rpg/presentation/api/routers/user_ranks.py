@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
 from fastapi import APIRouter, Cookie, HTTPException
 from pydantic import UUID7
@@ -22,7 +24,7 @@ router = APIRouter(prefix="/ranks", route_class=DishkaRoute)
 @router.get("/me", response_model=list[UserRankSchemaRead])
 async def get_current_user_ranks(
     interactor: FromDishka[GetCurrentUserRanksInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
     limit: int = 20,
     offset: int = 0,
 ):
@@ -35,7 +37,7 @@ async def get_current_user_ranks(
 async def get_current_user_rank(
     interactor: FromDishka[GetCurrentUserRankInteractor],
     user_rank_id: UUID7,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -46,7 +48,7 @@ async def get_current_user_rank(
 async def create_current_user_rank(
     interactor: FromDishka[CreateCurrentUserRankInteractor],
     schema: UserRankSchemaCreate,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -59,7 +61,7 @@ async def update_current_user_rank(
     interactor: FromDishka[UpdateCurrentUserRankInteractor],
     schema: UserRankSchemaUpdate,
     user_rank_id: UUID7,
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -71,7 +73,7 @@ async def update_current_user_rank(
 async def delete_current_user_rank(
     user_rank_id: UUID7,
     interactor: FromDishka[DeleteCurrentUserRankInteractor],
-    session_token=Cookie(None),
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")

@@ -9,7 +9,7 @@ from todo_rpg.domain import User
 
 
 class UserRepository:
-    __slots__ = "_session"
+    __slots__ = ("_session",)
 
     def __init__(self, session: AsyncSession):
         self._session = session

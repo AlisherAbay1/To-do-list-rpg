@@ -20,8 +20,12 @@ dependencies = [
     "uvicorn>=0.55.0",
 ]
 
-[tool.ruff.lint.per-file-ignores]
-"src/todo_rpg/infrastructure/database/repositories/*.py" = ["E712"]
+[tool.ruff]
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]
+known-first-party = ["todo_rpg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,15 +1,15 @@
 import asyncio
 from logging.config import fileConfig
 
+from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from alembic import context
-
-from todo_rpg.infrastructure.database.models import Base
-import todo_rpg.domain 
+import todo_rpg.domain  # noqa: F401
 from todo_rpg.infrastructure.config import config as my_config
+from todo_rpg.infrastructure.database.models import Base
+
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
@@ -55,7 +55,7 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
-        compare_server_default=True, 
+        compare_server_default=True,
         compare_type=True,
     )
 
