@@ -24,7 +24,6 @@ from todo_rpg.infrastructure.config import SessionConfig
 from todo_rpg.presentation.mappers import UserSchemaMapper
 from todo_rpg.presentation.schemas import (
     MessageSchema,
-    UserNewEmailSchema,
     UserSchemaCreateAuth,
     UserSchemaPatchEmail,
     UserSchemaPatchPassword,
@@ -108,14 +107,16 @@ async def sign_in_account(
     )
 
 
-@router.get("/auth/get_session_time", response_model=MessageSchema)
+@router.get("/auth/get_session_time")
 async def get_session_time(
     interactor: FromDishka[GetSessionTimeInteractor],
     session_token: Annotated[str | None, Cookie()] = None,
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
-    return await interactor(session_token)
+    time_dto = await interactor(session_token)
+    formatted_time = f"hours: {time_dto.hours}, minutes: {time_dto.minutes}, seconds: {time_dto.seconds}"
+    return MessageSchema(message=formatted_time)
 
 
 @router.patch("/auth/refresh", status_code=204)
@@ -140,7 +141,7 @@ async def logout(
     await interactor(session_token)
 
 
-@router.patch("/me/email-change")
+@router.patch("/me/email-change", status_code=204)
 async def update_current_user_email(
     interactor: FromDishka[UpdateCurrentUserEmailInteractor],
     data: UserSchemaPatchEmail,
@@ -149,8 +150,7 @@ async def update_current_user_email(
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
     dto = UserSchemaMapper.to_email_dto(data)
-    new_email = await interactor(dto, session_token)
-    return UserNewEmailSchema(new_email=new_email, message="Email updated successfully")
+    await interactor(dto, session_token)
 
 
 @router.patch("/me/password-change")

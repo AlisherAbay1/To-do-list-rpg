@@ -5,7 +5,6 @@ from .common import (
     ItemSchemaCreate,
     ItemSchemaRead,
     ItemSchemaUpdate,
-    MessageSchema,
     ShopListingSchemaCreate,
     ShopListingSchemaRead,
     ShopListingSchemaUpdate,
@@ -47,6 +46,7 @@ from .extended import (
     TaskWithSkillsAndItemsSchemaRead,
     TaskWithUserAndSkillsSchema,
 )
+from .shared import MessageSchema
 
 __all__ = (
     "CreateTaskCategorySchema",

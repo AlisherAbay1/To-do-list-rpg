@@ -50,7 +50,7 @@ from .extended import (
     TaskWithSkillsAndItemsDTO,
     TaskWithUserAndSkillsDTO,
 )
-from .shared import MessageDTO
+from .shared import TimeDTO
 
 __all__ = (
     "CreateTaskCategoryDTO",
@@ -64,7 +64,6 @@ __all__ = (
     "ItemDTO",
     "ItemUpdateDTO",
     "ItemWithRequirementsDTO",
-    "MessageDTO",
     "ShopListingCreateDTO",
     "ShopListingDTO",
     "ShopListingShortDTO",
@@ -93,6 +92,7 @@ __all__ = (
     "TaskUpdateDTO",
     "TaskWithSkillsAndItemsDTO",
     "TaskWithUserAndSkillsDTO",
+    "TimeDTO",
     "UpdateTaskCategoryDTO",
     "UserAuthDTO",
     "UserDTO",

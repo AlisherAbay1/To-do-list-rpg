@@ -2,5 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass
-class MessageDTO:
-    message: str
+class TimeDTO:
+    hours: int
+    minutes: int
+    seconds: int

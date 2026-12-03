@@ -28,7 +28,7 @@ class UpdateCurrentUserEmailInteractor:
         self.uow = uow
         self.password_manager = password_manager
 
-    async def __call__(self, dto: UserEmailDTO, session_token: str) -> str:
+    async def __call__(self, dto: UserEmailDTO, session_token: str) -> None:
         user_id = await self.session_repo.get_user_id_by_session_token(session_token)
         if user_id is None:
             raise SessionNotFoundError()
@@ -42,4 +42,3 @@ class UpdateCurrentUserEmailInteractor:
         user.email = dto.new_email
         await self.repo.save(user)
         await self.uow.commit()
-        return dto.new_email

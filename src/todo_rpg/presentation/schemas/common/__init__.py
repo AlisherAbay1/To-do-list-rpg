@@ -1,4 +1,3 @@
-from ..shared import MessageSchema
 from .inventory import InventorySchemaRead, InventoryShortSchemaRead
 from .items import ItemSchemaCreate, ItemSchemaRead, ItemSchemaUpdate
 from .shop import (
