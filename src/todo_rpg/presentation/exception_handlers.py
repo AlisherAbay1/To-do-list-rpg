@@ -17,6 +17,8 @@ from todo_rpg.application.exceptions import (
     TaskNotFoundError,
     TaskNotFoundInHistoryError,
     UnableToDeleteUserSessionsError,
+    UncorrectEmailOrPasswordError,
+    UncorrectUsernameOrPasswordError,
     UserNotFoundError,
     UserRankNotFoundError,
 )
@@ -34,6 +36,22 @@ from todo_rpg.domain.exceptions import (
 
 
 def register_exceptions(app: FastAPI):
+    @app.exception_handler(UncorrectEmailOrPasswordError)
+    async def uncorrect_email_or_password(
+        request: Request, exc: UncorrectEmailOrPasswordError
+    ):
+        return JSONResponse(
+            status_code=401, content={"detail": "Uncorrect email or password"}
+        )
+
+    @app.exception_handler(UncorrectUsernameOrPasswordError)
+    async def uncorrect_username_or_password(
+        request: Request, exc: UncorrectUsernameOrPasswordError
+    ):
+        return JSONResponse(
+            status_code=401, content={"detail": "Uncorrect username or password"}
+        )
+
     @app.exception_handler(SkillIsAlreadyInRequirementsError)
     async def skill_is_already_in_requirements(
         request: Request, exc: SkillIsAlreadyInRequirementsError
