@@ -30,7 +30,6 @@ from .tasks import (
 )
 from .user_ranks import UserRankSchemaCreate, UserRankSchemaRead, UserRankSchemaUpdate
 from .users import (
-    UserNewEmailSchema,
     UserSchemaCreate,
     UserSchemaCreateAuth,
     UserSchemaPatchEmail,
@@ -67,7 +66,6 @@ __all__ = (
     "TaskShortSchema",
     "TaskSortParams",
     "UpdateTaskCategorySchema",
-    "UserNewEmailSchema",
     "UserRankSchemaCreate",
     "UserRankSchemaRead",
     "UserRankSchemaUpdate",
