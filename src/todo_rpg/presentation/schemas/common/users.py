@@ -38,6 +38,7 @@ class UserSchemaPatchEmail(BaseModel):
     password: str
 
     @field_validator("password")
+    @classmethod
     def validate_password_length(cls, password: str) -> str:
         if len(password) > 3 and len(password) < 50:
             return password
@@ -51,6 +52,7 @@ class UserSchemaPatchPassword(BaseModel):
     new_password: str
 
     @field_validator("new_password")
+    @classmethod
     def validate_password_length(cls, password: str) -> str:
         if len(password) > 3 and len(password) < 50:
             return password
@@ -81,6 +83,7 @@ class UserSchemaCreateAuth(BaseModel):
     password: str
 
     @field_validator("username")
+    @classmethod
     def validate_username_chars(cls, username: str) -> str:
         pattern = r"^[a-zA-Z][a-zA-Z0-9!#$%^&*_-]+$"
         if match(pattern, username):
@@ -91,6 +94,7 @@ class UserSchemaCreateAuth(BaseModel):
         )
 
     @field_validator("username")
+    @classmethod
     def validate_username_length(cls, username: str):
         if len(username) > 3 and len(username) < 16:
             return username
@@ -99,6 +103,7 @@ class UserSchemaCreateAuth(BaseModel):
         )
 
     @field_validator("password")
+    @classmethod
     def validate_password_length(cls, password: str) -> str:
         if len(password) > 3 and len(password) < 50:
             return password

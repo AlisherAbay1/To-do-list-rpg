@@ -27,6 +27,9 @@ extend-exclude = ["alembic/versions"]
 known-third-party = ["alembic"]
 known-first-party = ["todo_rpg"]
 
+[tool.ruff.lint]
+extend-select = ["N", "B", "UP"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

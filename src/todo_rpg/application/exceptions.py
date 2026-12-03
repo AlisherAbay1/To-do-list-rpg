@@ -1,69 +1,69 @@
-from todo_rpg.domain.exceptions import ToDoRpgBaseException
+from todo_rpg.domain.exceptions import ToDoRpgBaseError
 
 
-class UserNotFoundError(ToDoRpgBaseException):
+class UserNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class TargetUserNotFoundError(ToDoRpgBaseException):
+class TargetUserNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class TaskNotFoundError(ToDoRpgBaseException):
+class TaskNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class TaskNotFoundInHistoryError(ToDoRpgBaseException):
+class TaskNotFoundInHistoryError(ToDoRpgBaseError):
     pass
 
 
-class TaskHistoryNotFoundError(ToDoRpgBaseException):
+class TaskHistoryNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class SkillNotFoundError(ToDoRpgBaseException):
+class SkillNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class ItemNotFoundError(ToDoRpgBaseException):
+class ItemNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class SessionNotFoundError(ToDoRpgBaseException):
+class SessionNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class UnableToDeleteUserSessionsError(ToDoRpgBaseException):
+class UnableToDeleteUserSessionsError(ToDoRpgBaseError):
     pass
 
 
-class AccessDeniedError(ToDoRpgBaseException):
+class AccessDeniedError(ToDoRpgBaseError):
     pass
 
 
-class TaskCategoryNotFoundError(ToDoRpgBaseException):
+class TaskCategoryNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class ShopListingNotFoundError(ToDoRpgBaseException):
+class ShopListingNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class ShopTransactionNotFoundError(ToDoRpgBaseException):
+class ShopTransactionNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class InventoryItemNotFoundError(ToDoRpgBaseException):
+class InventoryItemNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class ShopTransactionCannotBeCancelledError(ToDoRpgBaseException):
+class ShopTransactionCannotBeCancelledError(ToDoRpgBaseError):
     pass
 
 
-class ShopListingAlreadyExistsError(ToDoRpgBaseException):
+class ShopListingAlreadyExistsError(ToDoRpgBaseError):
     pass
 
 
-class UserRankNotFoundError(ToDoRpgBaseException):
+class UserRankNotFoundError(ToDoRpgBaseError):
     pass
