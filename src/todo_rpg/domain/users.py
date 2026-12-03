@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from sqlalchemy import BigInteger, ForeignKey, String
+from sqlalchemy import BigInteger, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 from uuid6 import uuid7
 
@@ -9,10 +9,14 @@ from todo_rpg.infrastructure.database.models.base import Base
 
 class User(Base, kw_only=True):
     __tablename__ = "user"
+    __table_args__ = (
+        UniqueConstraint("username", name="user_username_key"),
+        UniqueConstraint("email", name="user_email_key"),
+    )
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default_factory=uuid7)
-    username: Mapped[str] = mapped_column(String(25), unique=True)
-    email: Mapped[str] = mapped_column(unique=True)
+    username: Mapped[str] = mapped_column(String(25))
+    email: Mapped[str]
     password: Mapped[str]
     lvl: Mapped[int] = mapped_column(BigInteger, default=1)
     xp: Mapped[int] = mapped_column(BigInteger, default=0)

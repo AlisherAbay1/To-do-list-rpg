@@ -40,5 +40,6 @@ class UpdateCurrentUserEmailInteractor:
         if await self.repo.get_user_by_email(dto.new_email):
             raise EmailAlreadyTakenError()
         user.email = dto.new_email
+        await self.repo.save(user)
         await self.uow.commit()
         return dto.new_email
