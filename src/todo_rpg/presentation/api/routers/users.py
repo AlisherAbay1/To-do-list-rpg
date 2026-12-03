@@ -31,7 +31,6 @@ from todo_rpg.presentation.schemas import (
     UserSchemaRead,
     UserSignInSchema,
 )
-from todo_rpg.presentation.schemas.common.users import UserSuccessAuthSchema
 
 router = APIRouter(prefix="/users", route_class=DishkaRoute)
 
@@ -69,33 +68,27 @@ async def get_user(
     return await interactor(user_id, session_token)
 
 
-@router.post("/auth/registration", response_model=UserSuccessAuthSchema)
+@router.post("/auth/registration", status_code=204)
 async def create_user(
     response: Response,
     credentials: UserSchemaCreateAuth,
     interactor: FromDishka[CreateUserInteractor],
     session_config: FromDishka[SessionConfig],
-) -> UserSuccessAuthSchema:
+):
     dto = UserSchemaMapper.to_create_dto(credentials)
-    user_result = await interactor(dto)
+    session_token = await interactor(dto)
 
     response.set_cookie(
         key="session_token",
-        value=user_result.session_token,
+        value=session_token,
         httponly=True,
         max_age=session_config.max_age,
         samesite="lax",
         secure=session_config.cookie_secure,
     )
 
-    return UserSuccessAuthSchema(
-        username=user_result.username,
-        email=user_result.email,
-        message="User successfully created",
-    )
 
-
-@router.post("/auth/login", response_model=UserSuccessAuthSchema)
+@router.post("/auth/login", status_code=204)
 async def sign_in_account(
     response: Response,
     credentials: UserSignInSchema,
@@ -103,21 +96,15 @@ async def sign_in_account(
     session_config: FromDishka[SessionConfig],
 ):
     dto = UserSchemaMapper.to_sign_in_dto(credentials)
-    user_result = await interactor(dto)
+    session_token = await interactor(dto)
 
     response.set_cookie(
         key="session_token",
-        value=user_result.session_token,
+        value=session_token,
         httponly=True,
         max_age=session_config.max_age,
         samesite="lax",
         secure=session_config.cookie_secure,
-    )
-
-    return UserSuccessAuthSchema(
-        username=user_result.username,
-        email=user_result.email,
-        message="Successfully sign-in",
     )
 
 

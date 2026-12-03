@@ -5,7 +5,6 @@ from todo_rpg.application.interfaces import (
     UoWProtocol,
     UserRepositoryProtocol,
 )
-from todo_rpg.application.mappers.common import UserMapper
 from todo_rpg.domain import User
 from todo_rpg.domain.exceptions import (
     EmailAlreadyTakenError,
@@ -39,8 +38,10 @@ class CreateUserInteractor:
         )
         self.repo.save(user)
 
-        session_token = await self.session_repo.create_session(user.id)
-        user_result = UserMapper.to_auth_dto(domain=user, session_token=session_token)
+        user_id = user.id
 
         await self.uow.commit()
-        return user_result
+
+        session_token = await self.session_repo.create_session(user_id)
+
+        return session_token

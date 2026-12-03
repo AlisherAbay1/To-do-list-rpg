@@ -38,7 +38,6 @@ from .users import (
     UserSchemaPatchPassword,
     UserSchemaRead,
     UserSignInSchema,
-    UserSuccessAuthSchema,
 )
 
 __all__ = (
@@ -79,5 +78,4 @@ __all__ = (
     "UserSchemaPatchPassword",
     "UserSchemaRead",
     "UserSignInSchema",
-    "UserSuccessAuthSchema",
 )

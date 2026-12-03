@@ -5,7 +5,6 @@ from todo_rpg.application.interfaces import (
     SessionRepositoryProtocol,
     UserRepositoryProtocol,
 )
-from todo_rpg.application.mappers.common import UserMapper
 from todo_rpg.domain.exceptions import IncorrectPasswordError
 
 
@@ -30,4 +29,4 @@ class AuthenticateUserInteractor:
         if not self.password_manager.password_verify(dto.password, user.password):
             raise IncorrectPasswordError()
         session_token = await self.session_repo.create_session(user.id)
-        return UserMapper.to_auth_dto(domain=user, session_token=session_token)
+        return session_token

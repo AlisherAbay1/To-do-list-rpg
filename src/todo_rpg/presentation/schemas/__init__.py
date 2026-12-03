@@ -36,7 +36,6 @@ from .common import (
     UserSchemaPatchPassword,
     UserSchemaRead,
     UserSignInSchema,
-    UserSuccessAuthSchema,
 )
 from .extended import (
     InventoryShortWithItemSchemaRead,
@@ -95,5 +94,4 @@ __all__ = (
     "UserSchemaPatchPassword",
     "UserSchemaRead",
     "UserSignInSchema",
-    "UserSuccessAuthSchema",
 )

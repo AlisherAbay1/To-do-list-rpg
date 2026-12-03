@@ -66,12 +66,6 @@ class UserSignInSchema(BaseModel):
     password: str
 
 
-class UserSuccessAuthSchema(BaseModel):
-    username: str
-    email: str
-    message: str
-
-
 class UserNewEmailSchema(BaseModel):
     new_email: str
     message: str
