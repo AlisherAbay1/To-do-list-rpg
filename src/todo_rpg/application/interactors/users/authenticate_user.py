@@ -1,4 +1,4 @@
-from todo_rpg.application.dto.common.users import SignInDTO, UserAuthDTO
+from todo_rpg.application.dto.common.users import SignInDTO
 from todo_rpg.application.exceptions import UserNotFoundError
 from todo_rpg.application.interfaces import (
     PasswordManagerProtocol,
@@ -19,7 +19,7 @@ class AuthenticateUserInteractor:
         self.session_repo = session_repo
         self.password_manager = password_manager
 
-    async def __call__(self, dto: SignInDTO) -> UserAuthDTO:
+    async def __call__(self, dto: SignInDTO) -> str:
         if "@" in dto.username_or_email:
             user = await self.repo.get_user_by_email(dto.username_or_email)
         else:

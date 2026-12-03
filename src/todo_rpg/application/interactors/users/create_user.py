@@ -1,4 +1,4 @@
-from todo_rpg.application.dto.common.users import CreateUserDTO, UserAuthDTO
+from todo_rpg.application.dto.common.users import CreateUserDTO
 from todo_rpg.application.interfaces import (
     PasswordManagerProtocol,
     SessionRepositoryProtocol,
@@ -25,7 +25,7 @@ class CreateUserInteractor:
         self.password_manager = password_manager
         self.uow = uow
 
-    async def __call__(self, dto: CreateUserDTO) -> UserAuthDTO:
+    async def __call__(self, dto: CreateUserDTO) -> str:
         if await self.repo.is_username_taken(dto.username):
             raise UsernameAlreadyTakenError()
         if await self.repo.is_email_taken(dto.email):
