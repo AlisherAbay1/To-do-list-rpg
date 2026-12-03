@@ -39,7 +39,7 @@ class UserSchemaPatchEmail(BaseModel):
     @field_validator("password")
     @classmethod
     def validate_password_length(cls, password: str) -> str:
-        if len(password) > 3 and len(password) < 50:
+        if len(password) > 8 and len(password) < 50:
             return password
         raise ValueError("Password should be at least 8 chars and less than 50.")
 
@@ -51,7 +51,7 @@ class UserSchemaPatchPassword(BaseModel):
     @field_validator("new_password")
     @classmethod
     def validate_password_length(cls, password: str) -> str:
-        if len(password) > 3 and len(password) < 50:
+        if len(password) > 8 and len(password) < 50:
             return password
         raise ValueError("Password should be at least 8 chars and less than 50.")
 
