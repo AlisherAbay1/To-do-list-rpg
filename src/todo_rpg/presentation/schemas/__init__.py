@@ -45,7 +45,7 @@ from .extended import (
     TaskWithSkillsAndItemsSchemaRead,
     TaskWithUserAndSkillsSchema,
 )
-from .shared import MessageSchema
+from .shared import MessageSchema, TimeSchema
 
 __all__ = (
     "CreateTaskCategorySchema",
@@ -82,6 +82,7 @@ __all__ = (
     "TaskSortParams",
     "TaskWithSkillsAndItemsSchemaRead",
     "TaskWithUserAndSkillsSchema",
+    "TimeSchema",
     "UpdateTaskCategorySchema",
     "UserRankSchemaCreate",
     "UserRankSchemaRead",

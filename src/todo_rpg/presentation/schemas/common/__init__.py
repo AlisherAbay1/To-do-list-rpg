@@ -45,7 +45,6 @@ __all__ = (
     "ItemSchemaCreate",
     "ItemSchemaRead",
     "ItemSchemaUpdate",
-    "MessageSchema",
     "ShopListingSchemaCreate",
     "ShopListingSchemaRead",
     "ShopListingSchemaUpdate",

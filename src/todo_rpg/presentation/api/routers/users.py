@@ -24,6 +24,7 @@ from todo_rpg.infrastructure.config import SessionConfig
 from todo_rpg.presentation.mappers import UserSchemaMapper
 from todo_rpg.presentation.schemas import (
     MessageSchema,
+    TimeSchema,
     UserSchemaCreateAuth,
     UserSchemaPatchEmail,
     UserSchemaPatchPassword,
@@ -107,7 +108,7 @@ async def sign_in_account(
     )
 
 
-@router.get("/auth/get_session_time")
+@router.get("/auth/get_session_time", response_model=TimeSchema)
 async def get_session_time(
     interactor: FromDishka[GetSessionTimeInteractor],
     session_token: Annotated[str | None, Cookie()] = None,
@@ -115,8 +116,7 @@ async def get_session_time(
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
     time_dto = await interactor(session_token)
-    formatted_time = f"hours: {time_dto.hours}, minutes: {time_dto.minutes}, seconds: {time_dto.seconds}"
-    return MessageSchema(message=formatted_time)
+    return time_dto
 
 
 @router.patch("/auth/refresh", status_code=204)
