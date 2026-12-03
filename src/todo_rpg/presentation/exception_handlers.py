@@ -3,6 +3,8 @@ from fastapi.responses import JSONResponse
 
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
+    InvalidEmailOrPasswordError,
+    InvalidUsernameOrPasswordError,
     InventoryItemNotFoundError,
     ItemNotFoundError,
     SessionNotFoundError,
@@ -17,8 +19,6 @@ from todo_rpg.application.exceptions import (
     TaskNotFoundError,
     TaskNotFoundInHistoryError,
     UnableToDeleteUserSessionsError,
-    UncorrectEmailOrPasswordError,
-    UncorrectUsernameOrPasswordError,
     UserNotFoundError,
     UserRankNotFoundError,
 )
@@ -36,20 +36,20 @@ from todo_rpg.domain.exceptions import (
 
 
 def register_exceptions(app: FastAPI):
-    @app.exception_handler(UncorrectEmailOrPasswordError)
+    @app.exception_handler(InvalidEmailOrPasswordError)
     async def uncorrect_email_or_password(
-        request: Request, exc: UncorrectEmailOrPasswordError
+        request: Request, exc: InvalidEmailOrPasswordError
     ):
         return JSONResponse(
-            status_code=401, content={"detail": "Uncorrect email or password"}
+            status_code=401, content={"detail": "Invalid email or password"}
         )
 
-    @app.exception_handler(UncorrectUsernameOrPasswordError)
+    @app.exception_handler(InvalidUsernameOrPasswordError)
     async def uncorrect_username_or_password(
-        request: Request, exc: UncorrectUsernameOrPasswordError
+        request: Request, exc: InvalidUsernameOrPasswordError
     ):
         return JSONResponse(
-            status_code=401, content={"detail": "Uncorrect username or password"}
+            status_code=401, content={"detail": "Invalid username or password"}
         )
 
     @app.exception_handler(SkillIsAlreadyInRequirementsError)

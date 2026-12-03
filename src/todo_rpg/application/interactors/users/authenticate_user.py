@@ -1,7 +1,7 @@
 from todo_rpg.application.dto.common.users import SignInDTO
 from todo_rpg.application.exceptions import (
-    UncorrectEmailOrPasswordError,
-    UncorrectUsernameOrPasswordError,
+    InvalidEmailOrPasswordError,
+    InvalidUsernameOrPasswordError,
 )
 from todo_rpg.application.interfaces import (
     PasswordManagerProtocol,
@@ -24,10 +24,10 @@ class AuthenticateUserInteractor:
     async def __call__(self, dto: SignInDTO) -> str:
         if "@" in dto.username_or_email:
             user = await self.repo.get_user_by_email(dto.username_or_email)
-            possible_error = UncorrectEmailOrPasswordError
+            possible_error = InvalidEmailOrPasswordError
         else:
             user = await self.repo.get_user_by_username(dto.username_or_email)
-            possible_error = UncorrectUsernameOrPasswordError
+            possible_error = InvalidUsernameOrPasswordError
         if user is None:
             raise possible_error()
         if not self.password_manager.password_verify(dto.password, user.password):

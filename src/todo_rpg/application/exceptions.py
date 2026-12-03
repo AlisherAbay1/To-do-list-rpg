@@ -5,11 +5,11 @@ class UserNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class UncorrectUsernameOrPasswordError(ToDoRpgBaseError):
+class InvalidUsernameOrPasswordError(ToDoRpgBaseError):
     pass
 
 
-class UncorrectEmailOrPasswordError(ToDoRpgBaseError):
+class InvalidEmailOrPasswordError(ToDoRpgBaseError):
     pass
 
 
