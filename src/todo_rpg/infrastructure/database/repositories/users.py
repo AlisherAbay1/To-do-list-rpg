@@ -2,10 +2,12 @@ from collections.abc import Sequence
 from uuid import UUID
 
 from sqlalchemy import exists, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from todo_rpg.application.exceptions import UserNotFoundError
 from todo_rpg.domain import User
+from todo_rpg.domain.exceptions import UsernameAlreadyTakenError
 
 
 class UserRepository:
@@ -34,8 +36,18 @@ class UserRepository:
         user = await self._session.scalar(stmt)
         return user
 
-    def save(self, user: User) -> None:
+    async def save(self, user: User) -> None:
         self._session.add(user)
+        try:
+            await self._session.flush()
+        except IntegrityError as e:
+            if (
+                e.orig.sqlstate == 23505  # 23505 means "this value already exists"
+                and e.orig.__cause__.constraint_name
+                == "user_username_key"  # e.orig.__cause__.constraint_name is specific to the asyncpg driver
+            ):
+                raise UsernameAlreadyTakenError() from e
+            raise
 
     async def delete(self, user_id: UUID) -> None:
         user = await self._session.get(User, user_id)

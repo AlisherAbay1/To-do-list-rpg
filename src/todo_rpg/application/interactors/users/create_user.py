@@ -36,7 +36,7 @@ class CreateUserInteractor:
             email=dto.email,
             password=hashed_password,
         )
-        self.repo.save(user)
+        await self.repo.save(user)
 
         user_id = user.id
 
