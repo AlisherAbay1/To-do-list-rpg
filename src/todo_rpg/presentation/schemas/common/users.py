@@ -1,7 +1,6 @@
 from re import match
 from uuid import UUID
 
-from fastapi import HTTPException
 from pydantic import BaseModel, EmailStr, field_validator
 
 
@@ -42,9 +41,7 @@ class UserSchemaPatchEmail(BaseModel):
     def validate_password_length(cls, password: str) -> str:
         if len(password) > 3 and len(password) < 50:
             return password
-        raise HTTPException(
-            500, "Password should be at least 8 chars and less than 50."
-        )
+        raise ValueError("Password should be at least 8 chars and less than 50.")
 
 
 class UserSchemaPatchPassword(BaseModel):
@@ -56,9 +53,7 @@ class UserSchemaPatchPassword(BaseModel):
     def validate_password_length(cls, password: str) -> str:
         if len(password) > 3 and len(password) < 50:
             return password
-        raise HTTPException(
-            500, "Password should be at least 8 chars and less than 50."
-        )
+        raise ValueError("Password should be at least 8 chars and less than 50.")
 
 
 class UserSignInSchema(BaseModel):
@@ -77,9 +72,8 @@ class UserSchemaCreateAuth(BaseModel):
         pattern = r"^[a-zA-Z][a-zA-Z0-9!#$%^&*_-]+$"
         if match(pattern, username):
             return username
-        raise HTTPException(
-            500,
-            "You should use only english chars, numbers, !, @, #, $, %, ^, &, *, _, -.",
+        raise ValueError(
+            "You should use only english chars, numbers, !, #, $, %, ^, &, *, _, -."
         )
 
     @field_validator("username")
@@ -87,18 +81,14 @@ class UserSchemaCreateAuth(BaseModel):
     def validate_username_length(cls, username: str):
         if len(username) > 3 and len(username) < 16:
             return username
-        raise HTTPException(
-            500, "Username should be at least 3 chars and less than 16."
-        )
+        raise ValueError("Username should be at least 3 chars and less than 16.")
 
     @field_validator("password")
     @classmethod
     def validate_password_length(cls, password: str) -> str:
-        if len(password) > 3 and len(password) < 50:
+        if len(password) > 8 and len(password) < 50:
             return password
-        raise HTTPException(
-            500, "Password should be at least 8 chars and less than 50."
-        )
+        raise ValueError("Password should be at least 8 chars and less than 50.")
 
 
 class RankSchema(BaseModel):
