@@ -94,7 +94,6 @@ async def sign_in_account(
     credentials: UserSignInSchema,
     interactor: FromDishka[AuthenticateUserInteractor],
     session_config: FromDishka[SessionConfig],
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
     dto = UserSchemaMapper.to_sign_in_dto(credentials)
     new_session_token = await interactor(dto)
