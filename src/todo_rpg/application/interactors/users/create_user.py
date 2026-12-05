@@ -30,7 +30,7 @@ class CreateUserInteractor:
             raise UsernameAlreadyTakenError()
         if await self.repo.is_email_taken(dto.email):
             raise EmailAlreadyTakenError()
-        hashed_password = self.password_manager.hash_password(dto.password)
+        hashed_password = await self.password_manager.hash_password(dto.password)
         user = User(
             username=dto.username,
             email=dto.email,

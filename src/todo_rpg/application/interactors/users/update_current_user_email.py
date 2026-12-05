@@ -35,7 +35,7 @@ class UpdateCurrentUserEmailInteractor:
         user = await self.repo.get_user(user_id)
         if not user:
             raise UserNotFoundError()
-        if not self.password_manager.password_verify(dto.password, user.password):
+        if not await self.password_manager.password_verify(dto.password, user.password):
             raise IncorrectPasswordError()
         if await self.repo.get_user_by_email(dto.new_email):
             raise EmailAlreadyTakenError()
