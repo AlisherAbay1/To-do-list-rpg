@@ -45,6 +45,7 @@ class SessionConfig:
 @dataclass
 class SecurityConfig:
     pepper: SecretStr
+    hashed_password: SecretStr
     time_cost: int = 1
     memory_cost: int = 64 * 1024
     parallelism: int = 2
@@ -89,13 +90,17 @@ def load_session_config():
 
 
 def load_security_config():
+    field_mapping = {
+        F[SecurityConfig].pepper: "PEPPER",
+        F[SecurityConfig].hashed_password: "HASHED_PASSWORD",
+    }
     security = load(
         EnvFileSource(
             file=_ENV_FILE,
-            field_mapping={F[SecurityConfig].pepper: "PEPPER"},
+            field_mapping=field_mapping,
             skip_if_missing=True,
         ),
-        EnvSource(field_mapping={F[SecurityConfig].pepper: "PEPPER"}),
+        EnvSource(field_mapping=field_mapping),
         schema=SecurityConfig,
     )
     return security

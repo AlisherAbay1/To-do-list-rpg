@@ -94,13 +94,14 @@ async def sign_in_account(
     credentials: UserSignInSchema,
     interactor: FromDishka[AuthenticateUserInteractor],
     session_config: FromDishka[SessionConfig],
+    session_token: Annotated[str | None, Cookie()] = None,
 ):
     dto = UserSchemaMapper.to_sign_in_dto(credentials)
-    session_token = await interactor(dto)
+    new_session_token = await interactor(dto)
 
     response.set_cookie(
         key="session_token",
-        value=session_token,
+        value=new_session_token,
         httponly=True,
         max_age=session_config.max_age,
         samesite="lax",

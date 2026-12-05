@@ -9,6 +9,7 @@ services:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - PEPPER=${PEPPER}
+      - HASHED_PASSWORD=${HASHED_PASSWORD}
       - DB_PASSWORD=${DB_PASSWORD}
     depends_on:
       - db
