@@ -20,7 +20,7 @@ class PasswordManager(PasswordManagerProtocol):
                 time_cost=self.time_cost,
                 memory_cost=self.memory_cost,
                 parallelism=self.parallelism,
-            ),
+            ).hash,
             password + self.pepper,
         )
         return password_hash
