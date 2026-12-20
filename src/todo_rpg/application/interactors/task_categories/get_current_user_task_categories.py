@@ -1,7 +1,6 @@
 from todo_rpg.application.dto import TaskCategoryDTO
-from todo_rpg.application.exceptions import SessionNotFoundError
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     TaskCategoriesRepositoryProtocol,
 )
 from todo_rpg.application.mappers.common import TaskCategoriesMapper
@@ -11,15 +10,13 @@ class GetCurrentUserTaskCategoriesInteractor:
     def __init__(
         self,
         repo: TaskCategoriesRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
     ):
         self.repo = repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
 
-    async def __call__(self, session_token: str) -> list[TaskCategoryDTO]:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self) -> list[TaskCategoryDTO]:
+        user_id = await self.id_provider.get_current_user_id()
         task_categories = await self.repo.get_current_user_task_categories(user_id)
         dtos = TaskCategoriesMapper.to_list_dto(task_categories)
         return dtos

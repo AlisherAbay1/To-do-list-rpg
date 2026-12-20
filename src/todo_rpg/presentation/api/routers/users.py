@@ -40,32 +40,23 @@ async def get_all_users(
     interactor: FromDishka[GetAllUsersInteractor],
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
-    session_token: Annotated[str | None, Cookie()] = None,
 ) -> list[UserDTO]:
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
-    return await interactor(session_token, limit, offset)
+    return await interactor(limit, offset)
 
 
 @router.get("/me", response_model=UserSchemaRead)
 async def get_current_user(
     interactor: FromDishka[GetCurrentUserInteractor],
-    session_token: Annotated[str | None, Cookie()] = None,
 ) -> UserDTO:
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
-    return await interactor(session_token)
+    return await interactor()
 
 
 @router.get("/{user_id}", response_model=UserSchemaRead)
 async def get_user(
     interactor: FromDishka[GetUserInteractor],
     user_id: UUID7,
-    session_token: Annotated[str | None, Cookie()] = None,
 ) -> UserDTO:
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
-    return await interactor(user_id, session_token)
+    return await interactor(user_id)
 
 
 @router.post("/auth/registration", status_code=204)
@@ -145,26 +136,20 @@ async def logout(
 async def update_current_user_email(
     interactor: FromDishka[UpdateCurrentUserEmailInteractor],
     data: UserSchemaPatchEmail,
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
     dto = UserSchemaMapper.to_email_dto(data)
-    await interactor(dto, session_token)
+    await interactor(dto)
 
 
 @router.patch("/me/password-change")
 async def update_current_user_password(
     interactor: FromDishka[UpdateCurrentUserPasswordInteractor],
     data: UserSchemaPatchPassword,
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
     dto = UserPasswordDTO(
         old_password=data.old_password, new_password=data.new_password
     )
-    await interactor(dto, session_token)
+    await interactor(dto)
 
     return MessageSchema(message="Password updated successfully. Please, log in again")
 
@@ -172,23 +157,17 @@ async def update_current_user_password(
 @router.delete("/me", status_code=204)
 async def delete_current_user(
     interactor: FromDishka[DeleteCurrentUserInteractor],
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
 
-    await interactor(session_token)
+    await interactor()
 
 
 @router.patch("/me/change-rank")
 async def change_rank(
     interactor: FromDishka[ChangeCurrentUserRankInteractor],
     rank_id: UUID7,
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
 
-    user_rank_title = await interactor(session_token, rank_id)
+    user_rank_title = await interactor(rank_id)
 
     return {"message": f"Your new rank is {user_rank_title}"}

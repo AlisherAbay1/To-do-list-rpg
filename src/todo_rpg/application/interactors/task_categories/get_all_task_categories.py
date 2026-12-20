@@ -1,11 +1,10 @@
 from todo_rpg.application.dto import TaskCategoryDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
-    SessionNotFoundError,
     UserNotFoundError,
 )
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     TaskCategoriesRepositoryProtocol,
     UserRepositoryProtocol,
 )
@@ -17,18 +16,14 @@ class GetAllTaskCategoriesInteractor:
         self,
         task_categories_repo: TaskCategoriesRepositoryProtocol,
         user_repo: UserRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
     ) -> None:
         self.task_categories_repo = task_categories_repo
         self.user_repo = user_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
 
-    async def __call__(
-        self, session_token: str, limit: int, offset: int
-    ) -> list[TaskCategoryDTO]:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, limit: int, offset: int) -> list[TaskCategoryDTO]:
+        user_id = await self.id_provider.get_current_user_id()
         user = await self.user_repo.get_user(user_id)
         if user is None:
             raise UserNotFoundError()

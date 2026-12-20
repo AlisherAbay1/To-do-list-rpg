@@ -3,11 +3,10 @@ from uuid import UUID
 from todo_rpg.application.dto import SkillDTO, SkillUpdateDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
-    SessionNotFoundError,
     SkillNotFoundError,
 )
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     SkillRepositoryProtocol,
     UoWProtocol,
 )
@@ -19,19 +18,15 @@ class UpdateCurrentUserSkillInteractor:
     def __init__(
         self,
         repo: SkillRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.repo = repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(
-        self, skill_id: UUID, dto: SkillUpdateDTO, session_token: str
-    ) -> SkillDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, skill_id: UUID, dto: SkillUpdateDTO) -> SkillDTO:
+        user_id = await self.id_provider.get_current_user_id()
         skill = await self.repo.get_skill_by_id(skill_id)
         if skill is None:
             raise SkillNotFoundError()

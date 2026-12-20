@@ -4,14 +4,13 @@ from todo_rpg.application.dto import ShopListingShortWithShortInventoryItemDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
     ItemNotFoundError,
-    SessionNotFoundError,
     ShopListingNotFoundError,
     UserNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     InventoryRepositoryProtocol,
     ItemRepositoryProtocol,
-    SessionRepositoryProtocol,
     ShopRepositoryProtocol,
     UoWProtocol,
     UserRepositoryProtocol,
@@ -31,22 +30,20 @@ class BuyCurrentUserShopListingInteractor:
         inventory_repo: InventoryRepositoryProtocol,
         item_repo: ItemRepositoryProtocol,
         user_repo: UserRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.shop_repo = shop_repo
         self.inventory_repo = inventory_repo
         self.item_repo = item_repo
         self.user_repo = user_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
     async def __call__(
-        self, session_token: str, shop_listing_id: UUID
+        self, shop_listing_id: UUID
     ) -> ShopListingShortWithShortInventoryItemDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+        user_id = await self.id_provider.get_current_user_id()
 
         shop_listing = await self.shop_repo.get_shop_listing_by_id(shop_listing_id)
         if shop_listing is None:

@@ -5,12 +5,11 @@ from todo_rpg.application.exceptions import (
     AccessDeniedError,
     InventoryItemNotFoundError,
     ItemNotFoundError,
-    SessionNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     InventoryRepositoryProtocol,
     ItemRepositoryProtocol,
-    SessionRepositoryProtocol,
     UoWProtocol,
 )
 from todo_rpg.application.mappers import ExtendedInventoryMapper
@@ -23,20 +22,16 @@ class UseCurrentUserInventoryItemInteractor:
         self,
         inventory_repo: InventoryRepositoryProtocol,
         item_repo: ItemRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.inventory_repo = inventory_repo
         self.item_repo = item_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(
-        self, session_token: str, inventory_item_id: UUID
-    ) -> InventoryShortWithItemDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, inventory_item_id: UUID) -> InventoryShortWithItemDTO:
+        user_id = await self.id_provider.get_current_user_id()
         inventory_item = await self.inventory_repo.get_inventory_item_by_id(
             inventory_item_id
         )

@@ -4,11 +4,10 @@ from todo_rpg.application.dto import ItemDTO, ItemUpdateDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
     ItemNotFoundError,
-    SessionNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     ItemRepositoryProtocol,
-    SessionRepositoryProtocol,
     UoWProtocol,
 )
 from todo_rpg.application.mappers.common import ItemMapper
@@ -19,19 +18,15 @@ class UpdateCurrentUserItemInteractor:
     def __init__(
         self,
         repo: ItemRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.repo = repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(
-        self, item_id: UUID, session_token: str, dto: ItemUpdateDTO
-    ) -> ItemDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, item_id: UUID, dto: ItemUpdateDTO) -> ItemDTO:
+        user_id = await self.id_provider.get_current_user_id()
         item = await self.repo.get_item_by_id(item_id)
         if item is None:
             raise ItemNotFoundError()

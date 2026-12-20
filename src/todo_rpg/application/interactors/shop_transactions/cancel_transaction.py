@@ -2,15 +2,14 @@ from uuid import UUID
 
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
-    SessionNotFoundError,
     ShopListingNotFoundError,
     ShopTransactionCannotBeCancelledError,
     ShopTransactionNotFoundError,
     UserNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     InventoryRepositoryProtocol,
-    SessionRepositoryProtocol,
     ShopRepositoryProtocol,
     ShopTransactionRepositoryProtocol,
     UoWProtocol,
@@ -25,20 +24,18 @@ class CancelTransactionInteractor:
         inventory_repo: InventoryRepositoryProtocol,
         shop_repo: ShopRepositoryProtocol,
         user_repo: UserRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.shop_transaction_repo = shop_transaction_repo
         self.inventory_repo = inventory_repo
         self.shop_repo = shop_repo
         self.user_repo = user_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(self, session_token: str, shop_transaction_id: UUID) -> None:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, shop_transaction_id: UUID) -> None:
+        user_id = await self.id_provider.get_current_user_id()
         shop_transaction = await self.shop_transaction_repo.get_shop_transaction_by_id(
             shop_transaction_id
         )

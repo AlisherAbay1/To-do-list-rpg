@@ -1,8 +1,8 @@
 from uuid import UUID
 
-from todo_rpg.application.exceptions import SessionNotFoundError, TaskNotFoundError
+from todo_rpg.application.exceptions import TaskNotFoundError
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     TaskRepositoryProtocol,
     UoWProtocol,
 )
@@ -12,17 +12,15 @@ class DeleteCurrentUserTaskInteractor:
     def __init__(
         self,
         repo: TaskRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.repo = repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(self, session_token: str, task_id: UUID) -> None:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, task_id: UUID) -> None:
+        user_id = await self.id_provider.get_current_user_id()
         task = await self.repo.get_task_by_id(task_id, user_id)
         if task is None:
             raise TaskNotFoundError()

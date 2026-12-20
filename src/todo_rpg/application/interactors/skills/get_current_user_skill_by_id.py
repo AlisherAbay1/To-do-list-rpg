@@ -3,11 +3,10 @@ from uuid import UUID
 from todo_rpg.application.dto import SkillWithTasksAndNextLvlXpDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
-    SessionNotFoundError,
     SkillNotFoundError,
 )
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     SkillRepositoryProtocol,
     TaskRepositoryProtocol,
 )
@@ -19,18 +18,16 @@ class GetCurrentUserSkillInteractor:
         self,
         skill_repo: SkillRepositoryProtocol,
         task_repo: TaskRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
     ) -> None:
         self.skill_repo = skill_repo
         self.task_repo = task_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
 
     async def __call__(
-        self, skill_id: UUID, session_token: str, get_related_tasks: bool
+        self, skill_id: UUID, get_related_tasks: bool
     ) -> SkillWithTasksAndNextLvlXpDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+        user_id = await self.id_provider.get_current_user_id()
         skill = await self.skill_repo.get_skill_by_id(skill_id)
         if skill is None:
             raise SkillNotFoundError()

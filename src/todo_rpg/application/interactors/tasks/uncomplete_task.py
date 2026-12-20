@@ -2,13 +2,12 @@ from uuid import UUID
 
 from todo_rpg.application.dto import TaskWithUserAndSkillsDTO
 from todo_rpg.application.exceptions import (
-    SessionNotFoundError,
     TaskHistoryNotFoundError,
     TaskNotFoundError,
     UserNotFoundError,
 )
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     TaskHistoryRepositoryProtocol,
     TaskRepositoryProtocol,
     UoWProtocol,
@@ -23,21 +22,17 @@ class UncompleteTaskInteractor:
         task_repo: TaskRepositoryProtocol,
         user_repo: UserRepositoryProtocol,
         task_history_repo: TaskHistoryRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.task_repo = task_repo
         self.user_repo = user_repo
         self.task_history_repo = task_history_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(
-        self, task_id: UUID, session_token: str
-    ) -> TaskWithUserAndSkillsDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, task_id: UUID) -> TaskWithUserAndSkillsDTO:
+        user_id = await self.id_provider.get_current_user_id()
 
         tasks_history = await self.task_history_repo.get_recent_history(
             user_id, task_id, 2

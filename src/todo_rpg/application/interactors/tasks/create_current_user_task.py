@@ -1,11 +1,10 @@
 from todo_rpg.application.dto import TaskCreateDTO, TaskDTO
 from todo_rpg.application.exceptions import (
-    SessionNotFoundError,
     TaskCategoryNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     ItemRepositoryProtocol,
-    SessionRepositoryProtocol,
     SkillRepositoryProtocol,
     TaskCategoriesRepositoryProtocol,
     TaskRepositoryProtocol,
@@ -22,20 +21,18 @@ class CreateCurrentUserTaskInteractor:
         task_category_repo: TaskCategoriesRepositoryProtocol,
         skill_repo: SkillRepositoryProtocol,
         item_repo: ItemRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.task_repo = task_repo
         self.task_category_repo = task_category_repo
         self.skill_repo = skill_repo
         self.item_repo = item_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(self, session_token, dto: TaskCreateDTO) -> TaskDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, dto: TaskCreateDTO) -> TaskDTO:
+        user_id = await self.id_provider.get_current_user_id()
         if dto.category_id is not None:
             task_category = await self.task_category_repo.get_task_category_by_id(
                 dto.category_id

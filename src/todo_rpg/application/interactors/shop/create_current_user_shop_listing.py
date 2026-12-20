@@ -2,12 +2,11 @@ from todo_rpg.application.dto import ShopListingCreateDTO, ShopListingShortDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
     ItemNotFoundError,
-    SessionNotFoundError,
     ShopListingAlreadyExistsError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     ItemRepositoryProtocol,
-    SessionRepositoryProtocol,
     ShopRepositoryProtocol,
     UoWProtocol,
 )
@@ -20,20 +19,16 @@ class CreateCurrentUserShopListingInteractor:
         self,
         shop_repo: ShopRepositoryProtocol,
         item_repo: ItemRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.shop_repo = shop_repo
         self.item_repo = item_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(
-        self, session_token: str, dto: ShopListingCreateDTO
-    ) -> ShopListingShortDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, dto: ShopListingCreateDTO) -> ShopListingShortDTO:
+        user_id = await self.id_provider.get_current_user_id()
 
         item = await self.item_repo.get_item_by_id(dto.item_id)
         if item is None:

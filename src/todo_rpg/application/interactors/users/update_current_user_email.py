@@ -1,11 +1,10 @@
 from todo_rpg.application.dto.common.users import UserEmailDTO
 from todo_rpg.application.exceptions import (
-    SessionNotFoundError,
     UserNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     PasswordManagerProtocol,
-    SessionRepositoryProtocol,
     UoWProtocol,
     UserRepositoryProtocol,
 )
@@ -19,19 +18,17 @@ class UpdateCurrentUserEmailInteractor:
     def __init__(
         self,
         repo: UserRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
         password_manager: PasswordManagerProtocol,
     ) -> None:
         self.repo = repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
         self.password_manager = password_manager
 
-    async def __call__(self, dto: UserEmailDTO, session_token: str) -> None:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, dto: UserEmailDTO) -> None:
+        user_id = await self.id_provider.get_current_user_id()
         user = await self.repo.get_user(user_id)
         if not user:
             raise UserNotFoundError()

@@ -4,11 +4,10 @@ from todo_rpg.application.dto import ItemWithRequirementsDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
     ItemNotFoundError,
-    SessionNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     ItemRepositoryProtocol,
-    SessionRepositoryProtocol,
     SkillRepositoryProtocol,
     UoWProtocol,
 )
@@ -22,20 +21,18 @@ class AddCurrentUserItemRequirementInteractor:
         self,
         item_repo: ItemRepositoryProtocol,
         skill_repo: SkillRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.item_repo = item_repo
         self.skill_repo = skill_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
     async def __call__(
-        self, item_id: UUID, skill_id: UUID, requirement_lvl: int, session_token: str
+        self, item_id: UUID, skill_id: UUID, requirement_lvl: int
     ) -> ItemWithRequirementsDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+        user_id = await self.id_provider.get_current_user_id()
 
         item = await self.item_repo.get_item_by_id(item_id)
         if item is None:

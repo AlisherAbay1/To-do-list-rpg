@@ -1,8 +1,7 @@
-from typing import Annotated
 from uuid import UUID
 
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
-from fastapi import APIRouter, Cookie, HTTPException, Query
+from fastapi import APIRouter, Query
 
 from todo_rpg.application.interactors.task_categories import (
     CreateCurrentUserTaskCategoryInteractor,
@@ -25,22 +24,18 @@ router = APIRouter(prefix="/task_categories", route_class=DishkaRoute)
 
 @router.get("", response_model=list[TaskCategoriesSchema])
 async def get_all_task_categories(
-    intercator: FromDishka[GetAllTaskCategoriesInteractor],
+    interactor: FromDishka[GetAllTaskCategoriesInteractor],
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    return await intercator(session_token, limit, offset)
+    return await interactor(limit, offset)
 
 
 @router.get("/me", response_model=list[TaskCategoriesSchema])
 async def get_current_user_task_categories(
     interactor: FromDishka[GetCurrentUserTaskCategoriesInteractor],
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
-    return await interactor(session_token)
+    return await interactor()
 
 
 @router.get("/me/{task_category_id}", response_model=TaskCategoryWithTasksSchema)
@@ -48,23 +43,17 @@ async def get_current_user_task_category_by_id(
     interactor: FromDishka[GetCurrentUserTaskCategoryByIdInteractor],
     task_category_id: UUID,
     get_tasks: bool,
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
-    return await interactor(session_token, task_category_id, get_tasks)
+    return await interactor(task_category_id, get_tasks)
 
 
 @router.post("/me", response_model=TaskCategoriesSchema)
 async def create_current_user_task_category(
     schema: CreateTaskCategorySchema,
     interactor: FromDishka[CreateCurrentUserTaskCategoryInteractor],
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
     dto = TaskCategoriesSchemaMapper.to_create_dto(schema)
-    return await interactor(session_token, dto)
+    return await interactor(dto)
 
 
 @router.patch("/me", response_model=TaskCategoriesSchema)
@@ -72,20 +61,14 @@ async def update_current_user_task_category(
     task_category_id: UUID,
     schema: UpdateTaskCategorySchema,
     interactor: FromDishka[UpdateCurrentUserTaskCategoryInteractor],
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
     dto = TaskCategoriesSchemaMapper.to_update_dto(schema)
-    return await interactor(task_category_id, dto, session_token)
+    return await interactor(task_category_id, dto)
 
 
 @router.delete("/me/{task_category_id}", status_code=204)
 async def delete_current_user_task_catigory_by_id(
     interactor: FromDishka[DeleteCurrentUserTaskCategoryByIdInteractor],
     task_category_id: UUID,
-    session_token: Annotated[str | None, Cookie()] = None,
 ):
-    if session_token is None:
-        raise HTTPException(401, "Not authenticated")
-    return await interactor(session_token, task_category_id)
+    return await interactor(task_category_id)

@@ -2,11 +2,10 @@ from uuid import UUID
 
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
-    SessionNotFoundError,
     UserRankNotFoundError,
 )
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     UoWProtocol,
     UserRankRepositoryProtocol,
 )
@@ -16,17 +15,15 @@ class DeleteCurrentUserRankInteractor:
     def __init__(
         self,
         repo: UserRankRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.repo = repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(self, session_token: str, user_rank_id: UUID) -> None:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, user_rank_id: UUID) -> None:
+        user_id = await self.id_provider.get_current_user_id()
         user_rank = await self.repo.get_rank_by_id(user_rank_id)
         if user_rank is None:
             raise UserRankNotFoundError()

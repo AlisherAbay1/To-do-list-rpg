@@ -2,12 +2,11 @@ from uuid import UUID
 
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
-    SessionNotFoundError,
     UserNotFoundError,
     UserRankNotFoundError,
 )
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     UoWProtocol,
     UserRankRepositoryProtocol,
     UserRepositoryProtocol,
@@ -19,18 +18,16 @@ class ChangeCurrentUserRankInteractor:
         self,
         user_repo: UserRepositoryProtocol,
         user_rank_repo: UserRankRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.user_repo = user_repo
         self.user_rank_repo = user_rank_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(self, session_token: str, rank_id: UUID) -> str:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, rank_id: UUID) -> str:
+        user_id = await self.id_provider.get_current_user_id()
 
         user = await self.user_repo.get_user(user_id)
         if not user:

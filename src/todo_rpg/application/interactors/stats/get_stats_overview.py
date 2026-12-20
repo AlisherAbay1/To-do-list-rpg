@@ -1,7 +1,7 @@
 from todo_rpg.application.dto import StatsOverviewDTO
-from todo_rpg.application.exceptions import SessionNotFoundError, UserNotFoundError
+from todo_rpg.application.exceptions import UserNotFoundError
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     SkillRepositoryProtocol,
     TaskHistoryRepositoryProtocol,
     TaskRepositoryProtocol,
@@ -23,18 +23,16 @@ class GetStatsOverviewInteractor:
         task_repo: TaskRepositoryProtocol,
         task_history_repo: TaskHistoryRepositoryProtocol,
         skill_repo: SkillRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
     ) -> None:
         self.user_repo = user_repo
         self.task_repo = task_repo
         self.task_history_repo = task_history_repo
         self.skill_repo = skill_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
 
-    async def __call__(self, session_token: str) -> StatsOverviewDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self) -> StatsOverviewDTO:
+        user_id = await self.id_provider.get_current_user_id()
         user = await self.user_repo.get_user(user_id)
         if user is None:
             raise UserNotFoundError()

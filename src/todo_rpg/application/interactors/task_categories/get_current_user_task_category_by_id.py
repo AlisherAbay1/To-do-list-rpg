@@ -3,11 +3,10 @@ from uuid import UUID
 from todo_rpg.application.dto import TaskCategoryWithTasksDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
-    SessionNotFoundError,
     TaskCategoryNotFoundError,
 )
 from todo_rpg.application.interfaces import (
-    SessionRepositoryProtocol,
+    IdProviderProtocol,
     TaskCategoriesRepositoryProtocol,
     TaskRepositoryProtocol,
 )
@@ -19,18 +18,16 @@ class GetCurrentUserTaskCategoryByIdInteractor:
         self,
         task_category_repo: TaskCategoriesRepositoryProtocol,
         task_repo: TaskRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
     ) -> None:
         self.task_category_repo = task_category_repo
         self.task_repo = task_repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
 
     async def __call__(
-        self, session_token: str, task_category_id: UUID, get_tasks: bool
+        self, task_category_id: UUID, get_tasks: bool
     ) -> TaskCategoryWithTasksDTO:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+        user_id = await self.id_provider.get_current_user_id()
         task_category = await self.task_category_repo.get_task_category_by_id(
             task_category_id
         )

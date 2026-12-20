@@ -3,11 +3,10 @@ from uuid import UUID
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
     InventoryItemNotFoundError,
-    SessionNotFoundError,
 )
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     InventoryRepositoryProtocol,
-    SessionRepositoryProtocol,
     UoWProtocol,
 )
 
@@ -16,17 +15,15 @@ class DeleteCurrentUserInventoryItemInteractor:
     def __init__(
         self,
         repo: InventoryRepositoryProtocol,
-        session_repo: SessionRepositoryProtocol,
+        id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.repo = repo
-        self.session_repo = session_repo
+        self.id_provider = id_provider
         self.uow = uow
 
-    async def __call__(self, inventory_item_id: UUID, session_token: str) -> None:
-        user_id = await self.session_repo.get_user_id_by_session_token(session_token)
-        if user_id is None:
-            raise SessionNotFoundError()
+    async def __call__(self, inventory_item_id: UUID) -> None:
+        user_id = await self.id_provider.get_current_user_id()
         inventory_item = await self.repo.get_inventory_item_by_id(inventory_item_id)
         if inventory_item is None:
             raise InventoryItemNotFoundError()
