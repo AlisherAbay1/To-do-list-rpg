@@ -42,14 +42,14 @@ async def get_all_items(
 @router.get("/me", response_model=list[ItemSchemaRead])
 async def get_current_user_items(
     interactor: FromDishka[GetCurrentUserItemsInteractor],
-    get_deleted: bool,
+    include_deleted: bool = False,
     session_token: Annotated[str | None, Cookie()] = None,
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
-    return await interactor(session_token, limit, offset, get_deleted)
+    return await interactor(session_token, limit, offset, include_deleted)
 
 
 @router.post("/me", response_model=ItemSchemaRead)

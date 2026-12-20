@@ -19,10 +19,10 @@ class ItemRepository:
         return result.all()
 
     async def get_items_by_user_id(
-        self, user_id: UUID, limit: int, offset: int, get_deleted: bool
+        self, user_id: UUID, limit: int, offset: int, include_deleted: bool = False
     ) -> Sequence[Item]:
         items = select(Item).where(Item.user_id == user_id).limit(limit).offset(offset)
-        if not get_deleted:
+        if not include_deleted:
             items = items.where(Item.deleted == False)
         result = await self._session.scalars(items)
         return result.all()
