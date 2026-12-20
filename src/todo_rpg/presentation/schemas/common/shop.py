@@ -1,6 +1,7 @@
+from typing import Annotated
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ShopListingSchemaRead(BaseModel):
@@ -20,10 +21,10 @@ class ShopListingShortSchemaRead(BaseModel):
 
 class ShopListingSchemaCreate(BaseModel):
     item_id: UUID
-    price: int = 0
-    quantity: int = 1
+    price: int = Field(default=0, ge=0)
+    quantity: int = Field(default=1, ge=1)
 
 
 class ShopListingSchemaUpdate(BaseModel):
-    price: int | None = None
-    quantity: int | None = None
+    price: Annotated[int, Field(ge=0)] | None = None
+    quantity: Annotated[int, Field(ge=1)] | None = None

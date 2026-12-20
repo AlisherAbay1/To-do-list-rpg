@@ -18,20 +18,6 @@ class UserSchemaRead(BaseModel):
     timezone: str
 
 
-class UserSchemaCreate(BaseModel):
-    username: str
-    email: EmailStr
-    password: str
-    lvl: int = 1
-    xp: int = 0
-    is_admin: bool = False
-    current_rank_id: UUID | None = None
-    profile_picture: str | None = None
-    gold: int = 0
-    language: str = "eng"
-    timezone: str = "UTC"
-
-
 class UserSchemaPatchEmail(BaseModel):
     new_email: EmailStr
     password: str

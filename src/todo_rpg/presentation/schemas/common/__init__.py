@@ -30,7 +30,6 @@ from .tasks import (
 )
 from .user_ranks import UserRankSchemaCreate, UserRankSchemaRead, UserRankSchemaUpdate
 from .users import (
-    UserSchemaCreate,
     UserSchemaCreateAuth,
     UserSchemaPatchEmail,
     UserSchemaPatchPassword,
@@ -68,7 +67,6 @@ __all__ = (
     "UserRankSchemaCreate",
     "UserRankSchemaRead",
     "UserRankSchemaUpdate",
-    "UserSchemaCreate",
     "UserSchemaCreateAuth",
     "UserSchemaPatchEmail",
     "UserSchemaPatchPassword",

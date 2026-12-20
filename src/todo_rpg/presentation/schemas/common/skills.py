@@ -1,7 +1,8 @@
 from datetime import datetime
+from typing import Annotated
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class SkillSchemaRead(BaseModel):
@@ -20,16 +21,16 @@ class SkillSchemaCreate(BaseModel):
     title: str
     description: str | None
     icon: str | None = None
-    lvl: int = 1
-    xp: int = 0
+    lvl: int = Field(default=1, ge=1)
+    xp: int = Field(default=0, ge=0)
 
 
 class SkillSchemaUpdate(BaseModel):
     title: str | None = None
     description: str | None = None
     icon: str | None = None
-    lvl: int | None = None
-    xp: int | None = None
+    lvl: Annotated[int, Field(ge=1)] | None = None
+    xp: Annotated[int, Field(ge=0)] | None = None
 
 
 class SkillShortSchema(BaseModel):

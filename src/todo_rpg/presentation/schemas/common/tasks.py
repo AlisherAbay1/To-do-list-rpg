@@ -1,8 +1,8 @@
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from todo_rpg.domain.enums import (
     TaskDifficulty,
@@ -62,14 +62,14 @@ class TaskSchemaCreate(BaseModel):
     title: str
     description: str | None = None
     category_id: UUID | None = None
-    repeat_limit: int | None = None
+    repeat_limit: Annotated[int, Field(ge=0)] | None = None
     repeat_frequency: TaskRepeatFrequency | None = None
     deadline: datetime | None = None
     type: TaskType = TaskType.AUTO
     difficulty: TaskDifficulty | None = None
     priority: TaskPriority | None = None
-    custom_xp_reward: int | None = None
-    custom_gold_reward: int | None = None
+    custom_xp_reward: Annotated[int, Field(ge=0)] | None = None
+    custom_gold_reward: Annotated[int, Field(ge=0)] | None = None
 
     related_skills: list[UUID] = []
     related_items: list[UUID] = []
@@ -79,12 +79,12 @@ class TaskSchemaUpdate(BaseModel):
     title: str | None = None
     description: str | None = None
     category_id: UUID | None = None
-    repeat_limit: int | None = None
+    repeat_limit: Annotated[int, Field(ge=0)] | None = None
     repeat_frequency: TaskRepeatFrequency | None = None
     deadline: datetime | None = None
     type: TaskType | None = None
     difficulty: TaskDifficulty | None = None
     priority: TaskPriority | None = None
-    custom_xp_reward: int | None = None
-    custom_gold_reward: int | None = None
+    custom_xp_reward: Annotated[int, Field(ge=0)] | None = None
+    custom_gold_reward: Annotated[int, Field(ge=0)] | None = None
     deleted: bool | None = None
