@@ -10,6 +10,7 @@ from todo_rpg.domain.enums import (
     TaskRepeatFrequency,
     TaskType,
 )
+from todo_rpg.presentation.schemas.shared import ShortText
 
 
 class TaskSchemaRead(BaseModel):
@@ -59,7 +60,7 @@ class TaskSortParams(BaseModel):
 
 
 class TaskSchemaCreate(BaseModel):
-    title: str
+    title: ShortText
     description: str | None = None
     category_id: UUID | None = None
     repeat_limit: Annotated[int, Field(ge=0)] | None = None
@@ -76,7 +77,7 @@ class TaskSchemaCreate(BaseModel):
 
 
 class TaskSchemaUpdate(BaseModel):
-    title: str | None = None
+    title: ShortText | None = None
     description: str | None = None
     category_id: UUID | None = None
     repeat_limit: Annotated[int, Field(ge=0)] | None = None

@@ -1,4 +1,9 @@
-from pydantic import BaseModel
+from typing import Annotated
+
+from pydantic import BaseModel, Field
+
+# Matches String(255) columns in the database.
+ShortText = Annotated[str, Field(min_length=1, max_length=255)]
 
 
 class MessageSchema(BaseModel):

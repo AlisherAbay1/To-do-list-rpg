@@ -2,6 +2,8 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
+from todo_rpg.presentation.schemas.shared import ShortText
+
 
 class TaskCategoriesSchema(BaseModel):
     id: UUID
@@ -11,10 +13,10 @@ class TaskCategoriesSchema(BaseModel):
 
 
 class CreateTaskCategorySchema(BaseModel):
-    title: str
-    color: str
+    title: ShortText
+    color: ShortText
 
 
 class UpdateTaskCategorySchema(BaseModel):
-    title: str | None = None
-    color: str | None = None
+    title: ShortText | None = None
+    color: ShortText | None = None

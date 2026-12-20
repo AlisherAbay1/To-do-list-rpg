@@ -3,6 +3,8 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
+from todo_rpg.presentation.schemas.shared import ShortText
+
 
 class ItemSchemaRead(BaseModel):
     id: UUID
@@ -14,10 +16,10 @@ class ItemSchemaRead(BaseModel):
 
 
 class ItemSchemaCreate(BaseModel):
-    title: str
+    title: ShortText
     description: str | None = None
 
 
 class ItemSchemaUpdate(BaseModel):
-    title: str | None = None
+    title: ShortText | None = None
     description: str | None = None

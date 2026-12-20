@@ -2,6 +2,8 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
+from todo_rpg.presentation.schemas.shared import ShortText
+
 
 class UserRankSchemaRead(BaseModel):
     id: UUID
@@ -10,8 +12,8 @@ class UserRankSchemaRead(BaseModel):
 
 
 class UserRankSchemaCreate(BaseModel):
-    title: str
+    title: ShortText
 
 
 class UserRankSchemaUpdate(BaseModel):
-    title: str | None
+    title: ShortText | None

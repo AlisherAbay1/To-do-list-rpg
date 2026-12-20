@@ -4,6 +4,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from todo_rpg.presentation.schemas.shared import ShortText
+
 
 class SkillSchemaRead(BaseModel):
     id: UUID
@@ -18,7 +20,7 @@ class SkillSchemaRead(BaseModel):
 
 
 class SkillSchemaCreate(BaseModel):
-    title: str
+    title: ShortText
     description: str | None
     icon: str | None = None
     lvl: int = Field(default=1, ge=1)
@@ -26,7 +28,7 @@ class SkillSchemaCreate(BaseModel):
 
 
 class SkillSchemaUpdate(BaseModel):
-    title: str | None = None
+    title: ShortText | None = None
     description: str | None = None
     icon: str | None = None
     lvl: Annotated[int, Field(ge=1)] | None = None
