@@ -47,9 +47,3 @@ class UserSchemaCreateAuth(BaseModel):
         raise ValueError(
             "You should use only english chars, numbers, !, #, $, %, ^, &, *, _, -."
         )
-
-
-class RankSchema(BaseModel):
-    id: UUID
-    user_id: UUID
-    title: str

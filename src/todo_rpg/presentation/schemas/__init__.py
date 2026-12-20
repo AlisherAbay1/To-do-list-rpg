@@ -1,12 +1,10 @@
 from .common import (
     CreateTaskCategorySchema,
-    InventorySchemaRead,
     InventoryShortSchemaRead,
     ItemSchemaCreate,
     ItemSchemaRead,
     ItemSchemaUpdate,
     ShopListingSchemaCreate,
-    ShopListingSchemaRead,
     ShopListingSchemaUpdate,
     ShopListingShortSchemaRead,
     ShopTransactionFilters,
@@ -48,7 +46,6 @@ from .shared import MessageSchema, TimeSchema
 
 __all__ = (
     "CreateTaskCategorySchema",
-    "InventorySchemaRead",
     "InventoryShortSchemaRead",
     "InventoryShortWithItemSchemaRead",
     "ItemSchemaCreate",
@@ -57,7 +54,6 @@ __all__ = (
     "ItemWithRequirementsSchema",
     "MessageSchema",
     "ShopListingSchemaCreate",
-    "ShopListingSchemaRead",
     "ShopListingSchemaUpdate",
     "ShopListingShortSchemaRead",
     "ShopListingShortWithFitRequirementsSchema",

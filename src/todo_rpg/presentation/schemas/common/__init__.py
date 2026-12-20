@@ -1,8 +1,7 @@
-from .inventory import InventorySchemaRead, InventoryShortSchemaRead
+from .inventory import InventoryShortSchemaRead
 from .items import ItemSchemaCreate, ItemSchemaRead, ItemSchemaUpdate
 from .shop import (
     ShopListingSchemaCreate,
-    ShopListingSchemaRead,
     ShopListingSchemaUpdate,
     ShopListingShortSchemaRead,
 )
@@ -39,13 +38,11 @@ from .users import (
 
 __all__ = (
     "CreateTaskCategorySchema",
-    "InventorySchemaRead",
     "InventoryShortSchemaRead",
     "ItemSchemaCreate",
     "ItemSchemaRead",
     "ItemSchemaUpdate",
     "ShopListingSchemaCreate",
-    "ShopListingSchemaRead",
     "ShopListingSchemaUpdate",
     "ShopListingShortSchemaRead",
     "ShopTransactionFilters",
