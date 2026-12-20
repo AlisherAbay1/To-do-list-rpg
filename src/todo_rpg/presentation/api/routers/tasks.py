@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
-from fastapi import APIRouter, Cookie, Depends, HTTPException
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Query
 from pydantic import UUID7
 
 from todo_rpg.application.interactors import (
@@ -39,8 +39,8 @@ async def get_all_tasks(
     filters: Annotated[TaskFilterParams, Depends()],
     sorting: Annotated[TaskSortParams, Depends()],
     session_token: Annotated[str | None, Cookie()] = None,
-    limit: int = 20,
-    offset: int = 0,
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -53,8 +53,8 @@ async def get_all_tasks(
 async def get_current_user_tasks(
     interactor: FromDishka[GetCurrentUserTasksInteractor],
     session_token: Annotated[str | None, Cookie()] = None,
-    limit: int = 20,
-    offset: int = 0,
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")

@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
-from fastapi import APIRouter, Cookie, HTTPException
+from fastapi import APIRouter, Cookie, HTTPException, Query
 from pydantic import UUID7
 
 from todo_rpg.application.interactors import (
@@ -29,8 +29,8 @@ router = APIRouter(prefix="/skills", route_class=DishkaRoute)
 async def get_all_skills(
     interactor: FromDishka[GetAllSkillsInteractor],
     session_token: Annotated[str | None, Cookie()] = None,
-    limit: int = 20,
-    offset: int = 0,
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")
@@ -41,8 +41,8 @@ async def get_all_skills(
 async def get_current_user_skills(
     interactor: FromDishka[GetCurrentUserSkillsInteractor],
     session_token: Annotated[str | None, Cookie()] = None,
-    limit: int = 20,
-    offset: int = 0,
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
 ):
     if session_token is None:
         raise HTTPException(401, "Not authenticated")

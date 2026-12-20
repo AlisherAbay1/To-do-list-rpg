@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
-from fastapi import APIRouter, Cookie, HTTPException, Response
+from fastapi import APIRouter, Cookie, HTTPException, Query, Response
 from pydantic import UUID7
 
 from todo_rpg.application.dto import UserPasswordDTO
@@ -38,8 +38,8 @@ router = APIRouter(prefix="/users", route_class=DishkaRoute)
 @router.get("", response_model=list[UserSchemaRead])
 async def get_all_users(
     interactor: FromDishka[GetAllUsersInteractor],
-    limit: int = 20,
-    offset: int = 0,
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
     session_token: Annotated[str | None, Cookie()] = None,
 ) -> list[UserDTO]:
     if session_token is None:
