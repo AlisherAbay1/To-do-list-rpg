@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import DateTime, ForeignKey, String
+from sqlalchemy import BigInteger, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 from uuid6 import uuid7
 
@@ -16,8 +16,8 @@ class Skill(Base, kw_only=True):
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str | None] = mapped_column(default=None)
     icon: Mapped[str | None] = mapped_column(default=None)
-    lvl: Mapped[int] = mapped_column(default=1)
-    xp: Mapped[int] = mapped_column(default=0)
+    lvl: Mapped[int] = mapped_column(BigInteger, default=1)
+    xp: Mapped[int] = mapped_column(BigInteger, default=0)
     deleted: Mapped[bool] = mapped_column(default=False)
     deleted_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), default=None
