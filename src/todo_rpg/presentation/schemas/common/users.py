@@ -1,7 +1,7 @@
 from re import match
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
 class UserSchemaRead(BaseModel):
@@ -20,26 +20,12 @@ class UserSchemaRead(BaseModel):
 
 class UserSchemaPatchEmail(BaseModel):
     new_email: EmailStr
-    password: str
-
-    @field_validator("password")
-    @classmethod
-    def validate_password_length(cls, password: str) -> str:
-        if len(password) > 8 and len(password) < 50:
-            return password
-        raise ValueError("Password should be at least 8 chars and less than 50.")
+    password: str = Field(min_length=8, max_length=50)
 
 
 class UserSchemaPatchPassword(BaseModel):
     old_password: str
-    new_password: str
-
-    @field_validator("new_password")
-    @classmethod
-    def validate_password_length(cls, password: str) -> str:
-        if len(password) > 8 and len(password) < 50:
-            return password
-        raise ValueError("Password should be at least 8 chars and less than 50.")
+    new_password: str = Field(min_length=8, max_length=50)
 
 
 class UserSignInSchema(BaseModel):
@@ -48,9 +34,9 @@ class UserSignInSchema(BaseModel):
 
 
 class UserSchemaCreateAuth(BaseModel):
-    username: str
+    username: str = Field(min_length=4, max_length=15)
     email: EmailStr
-    password: str
+    password: str = Field(min_length=8, max_length=50)
 
     @field_validator("username")
     @classmethod
@@ -61,20 +47,6 @@ class UserSchemaCreateAuth(BaseModel):
         raise ValueError(
             "You should use only english chars, numbers, !, #, $, %, ^, &, *, _, -."
         )
-
-    @field_validator("username")
-    @classmethod
-    def validate_username_length(cls, username: str):
-        if len(username) > 3 and len(username) < 16:
-            return username
-        raise ValueError("Username should be at least 3 chars and less than 16.")
-
-    @field_validator("password")
-    @classmethod
-    def validate_password_length(cls, password: str) -> str:
-        if len(password) > 8 and len(password) < 50:
-            return password
-        raise ValueError("Password should be at least 8 chars and less than 50.")
 
 
 class RankSchema(BaseModel):
