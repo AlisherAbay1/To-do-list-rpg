@@ -2,7 +2,7 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
-from todo_rpg.presentation.schemas import TaskSchemaRead
+from todo_rpg.presentation.api.schemas import TaskSchemaRead
 
 
 class TaskCategoryWithTasksSchema(BaseModel):

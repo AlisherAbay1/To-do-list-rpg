@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from todo_rpg.application.interfaces import (
+    IdProviderProtocol,
     PasswordManagerProtocol,
     SessionRepositoryProtocol,
     UoWProtocol,
@@ -30,6 +31,7 @@ from todo_rpg.infrastructure.database.repositories import (
     UoW,
 )
 from todo_rpg.infrastructure.security import PasswordManager
+from todo_rpg.presentation.api.cookie_id_provider import CookieIdProvider
 
 
 class AppProvider(Provider):
@@ -94,4 +96,7 @@ class AppProvider(Provider):
     uow = provide(UoW, scope=Scope.REQUEST, provides=UoWProtocol)
     password_manager = provide(
         PasswordManager, scope=Scope.APP, provides=PasswordManagerProtocol
+    )
+    cookie_id_provider = provide(
+        CookieIdProvider, scope=Scope.REQUEST, provides=IdProviderProtocol
     )

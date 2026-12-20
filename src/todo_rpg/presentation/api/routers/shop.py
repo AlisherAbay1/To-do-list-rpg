@@ -12,8 +12,8 @@ from todo_rpg.application.interactors import (
     GetCurrentUserShopListingsInteractor,
     UpdateCurrentUserShopListingInteractor,
 )
-from todo_rpg.presentation.mappers import ShopSchemaMapper
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.mappers import ShopSchemaMapper
+from todo_rpg.presentation.api.schemas import (
     ShopListingSchemaCreate,
     ShopListingSchemaUpdate,
     ShopListingShortSchemaRead,

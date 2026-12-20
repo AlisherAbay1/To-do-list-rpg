@@ -1,4 +1,5 @@
 from dishka import AsyncContainer, make_async_container
+from dishka.integrations.fastapi import FastapiProvider
 
 from todo_rpg.infrastructure.di_providers import (
     AppProvider,
@@ -26,5 +27,6 @@ def get_dishka_container() -> AsyncContainer:
         ShopProvider(),
         InventoryProvider(),
         UserRankProvider(),
+        FastapiProvider(),
     )
     return container

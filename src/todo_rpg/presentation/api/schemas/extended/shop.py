@@ -2,7 +2,7 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
-from todo_rpg.presentation.schemas.common import (
+from todo_rpg.presentation.api.schemas.common import (
     InventoryShortSchemaRead,
     ShopListingShortSchemaRead,
     SkillRequirementsWithFitRequirementSchema,

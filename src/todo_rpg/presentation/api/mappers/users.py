@@ -1,5 +1,5 @@
 from todo_rpg.application.dto import CreateUserDTO, SignInDTO, UserEmailDTO
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.schemas import (
     UserSchemaCreateAuth,
     UserSchemaPatchEmail,
     UserSignInSchema,

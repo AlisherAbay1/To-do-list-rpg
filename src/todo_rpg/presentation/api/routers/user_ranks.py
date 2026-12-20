@@ -11,8 +11,8 @@ from todo_rpg.application.interactors import (
     GetCurrentUserRanksInteractor,
     UpdateCurrentUserRankInteractor,
 )
-from todo_rpg.presentation.mappers import UserRankSchemaMapper
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.mappers import UserRankSchemaMapper
+from todo_rpg.presentation.api.schemas import (
     UserRankSchemaCreate,
     UserRankSchemaRead,
     UserRankSchemaUpdate,

@@ -5,7 +5,7 @@ from todo_rpg.application.dto import (
     TaskUpdateDTO,
 )
 from todo_rpg.domain.sentinel_types import UNSET
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.schemas import (
     TaskFilterParams,
     TaskSchemaCreate,
     TaskSchemaUpdate,

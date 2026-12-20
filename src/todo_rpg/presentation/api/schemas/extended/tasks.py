@@ -9,9 +9,9 @@ from todo_rpg.domain.enums import (
     TaskRepeatFrequency,
     TaskType,
 )
-from todo_rpg.presentation.schemas.common.items import ItemSchemaRead
-from todo_rpg.presentation.schemas.common.skills import SkillSchemaRead
-from todo_rpg.presentation.schemas.common.users import UserSchemaRead
+from todo_rpg.presentation.api.schemas.common.items import ItemSchemaRead
+from todo_rpg.presentation.api.schemas.common.skills import SkillSchemaRead
+from todo_rpg.presentation.api.schemas.common.users import UserSchemaRead
 
 
 class TaskWithSkillsAndItemsSchemaRead(BaseModel):

@@ -14,8 +14,8 @@ from todo_rpg.application.interactors import (
     GetSkillInteractor,
     UpdateCurrentUserSkillInteractor,
 )
-from todo_rpg.presentation.mappers import SkillSchemaMapper
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.mappers import SkillSchemaMapper
+from todo_rpg.presentation.api.schemas import (
     SkillSchemaCreate,
     SkillSchemaRead,
     SkillSchemaUpdate,

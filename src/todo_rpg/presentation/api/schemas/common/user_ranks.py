@@ -2,7 +2,7 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
-from todo_rpg.presentation.schemas.shared import ShortText
+from todo_rpg.presentation.api.schemas.shared import ShortText
 
 
 class UserRankSchemaRead(BaseModel):

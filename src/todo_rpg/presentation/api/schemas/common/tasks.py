@@ -10,7 +10,7 @@ from todo_rpg.domain.enums import (
     TaskRepeatFrequency,
     TaskType,
 )
-from todo_rpg.presentation.schemas.shared import MAX_GOLD, MAX_XP, ShortText
+from todo_rpg.presentation.api.schemas.shared import MAX_GOLD, MAX_XP, ShortText
 
 
 class TaskSchemaRead(BaseModel):

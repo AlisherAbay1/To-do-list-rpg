@@ -12,8 +12,8 @@ from todo_rpg.application.interactors.task_categories import (
     GetCurrentUserTaskCategoryByIdInteractor,
     UpdateCurrentUserTaskCategoryInteractor,
 )
-from todo_rpg.presentation.mappers import TaskCategoriesSchemaMapper
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.mappers import TaskCategoriesSchemaMapper
+from todo_rpg.presentation.api.schemas import (
     CreateTaskCategorySchema,
     TaskCategoriesSchema,
     TaskCategoryWithTasksSchema,

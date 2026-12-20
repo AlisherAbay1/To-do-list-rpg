@@ -1,6 +1,9 @@
 from pydantic import BaseModel
 
-from todo_rpg.presentation.schemas.common import ItemSchemaRead, SkillRequirementsSchema
+from todo_rpg.presentation.api.schemas.common import (
+    ItemSchemaRead,
+    SkillRequirementsSchema,
+)
 
 
 class ItemWithRequirementsSchema(BaseModel):

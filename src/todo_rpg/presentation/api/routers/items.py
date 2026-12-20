@@ -16,8 +16,8 @@ from todo_rpg.application.interactors import (
     GetItemInteractor,
     UpdateCurrentUserItemInteractor,
 )
-from todo_rpg.presentation.mappers import ItemSchemaMapper
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.mappers import ItemSchemaMapper
+from todo_rpg.presentation.api.schemas import (
     ItemSchemaCreate,
     ItemSchemaRead,
     ItemSchemaUpdate,

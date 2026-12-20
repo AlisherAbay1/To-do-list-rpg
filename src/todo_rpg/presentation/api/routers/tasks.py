@@ -18,8 +18,8 @@ from todo_rpg.application.interactors import (
     UncompleteTaskInteractor,
     UpdateCurrentUserTaskInteractor,
 )
-from todo_rpg.presentation.mappers import TaskSchemaMapper
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.mappers import TaskSchemaMapper
+from todo_rpg.presentation.api.schemas import (
     TaskFilterParams,
     TaskSchemaCreate,
     TaskSchemaRead,

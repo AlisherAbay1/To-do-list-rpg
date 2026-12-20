@@ -5,6 +5,7 @@ from fastapi import FastAPI
 
 from todo_rpg.infrastructure.config import load_config
 from todo_rpg.infrastructure.di import get_dishka_container
+from todo_rpg.presentation.api.exception_handlers import register_exceptions
 from todo_rpg.presentation.api.routers import (
     inventory_router,
     items_router,
@@ -17,7 +18,6 @@ from todo_rpg.presentation.api.routers import (
     user_ranks_router,
     users_router,
 )
-from todo_rpg.presentation.exception_handlers import register_exceptions
 
 
 @asynccontextmanager

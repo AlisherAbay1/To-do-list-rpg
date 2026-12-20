@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from todo_rpg.presentation.schemas.shared import MAX_XP, ShortText
+from todo_rpg.presentation.api.schemas.shared import MAX_XP, ShortText
 
 
 class SkillSchemaRead(BaseModel):

@@ -1,3 +1,4 @@
+from .id_provider_interface import IdProviderProtocol
 from .repositories_interfaces import (
     InventoryRepositoryProtocol,
     ItemRepositoryProtocol,
@@ -15,6 +16,7 @@ from .session_interface import SessionRepositoryProtocol
 from .transaction_interfaces import UoWProtocol
 
 __all__ = (
+    "IdProviderProtocol",
     "InventoryRepositoryProtocol",
     "ItemRepositoryProtocol",
     "PasswordManagerProtocol",

@@ -21,8 +21,8 @@ from todo_rpg.application.interactors import (
     UpdateCurrentUserPasswordInteractor,
 )
 from todo_rpg.infrastructure.config import SessionConfig
-from todo_rpg.presentation.mappers import UserSchemaMapper
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.mappers import UserSchemaMapper
+from todo_rpg.presentation.api.schemas import (
     MessageSchema,
     TimeSchema,
     UserSchemaCreateAuth,

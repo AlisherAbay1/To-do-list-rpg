@@ -1,6 +1,6 @@
 from todo_rpg.application.dto import ShopListingCreateDTO, ShopListingUpdateDTO
 from todo_rpg.domain.sentinel_types import UNSET
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.schemas import (
     ShopListingSchemaCreate,
     ShopListingSchemaUpdate,
 )

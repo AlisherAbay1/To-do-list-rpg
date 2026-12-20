@@ -8,8 +8,8 @@ from todo_rpg.application.interactors import (
     CancelTransactionInteractor,
     GetShopTransactionsInteractor,
 )
-from todo_rpg.presentation.mappers import ShopTransactionSchemaMapper
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.mappers import ShopTransactionSchemaMapper
+from todo_rpg.presentation.api.schemas import (
     ShopTransactionFilters,
     ShopTransactionSchemaRead,
 )

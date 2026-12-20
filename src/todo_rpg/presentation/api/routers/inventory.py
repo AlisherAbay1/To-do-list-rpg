@@ -10,7 +10,7 @@ from todo_rpg.application.interactors import (
     GetCurrentUserInventoryItemsInteractor,
     UseCurrentUserInventoryItemInteractor,
 )
-from todo_rpg.presentation.schemas import (
+from todo_rpg.presentation.api.schemas import (
     InventoryShortSchemaRead,
     InventoryShortWithItemSchemaRead,
 )

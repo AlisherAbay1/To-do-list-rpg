@@ -3,7 +3,7 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
-from todo_rpg.presentation.schemas import TaskShortSchema
+from todo_rpg.presentation.api.schemas import TaskShortSchema
 
 
 class SkillWithTasksAndNextLvlXpSchemaRead(BaseModel):
