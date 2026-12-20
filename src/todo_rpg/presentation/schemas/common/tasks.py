@@ -10,7 +10,7 @@ from todo_rpg.domain.enums import (
     TaskRepeatFrequency,
     TaskType,
 )
-from todo_rpg.presentation.schemas.shared import ShortText
+from todo_rpg.presentation.schemas.shared import MAX_GOLD, MAX_XP, ShortText
 
 
 class TaskSchemaRead(BaseModel):
@@ -69,8 +69,8 @@ class TaskSchemaCreate(BaseModel):
     type: TaskType = TaskType.AUTO
     difficulty: TaskDifficulty | None = None
     priority: TaskPriority | None = None
-    custom_xp_reward: Annotated[int, Field(ge=0)] | None = None
-    custom_gold_reward: Annotated[int, Field(ge=0)] | None = None
+    custom_xp_reward: Annotated[int, Field(ge=0, le=MAX_XP)] | None = None
+    custom_gold_reward: Annotated[int, Field(ge=0, le=MAX_GOLD)] | None = None
 
     related_skills: list[UUID] = []
     related_items: list[UUID] = []
@@ -86,6 +86,6 @@ class TaskSchemaUpdate(BaseModel):
     type: TaskType | None = None
     difficulty: TaskDifficulty | None = None
     priority: TaskPriority | None = None
-    custom_xp_reward: Annotated[int, Field(ge=0)] | None = None
-    custom_gold_reward: Annotated[int, Field(ge=0)] | None = None
+    custom_xp_reward: Annotated[int, Field(ge=0, le=MAX_XP)] | None = None
+    custom_gold_reward: Annotated[int, Field(ge=0, le=MAX_GOLD)] | None = None
     deleted: bool | None = None

@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from todo_rpg.presentation.schemas.shared import ShortText
+from todo_rpg.presentation.schemas.shared import MAX_XP, ShortText
 
 
 class SkillSchemaRead(BaseModel):
@@ -24,7 +24,7 @@ class SkillSchemaCreate(BaseModel):
     description: str | None
     icon: str | None = None
     lvl: int = Field(default=1, ge=1)
-    xp: int = Field(default=0, ge=0)
+    xp: int = Field(default=0, ge=0, le=MAX_XP)
 
 
 class SkillSchemaUpdate(BaseModel):
@@ -32,7 +32,7 @@ class SkillSchemaUpdate(BaseModel):
     description: str | None = None
     icon: str | None = None
     lvl: Annotated[int, Field(ge=1)] | None = None
-    xp: Annotated[int, Field(ge=0)] | None = None
+    xp: Annotated[int, Field(ge=0, le=MAX_XP)] | None = None
 
 
 class SkillShortSchema(BaseModel):
