@@ -6,15 +6,20 @@ from todo_rpg.application.exceptions import (
 from todo_rpg.application.interfaces import (
     IdProviderProtocol,
     ItemRepositoryProtocol,
+    UserRepositoryProtocol,
 )
 from todo_rpg.application.mappers.common import ItemMapper
 
 
 class GetAllItemsInteractor:
     def __init__(
-        self, repo: ItemRepositoryProtocol, id_provider: IdProviderProtocol
+        self,
+        repo: ItemRepositoryProtocol,
+        user_repo: UserRepositoryProtocol,
+        id_provider: IdProviderProtocol,
     ) -> None:
         self.repo = repo
+        self.user_repo = user_repo
         self.id_provider = id_provider
 
     async def __call__(self, limit: int, offset: int) -> list[ItemDTO]:
