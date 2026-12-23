@@ -41,8 +41,6 @@ class UpdateCurrentUserSkillInteractor:
             skill.icon = dto.icon
         if not isinstance(dto.xp, Unset) and dto.xp is not None:
             skill.xp = dto.xp
-        if not isinstance(dto.lvl, Unset) and dto.lvl is not None:
-            skill.lvl = dto.lvl
 
         output_dto = SkillMapper.to_dto(skill)
         await self.uow.commit()

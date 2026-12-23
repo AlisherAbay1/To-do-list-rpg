@@ -23,7 +23,6 @@ class SkillCreateDTO:
     title: str
     description: str | None
     icon: str | None
-    lvl: int
     xp: int
 
 

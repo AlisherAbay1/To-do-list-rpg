@@ -10,7 +10,6 @@ class SkillSchemaMapper:
             title=schema.title,
             description=schema.description,
             icon=schema.icon,
-            lvl=schema.lvl,
             xp=schema.xp,
         )
         return dto
@@ -22,7 +21,6 @@ class SkillSchemaMapper:
             title=clean_data.get("title", UNSET),
             description=clean_data.get("description", UNSET),
             icon=clean_data.get("icon", UNSET),
-            lvl=clean_data.get("lvl", UNSET),
             xp=clean_data.get("xp", UNSET),
         )
         return dto

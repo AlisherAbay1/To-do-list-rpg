@@ -27,9 +27,9 @@ class CreateCurrentUserSkillInteractor:
             title=dto.title,
             description=dto.description,
             icon=dto.icon,
-            lvl=dto.lvl,
             xp=dto.xp,
         )
+        skill.lvl = skill.calculate_lvl(skill.xp)
         output_dto = SkillMapper.to_dto(skill)
         self.uow.add(skill)
         await self.uow.commit()
