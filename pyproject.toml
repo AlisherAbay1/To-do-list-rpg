@@ -36,7 +36,9 @@ pythonpath = ["."]
 addopts = ["-vv"]
 
 [tool.mypy]
-plugins = ["sqlalchemy.ext.mypy.plugin", "dature.mypy_plugin"]
+plugins = ["dature.mypy_plugin"]
+mypy_path = "src"
+explicit_package_bases = true
 
 [dependency-groups]
 dev = [
