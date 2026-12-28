@@ -91,8 +91,8 @@ async def delete_current_user_item(
 async def add_current_user_item_requirement(
     item_id: UUID7,
     skill_id: UUID7,
-    requirement_lvl: int,
     interactor: FromDishka[AddCurrentUserItemRequirementInteractor],
+    requirement_lvl: int = Query(default=0, ge=0),
 ):
     return await interactor(item_id, skill_id, requirement_lvl)
 

@@ -12,6 +12,8 @@ from todo_rpg.domain.enums import (
 )
 from todo_rpg.presentation.api.schemas.shared import MAX_GOLD, MAX_XP, ShortText
 
+MAX_REPEAT_LIMIT = 10_000_000
+
 
 class TaskSchemaRead(BaseModel):
     id: UUID
@@ -63,7 +65,7 @@ class TaskSchemaCreate(BaseModel):
     title: ShortText
     description: str | None = None
     category_id: UUID | None = None
-    repeat_limit: Annotated[int, Field(ge=0)] | None = None
+    repeat_limit: Annotated[int, Field(ge=0, le=MAX_REPEAT_LIMIT)] | None = None
     repeat_frequency: TaskRepeatFrequency | None = None
     deadline: datetime | None = None
     type: TaskType = TaskType.AUTO
