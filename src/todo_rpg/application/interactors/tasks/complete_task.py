@@ -38,7 +38,7 @@ class CompleteTaskInteractor:
             raise TaskNotFoundError()
 
         user = await self.user_repo.get_user(user_id)
-        skills = await self.skill_repo.get_skills_by_task_id(task_id)
+        skills = await self.skill_repo.get_skills_by_task_id(task_id, user_id)
 
         if user is None:
             raise UserNotFoundError()

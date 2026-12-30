@@ -4,7 +4,8 @@ from uuid import UUID
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from todo_rpg.domain import Item, ItemRequirement, Task
+from todo_rpg.domain import Item, ItemRequirement
+from todo_rpg.infrastructure.database.models import TasksToItems
 
 
 class ItemRepository:
@@ -32,8 +33,14 @@ class ItemRepository:
         result = await self._session.scalar(item)
         return result
 
-    async def get_items_by_task_id(self, task_id: UUID) -> Sequence[Item]:
-        items = select(Item).join(Task.items).where(Task.id == task_id)
+    async def get_items_by_task_id(
+        self, task_id: UUID, user_id: UUID
+    ) -> Sequence[Item]:
+        items = (
+            select(Item)
+            .join(TasksToItems, TasksToItems.item_id == Item.id)
+            .where(TasksToItems.task_id == task_id, Item.user_id == user_id)
+        )
         result = await self._session.scalars(items)
         return result.all()
 

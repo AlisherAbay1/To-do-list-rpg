@@ -3,7 +3,7 @@ from uuid import UUID
 
 from sqlalchemy import BigInteger, DateTime, ForeignKey, String
 from sqlalchemy.dialects.postgresql import ENUM
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 from uuid6 import uuid7
 
 from todo_rpg.domain.enums import (
@@ -16,7 +16,6 @@ from todo_rpg.domain.exceptions import (
     TaskAlreadyDoneError,
     TaskExecutedTooEarlyError,
 )
-from todo_rpg.domain.items import Item
 from todo_rpg.domain.value_objects import TaskReward
 from todo_rpg.infrastructure.database.models.base import Base
 
@@ -58,10 +57,6 @@ class Task(Base, kw_only=True):
     deleted: Mapped[bool] = mapped_column(default=False)
     deleted_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), default=None
-    )
-
-    items: Mapped[list["Item"]] = relationship(
-        secondary="tasks_to_items", lazy="selectin", init=False, default_factory=list
     )
 
     def complete(self):

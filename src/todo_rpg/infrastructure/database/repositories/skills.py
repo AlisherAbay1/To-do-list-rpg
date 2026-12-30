@@ -39,11 +39,13 @@ class SkillRepository:
         stmt = delete(Skill).where(Skill.deleted_at < year_ago)
         await self._session.execute(stmt)
 
-    async def get_skills_by_task_id(self, task_id: UUID) -> Sequence[Skill]:
+    async def get_skills_by_task_id(
+        self, task_id: UUID, user_id: UUID
+    ) -> Sequence[Skill]:
         skills = (
             select(Skill)
             .join(TasksToSkills, TasksToSkills.skill_id == Skill.id)
-            .where(TasksToSkills.task_id == task_id)
+            .where(TasksToSkills.task_id == task_id, Skill.user_id == user_id)
         )
         result = await self._session.scalars(skills)
         return result.all()

@@ -35,11 +35,11 @@ class GetCurrentUserTaskInteractor:
         if task is None:
             raise TaskNotFoundError()
         if get_related_skills:
-            skills = await self.skill_repo.get_skills_by_task_id(task_id)
+            skills = await self.skill_repo.get_skills_by_task_id(task_id, user_id)
         else:
             skills = []
         if get_related_items:
-            items = await self.item_repo.get_items_by_task_id(task_id)
+            items = await self.item_repo.get_items_by_task_id(task_id, user_id)
         else:
             items = []
 
