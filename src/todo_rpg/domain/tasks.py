@@ -17,7 +17,6 @@ from todo_rpg.domain.exceptions import (
     TaskExecutedTooEarlyError,
 )
 from todo_rpg.domain.items import Item
-from todo_rpg.domain.skills import Skill
 from todo_rpg.domain.value_objects import TaskReward
 from todo_rpg.infrastructure.database.models.base import Base
 
@@ -61,9 +60,6 @@ class Task(Base, kw_only=True):
         DateTime(timezone=True), default=None
     )
 
-    skills: Mapped[list["Skill"]] = relationship(
-        secondary="tasks_to_skills", lazy="selectin", init=False, default_factory=list
-    )
     items: Mapped[list["Item"]] = relationship(
         secondary="tasks_to_items", lazy="selectin", init=False, default_factory=list
     )

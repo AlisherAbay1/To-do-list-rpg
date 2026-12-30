@@ -55,15 +55,15 @@ class CreateCurrentUserTaskInteractor:
             custom_gold_reward=dto.custom_gold_reward,
         )
 
-        skills = await self.skill_repo.get_skills_by_ids(dto.related_skills)
-        items = await self.item_repo.get_items_by_ids(dto.related_items)
+        skill_ids = await self.skill_repo.filter_owned_skill_ids(dto.related_skills)
+        item_ids = await self.item_repo.filter_owned_item_ids(dto.related_items)
+        await self.uow.flush()
 
-        task.skills = list(skills)
-        task.items = list(items)
+        self.task_repo.add_related_skills(skill_ids)
+        self.task_repo.add_related_items(item_ids)
 
         output_dto = TaskMapper.to_dto(task)
 
-        self.uow.add(task)
         await self.uow.commit()
 
         return output_dto

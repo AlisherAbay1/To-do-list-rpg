@@ -47,7 +47,9 @@ class ItemRepository:
         item = delete(Item).where(Item.id == item_id)
         await self._session.execute(item)
 
-    async def get_items_by_ids(self, ids: list[UUID]) -> Sequence[Item]:
-        stmt = select(Item).where(Item.id.in_(ids))
+    async def filter_owned_item_ids(
+        self, ids: list[UUID], user_id: UUID
+    ) -> Sequence[UUID]:
+        stmt = select(Item.id).where(Item.id.in_(ids), Item.user_id == user_id)
         items = await self._session.scalars(stmt)
         return items.all()

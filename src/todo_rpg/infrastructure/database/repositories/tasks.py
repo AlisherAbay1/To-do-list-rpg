@@ -6,8 +6,9 @@ from sqlalchemy import and_, delete, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from todo_rpg.application.dto import TaskFilterParamsDTO, TaskSortParamsDTO
-from todo_rpg.domain import Skill, Task
+from todo_rpg.domain import Task
 from todo_rpg.domain.enums import TaskRepeatFrequency
+from todo_rpg.infrastructure.database.models import TasksToItems, TasksToSkills
 
 
 class TaskRepository:
@@ -129,8 +130,8 @@ class TaskRepository:
     ) -> Sequence[Task]:
         tasks = (
             select(Task)
+            .join(TasksToSkills, TasksToSkills.skill_id == skill_id)
             .where(Task.user_id == user_id)
-            .filter(Task.skills.any(Skill.id == skill_id))
         )
         result = await self._session.scalars(tasks)
         return result.all()
@@ -154,3 +155,13 @@ class TaskRepository:
         )
         result = await self._session.scalar(tasks)
         return result
+
+    async def add_related_skills(self, task_id: UUID, skill_ids: list[UUID]) -> None:
+        for skill_id in skill_ids:
+            task_to_skill = TasksToSkills(task_id=task_id, skill_id=skill_id)
+            self._session.add(task_to_skill)
+
+    async def add_related_items(self, task_id: UUID, item_ids: list[UUID]) -> None:
+        for item_id in item_ids:
+            task_to_skill = TasksToItems(task_id=task_id, item_id=item_id)
+            self._session.add(task_to_skill)

@@ -5,7 +5,8 @@ from uuid import UUID
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from todo_rpg.domain import Skill, Task
+from todo_rpg.domain import Skill
+from todo_rpg.infrastructure.database.models import TasksToSkills
 
 
 class SkillRepository:
@@ -39,7 +40,11 @@ class SkillRepository:
         await self._session.execute(stmt)
 
     async def get_skills_by_task_id(self, task_id: UUID) -> Sequence[Skill]:
-        skills = select(Skill).join(Task.skills).where(Task.id == task_id)
+        skills = (
+            select(Skill)
+            .join(TasksToSkills, TasksToSkills.skill_id == Skill.id)
+            .where(TasksToSkills.task_id == task_id)
+        )
         result = await self._session.scalars(skills)
         return result.all()
 
@@ -50,7 +55,9 @@ class SkillRepository:
         result = await self._session.scalars(skills)
         return result.all()
 
-    async def get_skills_by_ids(self, ids: list[UUID]) -> Sequence[Skill]:
-        stmt = select(Skill).where(Skill.id.in_(ids))
+    async def filter_owned_skill_ids(
+        self, ids: list[UUID], user_id: UUID
+    ) -> Sequence[UUID]:
+        stmt = select(Skill.id).where(Skill.id.in_(ids), Skill.user_id == user_id)
         skills = await self._session.scalars(stmt)
         return skills.all()
