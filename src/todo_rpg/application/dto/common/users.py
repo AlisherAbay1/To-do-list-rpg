@@ -32,13 +32,6 @@ class SignInDTO:
 
 
 @dataclass(slots=True)
-class UserAuthDTO:
-    username: str
-    email: str
-    session_token: str
-
-
-@dataclass(slots=True)
 class UserEmailDTO:
     new_email: str
     password: str

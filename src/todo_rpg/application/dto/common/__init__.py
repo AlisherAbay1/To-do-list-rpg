@@ -1,8 +1,6 @@
 from .inventory import (
-    InventoryCreateDTO,
     InventoryDTO,
     InventoryShortDTO,
-    InventoryUpdateDTO,
 )
 from .items import ItemCreateDTO, ItemDTO, ItemUpdateDTO
 from .shop import (
@@ -38,7 +36,6 @@ from .user_ranks import UserRankCreateDTO, UserRankDTO, UserRankUpdateDTO
 from .users import (
     CreateUserDTO,
     SignInDTO,
-    UserAuthDTO,
     UserDTO,
     UserEmailDTO,
     UserPasswordDTO,
@@ -48,10 +45,8 @@ from .users import (
 __all__ = (
     "CreateTaskCategoryDTO",
     "CreateUserDTO",
-    "InventoryCreateDTO",
     "InventoryDTO",
     "InventoryShortDTO",
-    "InventoryUpdateDTO",
     "ItemCreateDTO",
     "ItemDTO",
     "ItemUpdateDTO",
@@ -77,7 +72,6 @@ __all__ = (
     "TaskStatsDTO",
     "TaskUpdateDTO",
     "UpdateTaskCategoryDTO",
-    "UserAuthDTO",
     "UserDTO",
     "UserEmailDTO",
     "UserPasswordDTO",

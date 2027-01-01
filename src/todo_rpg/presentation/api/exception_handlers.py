@@ -17,7 +17,6 @@ from todo_rpg.application.exceptions import (
     TaskCategoryNotFoundError,
     TaskHistoryNotFoundError,
     TaskNotFoundError,
-    TaskNotFoundInHistoryError,
     UnableToDeleteUserSessionsError,
     UserNotFoundError,
     UserRankNotFoundError,
@@ -105,14 +104,6 @@ def register_exceptions(app: FastAPI):
     @app.exception_handler(SkillNotFoundError)
     async def skill_not_found(request: Request, exc: SkillNotFoundError):
         return JSONResponse(status_code=404, content={"detail": "Skill not found"})
-
-    @app.exception_handler(TaskNotFoundInHistoryError)
-    async def task_not_found_in_history(
-        request: Request, exc: TaskNotFoundInHistoryError
-    ):
-        return JSONResponse(
-            status_code=404, content={"detail": "Task not found in task history"}
-        )
 
     @app.exception_handler(ItemNotFoundError)
     async def item_not_found(request: Request, exc: ItemNotFoundError):

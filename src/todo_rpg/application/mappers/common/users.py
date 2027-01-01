@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 
-from todo_rpg.application.dto.common.users import UserAuthDTO, UserDTO
+from todo_rpg.application.dto.common.users import UserDTO
 from todo_rpg.domain import User
 
 
@@ -26,10 +26,3 @@ class UserMapper:
     @staticmethod
     def to_list_dto(domains: Sequence[User]) -> list[UserDTO]:
         return [UserMapper.to_dto(domain) for domain in domains]
-
-    @staticmethod
-    def to_auth_dto(domain: User, session_token: str) -> UserAuthDTO:
-        dto = UserAuthDTO(
-            username=domain.username, email=domain.email, session_token=session_token
-        )
-        return dto

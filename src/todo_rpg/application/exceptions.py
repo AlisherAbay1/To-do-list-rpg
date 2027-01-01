@@ -21,10 +21,6 @@ class TaskNotFoundError(ToDoRpgBaseError):
     pass
 
 
-class TaskNotFoundInHistoryError(ToDoRpgBaseError):
-    pass
-
-
 class TaskHistoryNotFoundError(ToDoRpgBaseError):
     pass
 

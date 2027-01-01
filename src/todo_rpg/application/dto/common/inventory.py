@@ -1,8 +1,6 @@
 from dataclasses import dataclass
 from uuid import UUID
 
-from todo_rpg.domain.sentinel_types import UNSET, Unset
-
 
 @dataclass(slots=True)
 class InventoryDTO:
@@ -17,14 +15,3 @@ class InventoryShortDTO:
     id: UUID
     item_id: UUID
     quantity: int
-
-
-@dataclass(slots=True)
-class InventoryCreateDTO:
-    item_id: UUID
-    quantity: int
-
-
-@dataclass(slots=True)
-class InventoryUpdateDTO:
-    quantity: int | Unset = UNSET
