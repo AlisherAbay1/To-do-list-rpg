@@ -1,3 +1,5 @@
+from typing import TypedDict
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
@@ -34,153 +36,72 @@ from todo_rpg.domain.exceptions import (
 )
 
 
+class ErrorResponse(TypedDict):
+    status: int
+    detail: str
+
+
+ERRORS: dict[type[Exception], ErrorResponse] = {
+    InvalidEmailOrPasswordError: {"status": 401, "detail": "Invalid email or password"},
+    InvalidUsernameOrPasswordError: {
+        "status": 401,
+        "detail": "Invalid username or password",
+    },
+    IncorrectPasswordError: {"status": 401, "detail": "Incorrect password"},
+    SessionNotFoundError: {"status": 401, "detail": "Session not found"},
+    UserBalanceNotEnoughError: {"status": 402, "detail": "Not enough balance"},
+    AccessDeniedError: {"status": 403, "detail": "Access denied"},
+    UserNotFoundError: {"status": 404, "detail": "User not found"},
+    TargetUserNotFoundError: {"status": 404, "detail": "Target user not found"},
+    TaskNotFoundError: {"status": 404, "detail": "Task not found"},
+    SkillNotFoundError: {"status": 404, "detail": "Skill not found"},
+    ItemNotFoundError: {"status": 404, "detail": "Item not found"},
+    TaskCategoryNotFoundError: {"status": 404, "detail": "Task category not found"},
+    ShopListingNotFoundError: {"status": 404, "detail": "Shop listing not found"},
+    ShopTransactionNotFoundError: {
+        "status": 404,
+        "detail": "Shop transaction not found",
+    },
+    InventoryItemNotFoundError: {"status": 404, "detail": "Inventory item not found"},
+    TaskHistoryNotFoundError: {"status": 404, "detail": "Task history not found"},
+    UserRankNotFoundError: {"status": 404, "detail": "User rank not found"},
+    SkillIsAlreadyInRequirementsError: {
+        "status": 409,
+        "detail": "Skill is already in requirements",
+    },
+    ShopListingAmountIsZeroError: {
+        "status": 409,
+        "detail": "Shop listing amount is zero",
+    },
+    EmailAlreadyTakenError: {"status": 409, "detail": "Email already taken"},
+    TaskAlreadyDoneError: {"status": 409, "detail": "Task repeat limit is 0"},
+    UsernameAlreadyTakenError: {"status": 409, "detail": "Username already taken"},
+    ShopTransactionCannotBeCancelledError: {
+        "status": 409,
+        "detail": "Shop transaction cannot be cancelled",
+    },
+    ShopListingAlreadyExistsError: {
+        "status": 409,
+        "detail": "Shop listing already exists",
+    },
+    TaskExecutedTooEarlyError: {"status": 429, "detail": "Task executed too early"},
+    UnableToDeleteUserSessionsError: {
+        "status": 503,
+        "detail": "The operation failed, please try again",
+    },
+}
+
+
+async def handle_basic_exception(request: Request, exc: Exception) -> JSONResponse:
+    error = ERRORS[type(exc)]
+    return JSONResponse(
+        status_code=error["status"], content={"detail": error["detail"]}
+    )
+
+
 def register_exceptions(app: FastAPI):
-    @app.exception_handler(InvalidEmailOrPasswordError)
-    async def uncorrect_email_or_password(
-        request: Request, exc: InvalidEmailOrPasswordError
-    ):
-        return JSONResponse(
-            status_code=401, content={"detail": "Invalid email or password"}
-        )
-
-    @app.exception_handler(InvalidUsernameOrPasswordError)
-    async def uncorrect_username_or_password(
-        request: Request, exc: InvalidUsernameOrPasswordError
-    ):
-        return JSONResponse(
-            status_code=401, content={"detail": "Invalid username or password"}
-        )
-
-    @app.exception_handler(SkillIsAlreadyInRequirementsError)
-    async def skill_is_already_in_requirements(
-        request: Request, exc: SkillIsAlreadyInRequirementsError
-    ):
-        return JSONResponse(
-            status_code=409, content={"detail": "Skill is already in requirements"}
-        )
-
-    @app.exception_handler(ShopListingAmountIsZeroError)
-    async def shop_listing_amount_is_zero(
-        request: Request, exc: ShopListingAmountIsZeroError
-    ):
-        return JSONResponse(
-            status_code=409, content={"detail": "Shop listing amount is zero"}
-        )
-
-    @app.exception_handler(UserNotFoundError)
-    async def user_not_found(request: Request, exc: UserNotFoundError):
-        return JSONResponse(status_code=404, content={"detail": "User not found"})
-
-    @app.exception_handler(TargetUserNotFoundError)
-    async def target_user_not_found(request: Request, exc: TargetUserNotFoundError):
-        return JSONResponse(
-            status_code=404, content={"detail": "Target user not found"}
-        )
-
-    @app.exception_handler(EmailAlreadyTakenError)
-    async def email_already_taken(request: Request, exc: EmailAlreadyTakenError):
-        return JSONResponse(status_code=409, content={"detail": "Email already taken"})
-
-    @app.exception_handler(IncorrectPasswordError)
-    async def incorrect_password(request: Request, exc: IncorrectPasswordError):
-        return JSONResponse(status_code=401, content={"detail": "Incorrect password"})
-
-    @app.exception_handler(TaskNotFoundError)
-    async def task_not_found(request: Request, exc: TaskNotFoundError):
-        return JSONResponse(status_code=404, content={"detail": "Task not found"})
-
-    @app.exception_handler(TaskExecutedTooEarlyError)
-    async def task_executed_too_early(request: Request, exc: TaskNotFoundError):
-        return JSONResponse(
-            status_code=429, content={"detail": "Task executed too early"}
-        )
-
-    @app.exception_handler(TaskAlreadyDoneError)
-    async def task_already_done(request: Request, exc: TaskAlreadyDoneError):
-        return JSONResponse(
-            status_code=409, content={"detail": "Task repeat limit is 0"}
-        )
-
-    @app.exception_handler(SkillNotFoundError)
-    async def skill_not_found(request: Request, exc: SkillNotFoundError):
-        return JSONResponse(status_code=404, content={"detail": "Skill not found"})
-
-    @app.exception_handler(ItemNotFoundError)
-    async def item_not_found(request: Request, exc: ItemNotFoundError):
-        return JSONResponse(status_code=404, content={"detail": "Item not found"})
-
-    @app.exception_handler(UsernameAlreadyTakenError)
-    async def username_already_exists(request: Request, exc: UsernameAlreadyTakenError):
-        return JSONResponse(
-            status_code=409, content={"detail": "Username already taken"}
-        )
-
-    @app.exception_handler(SessionNotFoundError)
-    async def session_not_found(request: Request, exc: SessionNotFoundError):
-        return JSONResponse(status_code=401, content={"detail": "Session not found"})
-
-    @app.exception_handler(UnableToDeleteUserSessionsError)
-    async def unable_to_delete_user_sessions(
-        request: Request, exc: UnableToDeleteUserSessionsError
-    ):
-        return JSONResponse(
-            status_code=503,
-            content={"detail": "The operation failed, please try again"},
-        )
-
-    @app.exception_handler(AccessDeniedError)
-    async def task_access_denied(request: Request, exc: AccessDeniedError):
-        return JSONResponse(status_code=403, content={"detail": "Access denied"})
-
-    @app.exception_handler(TaskCategoryNotFoundError)
-    async def task_category_not_found(request: Request, exc: TaskCategoryNotFoundError):
-        return JSONResponse(
-            status_code=404, content={"detail": "Task category not found"}
-        )
-
-    @app.exception_handler(ShopListingNotFoundError)
-    async def shop_listing_not_found(request: Request, exc: ShopListingNotFoundError):
-        return JSONResponse(
-            status_code=404, content={"detail": "Shop listing not found"}
-        )
-
-    @app.exception_handler(ShopTransactionNotFoundError)
-    async def shop_transaction_not_found(
-        request: Request, exc: ShopTransactionNotFoundError
-    ):
-        return JSONResponse(
-            status_code=404, content={"detail": "Shop transaction not found"}
-        )
-
-    @app.exception_handler(InventoryItemNotFoundError)
-    async def inventory_item_not_found(
-        request: Request, exc: InventoryItemNotFoundError
-    ):
-        return JSONResponse(
-            status_code=404, content={"detail": "Inventory item not found"}
-        )
-
-    @app.exception_handler(ShopTransactionCannotBeCancelledError)
-    async def shop_transaction_cannot_be_cancelled(
-        request: Request, exc: ShopTransactionCannotBeCancelledError
-    ):
-        return JSONResponse(
-            status_code=409, content={"detail": "Shop transaction cannot be cancelled."}
-        )
-
-    @app.exception_handler(TaskHistoryNotFoundError)
-    async def task_history_not_found(request: Request, exc: TaskHistoryNotFoundError):
-        return JSONResponse(
-            status_code=404, content={"detail": "Task history not found"}
-        )
-
-    @app.exception_handler(UserRankNotFoundError)
-    async def user_rank_not_found(request: Request, exc: UserRankNotFoundError):
-        return JSONResponse(status_code=404, content={"detail": "User rank not found"})
-
-    @app.exception_handler(UserBalanceNotEnoughError)
-    async def user_balance_not_enough(request: Request, exc: UserBalanceNotEnoughError):
-        return JSONResponse(status_code=402, content={"detail": "Balance not enough"})
+    for error in ERRORS:
+        app.add_exception_handler(error, handle_basic_exception)
 
     @app.exception_handler(SkillRequirementsNotMetError)
     async def user_doesnt_fit_requirements(
@@ -199,12 +120,4 @@ def register_exceptions(app: FastAPI):
                     for requirement in exc.requirements
                 ],
             },
-        )
-
-    @app.exception_handler(ShopListingAlreadyExistsError)
-    async def shop_listing_already_exists(
-        request: Request, exc: ShopListingAlreadyExistsError
-    ):
-        return JSONResponse(
-            status_code=409, content={"detail": "Shop listing already exists"}
         )
