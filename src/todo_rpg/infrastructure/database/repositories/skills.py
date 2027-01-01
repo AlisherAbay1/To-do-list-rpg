@@ -45,7 +45,7 @@ class SkillRepository:
         skill = await self._session.scalar(stmt)
         return skill
 
-    async def delete_all_skills_deleted_more_than_year(self) -> None:
+    async def delete_all_skills_deleted_more_than_year_ago(self) -> None:
         year_ago = datetime.now(tz=UTC) - timedelta(days=365)
         stmt = (
             delete(Skill)

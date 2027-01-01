@@ -15,7 +15,7 @@ from todo_rpg.domain.enums import TaskDifficulty, TaskPriority, TaskType
         (None, None, 0, 0),
     ),
 )
-def test_task_auto_calcuation(
+def test_task_auto_calculation(
     difficulty: TaskDifficulty, priority: TaskPriority, xp: int, gold: int
 ):
     task = make_task(type=TaskType.AUTO, difficulty=difficulty, priority=priority)

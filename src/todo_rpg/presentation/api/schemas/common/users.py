@@ -45,5 +45,5 @@ class UserSchemaCreateAuth(BaseModel):
         if match(pattern, username):
             return username
         raise ValueError(
-            "You should use only english chars, numbers, !, #, $, %, ^, &, *, _, -."
+            "You should use only English letters, numbers, !, #, $, %, ^, &, *, _, -."
         )

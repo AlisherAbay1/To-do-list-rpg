@@ -34,7 +34,7 @@ class ShopTransactionFilters(BaseModel):
             and self.date_to is not None
             and self.date_from > self.date_to
         ):
-            raise ValueError("Date to should be greater than date from")
+            raise ValueError("date_to must not be earlier than date_from")
         return self
 
     @model_validator(mode="after")
@@ -44,5 +44,5 @@ class ShopTransactionFilters(BaseModel):
             and self.sum_to is not None
             and self.sum_from > self.sum_to
         ):
-            raise ValueError("Sum to should be greater than sum from")
+            raise ValueError("sum_to must not be less than sum_from")
         return self

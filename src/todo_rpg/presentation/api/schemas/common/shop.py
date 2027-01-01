@@ -4,7 +4,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 MAX_PRICE = 1_000_000_000_000
-MAX_QANTITY = 1_000_000_000
+MAX_QUANTITY = 1_000_000_000
 
 
 class ShopListingShortSchemaRead(BaseModel):
@@ -17,7 +17,7 @@ class ShopListingShortSchemaRead(BaseModel):
 class ShopListingSchemaCreate(BaseModel):
     item_id: UUID
     price: int = Field(default=0, ge=0, le=MAX_PRICE)
-    quantity: int = Field(default=1, ge=1, le=MAX_QANTITY)
+    quantity: int = Field(default=1, ge=1, le=MAX_QUANTITY)
 
 
 class ShopListingSchemaUpdate(BaseModel):

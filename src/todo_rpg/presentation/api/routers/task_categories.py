@@ -67,7 +67,7 @@ async def update_current_user_task_category(
 
 
 @router.delete("/me/{task_category_id}", status_code=204)
-async def delete_current_user_task_catigory_by_id(
+async def delete_current_user_task_category_by_id(
     interactor: FromDishka[DeleteCurrentUserTaskCategoryByIdInteractor],
     task_category_id: UUID,
 ):

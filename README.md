@@ -3,7 +3,7 @@
 A gamified task management API built with FastAPI, PostgreSQL, Redis, and Docker.
 
 Users can create and organize tasks while progressing through an RPG-inspired system. Completing tasks grants experience and gold, allowing users to level up, improve skills, purchase items from the shop, and track their overall progress. 
-Also clear exception handling.
+It also has clear error handling.
 
 ## Quick start
 

@@ -104,13 +104,13 @@ def register_exceptions(app: FastAPI):
         app.add_exception_handler(error, handle_basic_exception)
 
     @app.exception_handler(SkillRequirementsNotMetError)
-    async def user_doesnt_fit_requirements(
+    async def skill_requirements_not_met(
         request: Request, exc: SkillRequirementsNotMetError
     ):
         return JSONResponse(
             status_code=403,
             content={
-                "detail": "User doesnt fit skill requirements",
+                "detail": "User doesn't meet skill requirements",
                 "requirements": [
                     {
                         "skill_title": requirement.skill_title,

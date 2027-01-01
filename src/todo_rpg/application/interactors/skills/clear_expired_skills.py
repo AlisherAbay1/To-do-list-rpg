@@ -7,5 +7,5 @@ class ClearExpiredSkillsInteractor:
         self.uow = uow
 
     async def __call__(self) -> None:
-        await self.repo.delete_all_skills_deleted_more_than_year()
+        await self.repo.delete_all_skills_deleted_more_than_year_ago()
         await self.uow.commit()

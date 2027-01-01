@@ -157,7 +157,7 @@ class TaskRepository:
         tasks = await self._session.scalars(stmt)
         return tasks.all()
 
-    async def delete_all_tasks_deleted_more_than_year(self) -> None:
+    async def delete_all_tasks_deleted_more_than_year_ago(self) -> None:
         year_ago = datetime.now(tz=UTC) - timedelta(days=365)
         stmt = (
             delete(Task)

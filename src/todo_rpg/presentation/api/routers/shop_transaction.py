@@ -29,7 +29,7 @@ async def get_shop_transactions(
 
 
 @router.delete("/me/{shop_transaction_id}", status_code=204)
-async def cancel_transacton(
+async def cancel_transaction(
     interactor: FromDishka[CancelTransactionInteractor],
     shop_transaction_id: UUID,
 ):

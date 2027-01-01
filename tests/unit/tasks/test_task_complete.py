@@ -41,6 +41,6 @@ def test_task_executed_too_early_error(repeat_frequency: TaskRepeatFrequency):
 
 def test_if_time_updated():
     task = make_task()
-    previus_time = task.last_completed_at
+    previous_time = task.last_completed_at
     task.complete()
-    assert previus_time != task.last_completed_at
+    assert previous_time != task.last_completed_at
