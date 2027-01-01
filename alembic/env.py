@@ -15,7 +15,7 @@ from todo_rpg.infrastructure.database.models import Base
 config = context.config
 
 db = load_database_config()
-db_url = f"postgresql+asyncpg://{db.username}:{db.password.get_secret_value()}@{db.host}:{db.port}/{db.name}"
+db_url = db.db_url.render_as_string(hide_password=False).replace("%", "%%")
 config.set_main_option("sqlalchemy.url", db_url)
 
 # this is the Alembic Config object, which provides
