@@ -1,5 +1,6 @@
 from todo_rpg.application.dto import TaskCreateDTO, TaskDTO
 from todo_rpg.application.exceptions import (
+    AccessDeniedError,
     TaskCategoryNotFoundError,
 )
 from todo_rpg.application.interfaces import (
@@ -39,6 +40,8 @@ class CreateCurrentUserTaskInteractor:
             )
             if task_category is None:
                 raise TaskCategoryNotFoundError()
+            if task_category.user_id != user_id:
+                raise AccessDeniedError()
 
         task = Task(
             user_id=user_id,

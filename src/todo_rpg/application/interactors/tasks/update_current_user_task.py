@@ -1,9 +1,14 @@
 from uuid import UUID
 
 from todo_rpg.application.dto import TaskDTO, TaskUpdateDTO
-from todo_rpg.application.exceptions import TaskNotFoundError
+from todo_rpg.application.exceptions import (
+    AccessDeniedError,
+    TaskCategoryNotFoundError,
+    TaskNotFoundError,
+)
 from todo_rpg.application.interfaces import (
     IdProviderProtocol,
+    TaskCategoriesRepositoryProtocol,
     TaskRepositoryProtocol,
     UoWProtocol,
 )
@@ -15,15 +20,27 @@ class UpdateCurrentUserTaskInteractor:
     def __init__(
         self,
         repo: TaskRepositoryProtocol,
+        task_category_repo: TaskCategoriesRepositoryProtocol,
         id_provider: IdProviderProtocol,
         uow: UoWProtocol,
     ) -> None:
         self.repo = repo
+        self.task_category_repo = task_category_repo
         self.id_provider = id_provider
         self.uow = uow
 
     async def __call__(self, task_id: UUID, dto: TaskUpdateDTO) -> TaskDTO:
         user_id = await self.id_provider.get_current_user_id()
+
+        if dto.category_id is not None and not isinstance(dto.category_id, Unset):
+            task_category = await self.task_category_repo.get_task_category_by_id(
+                dto.category_id
+            )
+            if task_category is None:
+                raise TaskCategoryNotFoundError()
+            if task_category.user_id != user_id:
+                raise AccessDeniedError()
+
         task = await self.repo.get_task_by_id(task_id, user_id)
         if task is None:
             raise TaskNotFoundError()

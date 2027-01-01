@@ -4,6 +4,7 @@ from todo_rpg.application.dto import ItemWithRequirementsDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
     ItemNotFoundError,
+    SkillNotFoundError,
 )
 from todo_rpg.application.interfaces import (
     IdProviderProtocol,
@@ -38,6 +39,11 @@ class AddCurrentUserItemRequirementInteractor:
         if item is None:
             raise ItemNotFoundError()
         if item.user_id != user_id:
+            raise AccessDeniedError()
+        skill = await self.skill_repo.get_skill_by_id(skill_id)
+        if skill is None:
+            raise SkillNotFoundError()
+        if skill.user_id != user_id:
             raise AccessDeniedError()
         if skill_id in [requirement.skill_id for requirement in item.requirements]:
             raise SkillIsAlreadyInRequirementsError()
