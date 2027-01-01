@@ -56,7 +56,7 @@ async def create_current_user_task_category(
     return await interactor(dto)
 
 
-@router.patch("/me", response_model=TaskCategoriesSchema)
+@router.patch("/me/{task_category_id}", response_model=TaskCategoriesSchema)
 async def update_current_user_task_category(
     task_category_id: UUID,
     schema: UpdateTaskCategorySchema,
