@@ -102,6 +102,9 @@ class SkillRepositoryProtocol(Protocol):
     async def get_skills_by_task_id(
         self, task_id: UUID, user_id: UUID
     ) -> Sequence[Skill]: ...
+    async def get_skills_by_task_id_for_update(
+        self, task_id: UUID, user_id: UUID
+    ) -> Sequence[Skill]: ...
     async def get_skills_by_lvl_desc_order(self, user_id: UUID) -> Sequence[Skill]: ...
     async def filter_owned_skill_ids(
         self, ids: list[UUID], user_id: UUID

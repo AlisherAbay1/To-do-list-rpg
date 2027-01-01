@@ -45,7 +45,9 @@ class CompleteTaskInteractor:
         task.complete()
         rewards = task.calculate_task_rewards()
 
-        skills = await self.skill_repo.get_skills_by_task_id(task_id, user_id)
+        skills = await self.skill_repo.get_skills_by_task_id_for_update(
+            task_id, user_id
+        )
 
         for skill in skills:
             skill.apply_reward(rewards.xp)
