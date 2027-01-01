@@ -5,7 +5,6 @@ from sqlalchemy import BigInteger, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from uuid6 import uuid7
 
-from todo_rpg.domain.items import Item
 from todo_rpg.domain.skills import Skill
 from todo_rpg.infrastructure.database.models.base import Base
 
@@ -25,12 +24,6 @@ class TaskHistory(Base, kw_only=True):
 
     skills: Mapped[list["Skill"]] = relationship(
         secondary="tasks_history_to_skills",
-        lazy="selectin",
-        init=False,
-        default_factory=list,
-    )
-    items: Mapped[list["Item"]] = relationship(
-        secondary="tasks_history_to_items",
         lazy="selectin",
         init=False,
         default_factory=list,
