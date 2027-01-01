@@ -15,9 +15,9 @@ from .skills import (
     SkillShortSchema,
 )
 from .task_categories import (
-    CreateTaskCategorySchema,
     TaskCategoriesSchema,
-    UpdateTaskCategorySchema,
+    TaskCategorySchemaCreate,
+    TaskCategorySchemaUpdate,
 )
 from .tasks import (
     TaskFilterParams,
@@ -37,7 +37,6 @@ from .users import (
 )
 
 __all__ = (
-    "CreateTaskCategorySchema",
     "InventoryShortSchemaRead",
     "ItemSchemaCreate",
     "ItemSchemaRead",
@@ -54,13 +53,14 @@ __all__ = (
     "SkillSchemaUpdate",
     "SkillShortSchema",
     "TaskCategoriesSchema",
+    "TaskCategorySchemaCreate",
+    "TaskCategorySchemaUpdate",
     "TaskFilterParams",
     "TaskSchemaCreate",
     "TaskSchemaRead",
     "TaskSchemaUpdate",
     "TaskShortSchema",
     "TaskSortParams",
-    "UpdateTaskCategorySchema",
     "UserRankSchemaCreate",
     "UserRankSchemaRead",
     "UserRankSchemaUpdate",

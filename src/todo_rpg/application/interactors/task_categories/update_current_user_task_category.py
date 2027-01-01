@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from todo_rpg.application.dto import TaskCategoryDTO, UpdateTaskCategoryDTO
+from todo_rpg.application.dto import TaskCategoryDTO, TaskCategoryUpdateDTO
 from todo_rpg.application.exceptions import (
     AccessDeniedError,
     TaskCategoryNotFoundError,
@@ -26,7 +26,7 @@ class UpdateCurrentUserTaskCategoryInteractor:
         self.uow = uow
 
     async def __call__(
-        self, task_category_id: UUID, dto: UpdateTaskCategoryDTO
+        self, task_category_id: UUID, dto: TaskCategoryUpdateDTO
     ) -> TaskCategoryDTO:
         user_id = await self.id_provider.get_current_user_id()
         task_category = await self.repo.get_task_category_by_id(task_category_id)

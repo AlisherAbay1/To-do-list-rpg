@@ -13,12 +13,12 @@ class TaskCategoryDTO:
 
 
 @dataclass
-class CreateTaskCategoryDTO:
+class TaskCategoryCreateDTO:
     title: str
     color: str
 
 
 @dataclass
-class UpdateTaskCategoryDTO:
+class TaskCategoryUpdateDTO:
     title: str | Unset
     color: str | Unset

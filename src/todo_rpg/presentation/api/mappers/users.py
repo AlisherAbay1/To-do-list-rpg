@@ -1,4 +1,4 @@
-from todo_rpg.application.dto import CreateUserDTO, SignInDTO, UserEmailDTO
+from todo_rpg.application.dto import SignInDTO, UserCreateDTO, UserEmailDTO
 from todo_rpg.presentation.api.schemas import (
     UserSchemaCreateAuth,
     UserSchemaPatchEmail,
@@ -8,8 +8,8 @@ from todo_rpg.presentation.api.schemas import (
 
 class UserSchemaMapper:
     @staticmethod
-    def to_create_dto(schema: UserSchemaCreateAuth) -> CreateUserDTO:
-        dto = CreateUserDTO(
+    def to_create_dto(schema: UserSchemaCreateAuth) -> UserCreateDTO:
+        dto = UserCreateDTO(
             username=schema.username, email=schema.email, password=schema.password
         )
         return dto

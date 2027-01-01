@@ -13,10 +13,10 @@ from todo_rpg.application.interactors.task_categories import (
 )
 from todo_rpg.presentation.api.mappers import TaskCategoriesSchemaMapper
 from todo_rpg.presentation.api.schemas import (
-    CreateTaskCategorySchema,
     TaskCategoriesSchema,
+    TaskCategorySchemaCreate,
+    TaskCategorySchemaUpdate,
     TaskCategoryWithTasksSchema,
-    UpdateTaskCategorySchema,
 )
 
 router = APIRouter(prefix="/task_categories", route_class=DishkaRoute)
@@ -49,7 +49,7 @@ async def get_current_user_task_category_by_id(
 
 @router.post("/me", response_model=TaskCategoriesSchema)
 async def create_current_user_task_category(
-    schema: CreateTaskCategorySchema,
+    schema: TaskCategorySchemaCreate,
     interactor: FromDishka[CreateCurrentUserTaskCategoryInteractor],
 ):
     dto = TaskCategoriesSchemaMapper.to_create_dto(schema)
@@ -59,7 +59,7 @@ async def create_current_user_task_category(
 @router.patch("/me/{task_category_id}", response_model=TaskCategoriesSchema)
 async def update_current_user_task_category(
     task_category_id: UUID,
-    schema: UpdateTaskCategorySchema,
+    schema: TaskCategorySchemaUpdate,
     interactor: FromDishka[UpdateCurrentUserTaskCategoryInteractor],
 ):
     dto = TaskCategoriesSchemaMapper.to_update_dto(schema)

@@ -1,5 +1,4 @@
 from .common import (
-    CreateTaskCategorySchema,
     InventoryShortSchemaRead,
     ItemSchemaCreate,
     ItemSchemaRead,
@@ -16,13 +15,14 @@ from .common import (
     SkillSchemaUpdate,
     SkillShortSchema,
     TaskCategoriesSchema,
+    TaskCategorySchemaCreate,
+    TaskCategorySchemaUpdate,
     TaskFilterParams,
     TaskSchemaCreate,
     TaskSchemaRead,
     TaskSchemaUpdate,
     TaskShortSchema,
     TaskSortParams,
-    UpdateTaskCategorySchema,
     UserRankSchemaCreate,
     UserRankSchemaRead,
     UserRankSchemaUpdate,
@@ -45,7 +45,6 @@ from .extended import (
 from .shared import MessageSchema, TimeSchema
 
 __all__ = (
-    "CreateTaskCategorySchema",
     "InventoryShortSchemaRead",
     "InventoryShortWithItemSchemaRead",
     "ItemSchemaCreate",
@@ -68,6 +67,8 @@ __all__ = (
     "SkillShortSchema",
     "SkillWithTasksAndNextLvlXpSchemaRead",
     "TaskCategoriesSchema",
+    "TaskCategorySchemaCreate",
+    "TaskCategorySchemaUpdate",
     "TaskCategoryWithTasksSchema",
     "TaskFilterParams",
     "TaskSchemaCreate",
@@ -78,7 +79,6 @@ __all__ = (
     "TaskWithSkillsAndItemsSchemaRead",
     "TaskWithUserAndSkillsSchema",
     "TimeSchema",
-    "UpdateTaskCategorySchema",
     "UserRankSchemaCreate",
     "UserRankSchemaRead",
     "UserRankSchemaUpdate",

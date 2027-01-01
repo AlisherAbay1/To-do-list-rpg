@@ -19,9 +19,9 @@ from .skills import (
     SkillUpdateDTO,
 )
 from .task_categories import (
-    CreateTaskCategoryDTO,
+    TaskCategoryCreateDTO,
     TaskCategoryDTO,
-    UpdateTaskCategoryDTO,
+    TaskCategoryUpdateDTO,
 )
 from .tasks import (
     TaskCreateDTO,
@@ -34,8 +34,8 @@ from .tasks import (
 )
 from .user_ranks import UserRankCreateDTO, UserRankDTO, UserRankUpdateDTO
 from .users import (
-    CreateUserDTO,
     SignInDTO,
+    UserCreateDTO,
     UserDTO,
     UserEmailDTO,
     UserPasswordDTO,
@@ -43,8 +43,6 @@ from .users import (
 )
 
 __all__ = (
-    "CreateTaskCategoryDTO",
-    "CreateUserDTO",
     "InventoryDTO",
     "InventoryShortDTO",
     "ItemCreateDTO",
@@ -63,7 +61,9 @@ __all__ = (
     "SkillRequirementsWithFitRequirementDTO",
     "SkillShortDTO",
     "SkillUpdateDTO",
+    "TaskCategoryCreateDTO",
     "TaskCategoryDTO",
+    "TaskCategoryUpdateDTO",
     "TaskCreateDTO",
     "TaskDTO",
     "TaskDetailDTO",
@@ -71,7 +71,7 @@ __all__ = (
     "TaskSortParamsDTO",
     "TaskStatsDTO",
     "TaskUpdateDTO",
-    "UpdateTaskCategoryDTO",
+    "UserCreateDTO",
     "UserDTO",
     "UserEmailDTO",
     "UserPasswordDTO",

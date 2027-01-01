@@ -19,7 +19,7 @@ class UserDTO:
 
 
 @dataclass(slots=True)
-class CreateUserDTO:
+class UserCreateDTO:
     username: str
     email: str
     password: str

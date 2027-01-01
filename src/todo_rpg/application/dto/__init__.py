@@ -1,6 +1,4 @@
 from .common import (
-    CreateTaskCategoryDTO,
-    CreateUserDTO,
     InventoryDTO,
     InventoryShortDTO,
     ItemCreateDTO,
@@ -19,7 +17,9 @@ from .common import (
     SkillRequirementsWithFitRequirementDTO,
     SkillShortDTO,
     SkillUpdateDTO,
+    TaskCategoryCreateDTO,
     TaskCategoryDTO,
+    TaskCategoryUpdateDTO,
     TaskCreateDTO,
     TaskDetailDTO,
     TaskDTO,
@@ -27,7 +27,7 @@ from .common import (
     TaskSortParamsDTO,
     TaskStatsDTO,
     TaskUpdateDTO,
-    UpdateTaskCategoryDTO,
+    UserCreateDTO,
     UserDTO,
     UserEmailDTO,
     UserPasswordDTO,
@@ -50,8 +50,6 @@ from .extended import (
 from .shared import TimeDTO
 
 __all__ = (
-    "CreateTaskCategoryDTO",
-    "CreateUserDTO",
     "InventoryDTO",
     "InventoryShortDTO",
     "InventoryShortWithItemDTO",
@@ -76,7 +74,9 @@ __all__ = (
     "SkillUpdateDTO",
     "SkillWithTasksAndNextLvlXpDTO",
     "StatsOverviewDTO",
+    "TaskCategoryCreateDTO",
     "TaskCategoryDTO",
+    "TaskCategoryUpdateDTO",
     "TaskCategoryWithTasksDTO",
     "TaskCreateDTO",
     "TaskDTO",
@@ -88,7 +88,7 @@ __all__ = (
     "TaskWithSkillsAndItemsDTO",
     "TaskWithUserAndSkillsDTO",
     "TimeDTO",
-    "UpdateTaskCategoryDTO",
+    "UserCreateDTO",
     "UserDTO",
     "UserEmailDTO",
     "UserPasswordDTO",

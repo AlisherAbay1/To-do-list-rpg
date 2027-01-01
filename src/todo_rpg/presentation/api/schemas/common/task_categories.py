@@ -12,11 +12,11 @@ class TaskCategoriesSchema(BaseModel):
     color: str
 
 
-class CreateTaskCategorySchema(BaseModel):
+class TaskCategorySchemaCreate(BaseModel):
     title: ShortText
     color: ShortText
 
 
-class UpdateTaskCategorySchema(BaseModel):
+class TaskCategorySchemaUpdate(BaseModel):
     title: ShortText | None = None
     color: ShortText | None = None
