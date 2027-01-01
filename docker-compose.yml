@@ -11,16 +11,36 @@ services:
       - PEPPER=${PEPPER}
       - DB_PASSWORD=${DB_PASSWORD}
     depends_on:
-      - db
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     volumes:
       - ./src:/todo_rpg/src
-      - ./alembic:/todo_rpg/alembic
+  migrations:
+    build: .
+    profiles: ["migrations"]
+    command: ["uv", "run", "--no-sync", "--no-cache", "alembic", "upgrade", "head"]
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_PASSWORD=${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./src:/todo_rpg/src
+      - ./alembic:/todo_rpg/alembic 
   db:
     image: postgres:18
     ports:
       - "5433:5432"
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "to-do-list-rpg"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_DB=to-do-list-rpg
@@ -31,6 +51,11 @@ services:
     image: redis:8-alpine
     ports: 
       - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
 
 volumes:
   postgres_data:

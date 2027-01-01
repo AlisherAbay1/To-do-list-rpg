@@ -18,13 +18,21 @@ It also has clear error handling.
 
 2. Configure the required environment variables in `.env`.
 
-3. Build and start the application:
+3. Apply the database migrations:
+
+```bash
+docker compose run --rm --build migrations
+```
+
+The first run may take a few minutes because Docker will download the required images and build the application.
+
+Migrations are not applied automatically, so run this command again whenever an update adds new ones.
+
+4. Build and start the application:
 
 ```bash
 docker compose up --build
 ```
-
-The first launch may take a few minutes because Docker will download the required images and build the application.
 
 ### API Documentation
 
