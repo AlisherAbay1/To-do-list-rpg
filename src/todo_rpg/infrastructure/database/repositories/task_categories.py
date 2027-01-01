@@ -16,32 +16,40 @@ class TaskCategoriesRepository:
     async def get_all_task_categories(
         self, limit: int, offset: int
     ) -> Sequence[TaskCategory]:
-        task_categories = select(TaskCategory).limit(limit).offset(offset)
-        result = await self._session.scalars(task_categories)
-        return result.all()
+        stmt = (
+            select(TaskCategory)
+            .limit(limit)
+            .offset(offset)
+        )
+        task_categories = await self._session.scalars(stmt)
+        return task_categories.all()
 
     async def get_current_user_task_categories(
         self, user_id: UUID
     ) -> Sequence[TaskCategory]:
-        task_categories = select(TaskCategory).where(TaskCategory.user_id == user_id)
-        result = await self._session.scalars(task_categories)
-        return result.all()
+        stmt = (
+            select(TaskCategory)
+            .where(TaskCategory.user_id == user_id)
+        )
+        task_categories = await self._session.scalars(stmt)
+        return task_categories.all()
 
     async def get_task_category_by_id(
         self, task_category_id: UUID
     ) -> TaskCategory | None:
-        task_category = (
+        stmt = (
             select(TaskCategory)
             .where(TaskCategory.id == task_category_id)
             .with_for_update()
         )
-        result = await self._session.scalar(task_category)
-        return result
+        task_category = await self._session.scalar(stmt)
+        return task_category
 
     async def delete_current_user_task_category_by_id(
         self, task_category_id: UUID, user_id: UUID
     ) -> None:
-        task_category = delete(TaskCategory).where(
-            TaskCategory.id == task_category_id, TaskCategory.user_id == user_id
+        stmt = (
+            delete(TaskCategory)
+            .where(TaskCategory.id == task_category_id, TaskCategory.user_id == user_id)
         )
-        await self._session.execute(task_category)
+        await self._session.execute(stmt)

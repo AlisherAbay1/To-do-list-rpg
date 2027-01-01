@@ -16,16 +16,19 @@ class UserRankRepository:
     async def get_ranks_by_user_id(
         self, user_id: UUID, limit: int, offset: int
     ) -> Sequence[UserRank]:
-        user_ranks = (
+        stmt = (
             select(UserRank)
             .where(UserRank.user_id == user_id)
             .limit(limit)
             .offset(offset)
         )
-        result = await self._session.scalars(user_ranks)
-        return result.all()
+        user_ranks = await self._session.scalars(stmt)
+        return user_ranks.all()
 
     async def get_rank_by_id(self, rank_id: UUID) -> UserRank | None:
-        user_rank = select(UserRank).where(UserRank.id == rank_id)
-        result = await self._session.scalar(user_rank)
-        return result
+        stmt = (
+            select(UserRank)
+            .where(UserRank.id == rank_id)
+        )
+        user_rank = await self._session.scalar(stmt)
+        return user_rank

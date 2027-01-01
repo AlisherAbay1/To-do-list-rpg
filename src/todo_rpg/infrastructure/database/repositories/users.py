@@ -17,22 +17,38 @@ class UserRepository:
         self._session = session
 
     async def get_all_users(self, limit: int, offset: int) -> Sequence[User]:
-        stmt = select(User).limit(limit).offset(offset)
+        stmt = (
+            select(User)
+            .limit(limit)
+            .offset(offset)
+        )
         users = await self._session.scalars(stmt)
         return users.all()
 
     async def get_user(self, user_id: UUID) -> User | None:
-        stmt = select(User).where(User.id == user_id).with_for_update()
+        stmt = (
+            select(User)
+            .where(User.id == user_id)
+            .with_for_update()
+        )
         user = await self._session.scalar(stmt)
         return user
 
     async def get_user_by_username(self, username: str) -> User | None:
-        stmt = select(User).where(User.username == username).with_for_update()
+        stmt = (
+            select(User)
+            .where(User.username == username)
+            .with_for_update()
+        )
         user = await self._session.scalar(stmt)
         return user
 
     async def get_user_by_email(self, email: str) -> User | None:
-        stmt = select(User).where(User.email == email).with_for_update()
+        stmt = (
+            select(User)
+            .where(User.email == email)
+            .with_for_update()
+        )
         user = await self._session.scalar(stmt)
         return user
 
@@ -56,13 +72,21 @@ class UserRepository:
         await self._session.delete(user)
 
     async def is_username_taken(self, username: str) -> bool | None:
-        does_exist = await self._session.scalar(
-            select(exists().where(User.username == username))
+        stmt = (
+            select(
+                exists()
+                .where(User.username == username)
+            )
         )
-        return does_exist
+        does_username_exist = await self._session.scalar(stmt)
+        return does_username_exist
 
     async def is_email_taken(self, email: str) -> bool | None:
-        does_exist = await self._session.scalar(
-            select(exists().where(User.email == email))
+        stmt = (
+            select(
+                exists()
+                .where(User.email == email)
+            )
         )
-        return does_exist
+        does_email_exist = await self._session.scalar(stmt)
+        return does_email_exist

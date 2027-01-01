@@ -23,6 +23,10 @@ dependencies = [
 [tool.ruff]
 extend-exclude = ["alembic/versions"]
 
+[tool.ruff.format]
+# Queries in repositories are laid out by hand, one call per line.
+exclude = ["src/todo_rpg/infrastructure/database/repositories/*.py"]
+
 [tool.ruff.lint.isort]
 known-third-party = ["alembic"]
 known-first-party = ["todo_rpg"]

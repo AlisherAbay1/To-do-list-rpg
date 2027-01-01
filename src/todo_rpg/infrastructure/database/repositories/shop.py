@@ -16,21 +16,32 @@ class ShopRepository:
     async def get_shop_listings_by_user_id(
         self, user_id: UUID, limit: int, offset: int
     ) -> Sequence[Shop]:
-        shop_listings = (
-            select(Shop).where(Shop.user_id == user_id).limit(limit).offset(offset)
+        stmt = (
+            select(Shop)
+            .where(Shop.user_id == user_id)
+            .limit(limit)
+            .offset(offset)
         )
-        result = await self._session.scalars(shop_listings)
-        return result.all()
+        shop_listings = await self._session.scalars(stmt)
+        return shop_listings.all()
 
     async def get_shop_listing_by_id(self, shop_listing_id: UUID) -> Shop | None:
-        shop_listing = select(Shop).where(Shop.id == shop_listing_id).with_for_update()
-        result = await self._session.scalar(shop_listing)
-        return result
+        stmt = (
+            select(Shop)
+            .where(Shop.id == shop_listing_id)
+            .with_for_update()
+        )
+        shop_listing = await self._session.scalar(stmt)
+        return shop_listing
 
     async def get_shop_listing_by_item_id(self, item_id: UUID) -> Shop | None:
-        shop_listing = select(Shop).where(Shop.item_id == item_id).with_for_update()
-        result = await self._session.scalar(shop_listing)
-        return result
+        stmt = (
+            select(Shop)
+            .where(Shop.item_id == item_id)
+            .with_for_update()
+        )
+        shop_listing = await self._session.scalar(stmt)
+        return shop_listing
 
     async def delete(self, shop_listing: Shop) -> None:
         await self._session.delete(shop_listing)

@@ -16,34 +16,36 @@ class InventoryRepository:
     async def get_inventory_items_by_user_id(
         self, user_id: UUID, limit: int, offset: int
     ) -> Sequence[Inventory]:
-        inventory_items = (
+        stmt = (
             select(Inventory)
             .where(Inventory.user_id == user_id)
             .offset(offset)
             .limit(limit)
         )
-        result = await self._session.scalars(inventory_items)
-        return result.all()
+        inventory_items = await self._session.scalars(stmt)
+        return inventory_items.all()
 
     async def get_inventory_item_by_id(
         self, inventory_item_id: UUID
     ) -> Inventory | None:
-        inventory_item = (
-            select(Inventory).where(Inventory.id == inventory_item_id).with_for_update()
+        stmt = (
+            select(Inventory)
+            .where(Inventory.id == inventory_item_id)
+            .with_for_update()
         )
-        result = await self._session.scalar(inventory_item)
-        return result
+        inventory_item = await self._session.scalar(stmt)
+        return inventory_item
 
     async def get_inventory_item_by_item_id(
         self, item_id: UUID, user_id: UUID
     ) -> Inventory | None:
-        inventory_item = (
+        stmt = (
             select(Inventory)
             .where(Inventory.item_id == item_id, Inventory.user_id == user_id)
             .with_for_update()
         )
-        result = await self._session.scalar(inventory_item)
-        return result
+        inventory_item = await self._session.scalar(stmt)
+        return inventory_item
 
     async def delete(self, inventory_item: Inventory) -> None:
         await self._session.delete(inventory_item)

@@ -17,7 +17,7 @@ class TaskHistoryRepository:
     async def get_recent_history(
         self, user_id: UUID, task_id: UUID, limit: int
     ) -> Sequence[TaskHistory]:
-        task_history = (
+        stmt = (
             select(TaskHistory)
             .where(TaskHistory.user_id == user_id, TaskHistory.task_id == task_id)
             .order_by(desc(TaskHistory.completed_at))
@@ -25,24 +25,24 @@ class TaskHistoryRepository:
             .with_for_update()
         )
 
-        results = await self._session.scalars(task_history)
-        return results.all()
+        tasks_history = await self._session.scalars(stmt)
+        return tasks_history.all()
 
     async def get_amount_of_total_completed_tasks(self, user_id: UUID) -> int | None:
-        tasks_history = (
+        stmt = (
             select(func.count())
             .select_from(TaskHistory)
             .where(TaskHistory.user_id == user_id)
         )
-        result = await self._session.scalar(tasks_history)
-        return result
+        amount = await self._session.scalar(stmt)
+        return amount
 
     async def get_amount_of_today_completed_tasks(self, user_id: UUID) -> int | None:
         day_start = datetime.now(tz=UTC).replace(
             hour=0, minute=0, second=0, microsecond=0
         )
         day_end = day_start + timedelta(days=1)
-        tasks_history = (
+        stmt = (
             select(func.count())
             .select_from(TaskHistory)
             .where(
@@ -51,8 +51,8 @@ class TaskHistoryRepository:
                 TaskHistory.completed_at < day_end,
             )
         )
-        result = await self._session.scalar(tasks_history)
-        return result
+        amount = await self._session.scalar(stmt)
+        return amount
 
     async def get_amount_of_this_week_completed_tasks(
         self, user_id: UUID
@@ -61,7 +61,7 @@ class TaskHistoryRepository:
         date_data = date.isocalendar()
         week_start = date - timedelta(days=date_data.weekday - 1)
         week_end = week_start + timedelta(days=7)
-        tasks_history = (
+        stmt = (
             select(func.count())
             .select_from(TaskHistory)
             .where(
@@ -70,5 +70,5 @@ class TaskHistoryRepository:
                 TaskHistory.completed_at < week_end,
             )
         )
-        result = await self._session.scalar(tasks_history)
-        return result
+        amount = await self._session.scalar(stmt)
+        return amount

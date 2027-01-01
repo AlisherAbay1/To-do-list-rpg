@@ -39,6 +39,9 @@ class ShopTransactionRepository:
     async def get_shop_transaction_by_id(
         self, shop_transaction_id: UUID
     ) -> ShopTransaction | None:
-        stmt = select(ShopTransaction).where(ShopTransaction.id == shop_transaction_id)
+        stmt = (
+            select(ShopTransaction)
+            .where(ShopTransaction.id == shop_transaction_id)
+        )
         shop_transaction = await self._session.scalar(stmt)
         return shop_transaction

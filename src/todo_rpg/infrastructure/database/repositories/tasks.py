@@ -24,125 +24,149 @@ class TaskRepository:
         limit: int,
         offset: int,
     ) -> Sequence[Task]:
-        tasks = select(Task).limit(limit).offset(offset)
+        stmt = (
+            select(Task)
+            .limit(limit)
+            .offset(offset)
+        )
         if filters.type is not None:
-            tasks = tasks.where(Task.type == filters.type)
+            stmt = stmt.where(Task.type == filters.type)
         if filters.priority is not None:
-            tasks = tasks.where(Task.priority == filters.priority)
+            stmt = stmt.where(Task.priority == filters.priority)
         if filters.difficulty is not None:
-            tasks = tasks.where(Task.difficulty == filters.difficulty)
+            stmt = stmt.where(Task.difficulty == filters.difficulty)
         if filters.repeat_frequency is not None:
-            tasks = tasks.where(Task.repeat_frequency == filters.repeat_frequency)
+            stmt = stmt.where(Task.repeat_frequency == filters.repeat_frequency)
         if filters.deleted is not None:
-            tasks = tasks.where(Task.deleted == filters.deleted)
+            stmt = stmt.where(Task.deleted == filters.deleted)
 
         if sorting.sort_order == "asc":
             if sorting.sort_by == "difficulty":
-                tasks = tasks.order_by(Task.difficulty)
+                stmt = stmt.order_by(Task.difficulty)
             if sorting.sort_by == "priority":
-                tasks = tasks.order_by(Task.priority)
+                stmt = stmt.order_by(Task.priority)
             if sorting.sort_by == "deadline":
-                tasks = tasks.order_by(Task.deadline)
+                stmt = stmt.order_by(Task.deadline)
             if sorting.sort_by == "created_at":
-                tasks = tasks.order_by(Task.created_at)
+                stmt = stmt.order_by(Task.created_at)
         if sorting.sort_order == "desc":
             if sorting.sort_by == "difficulty":
-                tasks = tasks.order_by(desc(Task.difficulty))
+                stmt = stmt.order_by(desc(Task.difficulty))
             if sorting.sort_by == "priority":
-                tasks = tasks.order_by(desc(Task.priority))
+                stmt = stmt.order_by(desc(Task.priority))
             if sorting.sort_by == "deadline":
-                tasks = tasks.order_by(desc(Task.deadline))
+                stmt = stmt.order_by(desc(Task.deadline))
             if sorting.sort_by == "created_at":
-                tasks = tasks.order_by(desc(Task.created_at))
+                stmt = stmt.order_by(desc(Task.created_at))
 
-        result = await self._session.scalars(tasks)
-        return result.all()
+        tasks = await self._session.scalars(stmt)
+        return tasks.all()
 
     async def get_deleted_tasks_by_user_id(self, user_id: UUID) -> Sequence[Task]:
-        tasks = select(Task).where(Task.user_id == user_id, Task.deleted == True)
-        result = await self._session.scalars(tasks)
-        return result.all()
+        stmt = (
+            select(Task)
+            .where(Task.user_id == user_id, Task.deleted == True)
+        )
+        tasks = await self._session.scalars(stmt)
+        return tasks.all()
 
     async def get_overdue_tasks_by_user_id(self, user_id: UUID) -> Sequence[Task]:
-        tasks = select(Task).where(
-            Task.user_id == user_id,
-            Task.deadline < datetime.now(tz=UTC),
-            Task.deleted == False,
+        stmt = (
+            select(Task)
+            .where(
+                Task.user_id == user_id,
+                Task.deadline < datetime.now(tz=UTC),
+                Task.deleted == False,
+            )
         )
-        result = await self._session.scalars(tasks)
-        m = result.all()
-        return m
+        tasks = await self._session.scalars(stmt)
+        return tasks.all()
 
     async def get_tasks_by_user_id(
         self, user_id: UUID, limit: int, offset: int
     ) -> Sequence[Task]:
-        tasks = select(Task).where(Task.user_id == user_id).limit(limit).offset(offset)
-        result = await self._session.scalars(tasks)
-        return result.all()
+        stmt = (
+            select(Task)
+            .where(Task.user_id == user_id)
+            .limit(limit)
+            .offset(offset)
+        )
+        tasks = await self._session.scalars(stmt)
+        return tasks.all()
 
     async def get_task_by_id(self, task_id: UUID, user_id: UUID) -> Task | None:
-        task = (
+        stmt = (
             select(Task)
             .where(Task.id == task_id, Task.user_id == user_id)
             .with_for_update()
         )
-        result = await self._session.scalar(task)
-        return result
+        task = await self._session.scalar(stmt)
+        return task
 
     async def get_daily_tasks_by_user_id(self, user_id: UUID) -> Sequence[Task]:
-        tasks = select(Task).where(
-            and_(
-                Task.user_id == user_id,
-                Task.repeat_frequency == TaskRepeatFrequency.DAILY,
-                Task.deleted == False,
+        stmt = (
+            select(Task)
+            .where(
+                and_(
+                    Task.user_id == user_id,
+                    Task.repeat_frequency == TaskRepeatFrequency.DAILY,
+                    Task.deleted == False,
+                )
             )
         )
-        result = await self._session.scalars(tasks)
-        return result.all()
+        tasks = await self._session.scalars(stmt)
+        return tasks.all()
 
     async def get_todays_deadline_tasks_by_user_id(
         self, user_id: UUID
     ) -> Sequence[Task]:
         today = datetime.now(tz=UTC).replace(hour=0, minute=0, second=0, microsecond=0)
         next_day = today + timedelta(days=1)
-        tasks = select(Task).where(
-            and_(
-                Task.user_id == user_id,
-                Task.deadline >= today,
-                Task.deadline < next_day,
-                Task.deleted == False,
+        stmt = (
+            select(Task)
+            .where(
+                and_(
+                    Task.user_id == user_id,
+                    Task.deadline >= today,
+                    Task.deadline < next_day,
+                    Task.deleted == False,
+                )
             )
         )
-        result = await self._session.scalars(tasks)
-        return result.all()
+        tasks = await self._session.scalars(stmt)
+        return tasks.all()
 
     async def get_tasks_by_category_id(
         self, task_category: UUID, user_id: UUID
     ) -> Sequence[Task]:
-        tasks = select(Task).where(
-            Task.category_id == task_category, Task.user_id == user_id
+        stmt = (
+            select(Task)
+            .where(Task.category_id == task_category, Task.user_id == user_id)
         )
-        result = await self._session.scalars(tasks)
-        return result.all()
+        tasks = await self._session.scalars(stmt)
+        return tasks.all()
 
     async def get_tasks_by_skill_id(
         self, skill_id: UUID, user_id: UUID
     ) -> Sequence[Task]:
-        tasks = (
+        stmt = (
             select(Task)
             .join(TasksToSkills, TasksToSkills.task_id == Task.id)
             .where(TasksToSkills.skill_id == skill_id, Task.user_id == user_id)
         )
-        result = await self._session.scalars(tasks)
-        return result.all()
+        tasks = await self._session.scalars(stmt)
+        return tasks.all()
 
     async def delete_all_tasks_deleted_more_than_year(self) -> None:
         year_ago = datetime.now(tz=UTC) - timedelta(days=365)
-        stmt = delete(Task).where(Task.deleted_at < year_ago)
+        stmt = (
+            delete(Task)
+            .where(Task.deleted_at < year_ago)
+        )
         await self._session.execute(stmt)
 
     async def get_amount_of_overdue_tasks(self, user_id: UUID) -> int | None:
-        tasks = (
+        stmt = (
             select(func.count())
             .select_from(Task)
             .where(
@@ -153,8 +177,8 @@ class TaskRepository:
                 )
             )
         )
-        result = await self._session.scalar(tasks)
-        return result
+        amount = await self._session.scalar(stmt)
+        return amount
 
     def add_related_skills(self, task_id: UUID, skill_ids: Sequence[UUID]) -> None:
         for skill_id in skill_ids:
